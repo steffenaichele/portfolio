@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import CVSection from "./components/CVSection/CVSection";
-import CaseStudyFolder from "./components/CaseStudyFolder/CaseStudyFolder";
+import ProjectPreview from "./components/ProjectPreview/ProjectPreview";
 import { caseStudies } from "./data/caseStudies";
 import styles from "./page.module.scss";
 
@@ -41,10 +40,9 @@ export default async function Home() {
 				id="case-studies"
 				className={`${styles.section} ${styles.caseStudies}`}>
 				{caseStudies.map((caseStudy) => (
-					<CaseStudyFolder key={caseStudy.id} caseStudy={caseStudy} />
+					<ProjectPreview key={caseStudy.id} caseStudy={caseStudy} />
 				))}
 			</section>
-			<CVSection />
 		</>
 	);
 }

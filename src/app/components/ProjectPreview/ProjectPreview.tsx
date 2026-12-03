@@ -1,18 +1,18 @@
 import Image from "next/image";
 import type { CaseStudy } from "../../data/caseStudies";
-import styles from "./CaseStudyFolder.module.scss";
+import styles from "./ProjectPreview.module.scss";
 
 import Button from "../Button/Button";
 
-interface CaseStudyFolderProps {
+interface ProjectPreviewProps {
 	caseStudy: CaseStudy;
 }
 
-const CaseStudyFolder = ({ caseStudy }: CaseStudyFolderProps) => {
+const ProjectPreview = ({ caseStudy }: ProjectPreviewProps) => {
 	const shots = caseStudy.shots?.slice(0, 3) ?? [];
 
 	return (
-		<article className={styles.caseStudyFolder}>
+		<article className={styles.projectPreview}>
 			<div className={styles.textWrapper}>
 				<h2 className={styles.headline}>{caseStudy.headline}</h2>
 				<p className={styles.subline}>{caseStudy.subline}</p>
@@ -43,4 +43,4 @@ const CaseStudyFolder = ({ caseStudy }: CaseStudyFolderProps) => {
 	);
 };
 
-export default CaseStudyFolder;
+export default ProjectPreview;

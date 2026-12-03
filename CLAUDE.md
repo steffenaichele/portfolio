@@ -17,7 +17,7 @@ Package manager is **pnpm** (`pnpm build` also runs the TypeScript check).
 **Translatable UI text and structured content are separate concerns.**
 
 - `messages/en.json` holds **only UI chrome**: headings, labels, aria-labels, meta titles/descriptions, button text.
-- `src/app/data/` holds **structured content**, typed, with English strings inline: CV entries, impressions (`impressions.ts`), case studies (one file per study in `caseStudies/`, registered in `caseStudies/index.ts`).
+- `src/app/data/` holds **structured content**, typed, with English strings inline: impressions (`impressions.ts`), case studies (one file per study in `caseStudies/`, registered in `caseStudies/index.ts`).
 
 Consequence: adding or editing content does not touch `messages/`, and a message file never grows arrays of domain objects.
 
@@ -31,8 +31,8 @@ Adding a work impression:
 ### i18n
 - **EN-only at launch.** `locales = ["en"]`, `DEFAULT_LOCALE = "en"` in `src/i18n/config.ts`.
 - No locale routes. `src/i18n/request.ts` resolves the locale per request: `NEXT_LOCALE` cookie → default.
-- **Bringing DE back post-launch:** add `"de"` to `locales` in `src/i18n/config.ts`, re-add Accept-Language negotiation to `request.ts` (dropped while EN-only, since it could only ever return `"en"`), re-add the DE entry to the `languages` array in `LanguageToggle`, mount `<LanguageToggle />` in the Footer, and add `messages/de.json`.
-- `LanguageToggle` and `useLocale` are kept but currently unmounted — do not delete them.
+- **Bringing DE back post-launch:** add `"de"` to `locales` in `src/i18n/config.ts`, re-add Accept-Language negotiation to `request.ts` (dropped while EN-only, since it could only ever return `"en"`), build a language toggle in the Footer (the old `LanguageToggle` is in git history), and add `messages/de.json`.
+- `useLocale` is kept but currently unused — do not delete it.
 
 ## Design System & Styling
 
@@ -40,7 +40,7 @@ Adding a work impression:
 `globals.scss` pulls in the partials; `preflight.css` is the reset. Partials:
 
 - `_colors.scss` — raw palette
-- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-text-primary/secondary/tertiary`, item/button/CV/modal/toast tokens)
+- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-text-primary/secondary/tertiary`, button/modal/toast tokens)
 - `_typography.scss` — `--font-sans`, Areal axis vars, and the `.text-heading` / `.text-body` text styles (literal values, no scale tokens)
 - `_motion.scss` — durations and easings, named by purpose
 - `_radius.scss`, `_shadow.scss`, `_breakpoints.scss`
@@ -52,13 +52,12 @@ Component-specific styling goes in the component's own `.module.scss`. Only genu
 There is **no animation library** (no Framer Motion / `motion` package). Animation is CSS-first:
 
 - Durations and easings are tokens named by **purpose**, not tempo: `--duration-state` (150ms), `--duration-move` (300ms), `--duration-panel` (800ms); `--easing-ui`, `--easing-modal`, `--easing-emphasized`. New cases continue the pattern (`--duration-<purpose>`).
-- Components that need a duration in JS **read the CSS custom property** via `getComputedStyle` instead of duplicating the value as a constant (see `CVSection`, `ToastNotification`).
-- `src/app/lib/motion.ts` holds the hand-rolled FLIP maths (`readInlineBounds`, `computeFlipTransform`) and `prefersReducedMotion()` — CSS `@media (prefers-reduced-motion)` cannot reach inline styles, so JS paths query it themselves.
+- Components that need a duration in JS **read the CSS custom property** via `getComputedStyle` instead of duplicating the value as a constant (see `ToastNotification`).
+- `src/app/lib/motion.ts` holds the hand-rolled FLIP maths (`computeFlipTransform`) and `prefersReducedMotion()` — CSS `@media (prefers-reduced-motion)` cannot reach inline styles, so JS paths query it themselves.
 - Animate only compositor properties (`transform`, `opacity`, `background-color`); set geometry instantly and apply an inverse transform (FLIP).
 - Modals animate purely in CSS: `<dialog>` toggles `[open]`, and `@starting-style` + `transition-behavior: allow-discrete` carry the enter/exit transitions. No class-name juggling in JS.
 
 ### Interaction Patterns
-- **Selection pill** (`SegmentedControl`): a persistent pill marks the active segment and slides on change via FLIP. Used by the CV tabs and `LanguageToggle`.
 - **Zoom modal** (`useZoomModal`): thin wrapper over `<dialog>.showModal()`. The platform provides Escape, the focus trap, focus return to the trigger, background inertness and top-layer placement; the hook adds only the body scroll lock and the state backing `aria-expanded`. `ImpressionCard` and `ImprintModal` both wire it up.
 
 ### Typography
@@ -84,7 +83,7 @@ feature/* → develop → main (production)
 
 WCAG 2.1 AA:
 - Modals (ImpressionCard zoom, ImprintModal): focus trap, Escape closes, focus returns to trigger, modal semantics — all native to `<dialog>.showModal()`; `useZoomModal` adds the body scroll lock
-- `aria-selected` / `aria-controls` on the CV tabs, `aria-expanded` on expandable UI
+- `aria-selected` / `aria-controls` on tab UIs, `aria-expanded` on expandable UI
 - `aria-label` on icon-only buttons; alt text on all images
 - External links announce themselves via an sr-only suffix (`lib/clickable.tsx`)
 - Visible focus states; skip-to-main link in layout
