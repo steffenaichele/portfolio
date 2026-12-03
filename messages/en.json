@@ -50,6 +50,14 @@
 		"modal_close": "Close modal",
 		"open_button": "Open"
 	},
+	"lightbox": {
+		"hint": "Press <kbd>Space</kbd> to preview",
+		"dialog_label": "Image preview",
+		"previous": "Previous image",
+		"next": "Next image",
+		"close": "Close preview",
+		"counter": "{current} / {total}"
+	},
 	"cv": {
 		"meta_title": "CV – Steffen Aichele",
 		"meta_description": "Career history and education of Steffen Aichele, UI Designer & Frontend Developer.",

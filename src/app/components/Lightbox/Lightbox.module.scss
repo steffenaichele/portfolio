@@ -1,0 +1,175 @@
+// Hinweis-Pille: unter Modals/Header (z-index 50), nur mit echtem Hover-Gerät.
+.hint {
+	display: none;
+
+	@media (hover: hover) and (pointer: fine) {
+		display: block;
+		position: fixed;
+		z-index: 40;
+		translate: -50% -100%;
+		padding: 0.375rem 0.75rem;
+		border-radius: var(--radius-lg);
+		background-color: var(--color-surface-bg);
+		box-shadow: var(--shadow-soft);
+		font-size: 0.875rem;
+		color: var(--color-text-primary);
+		white-space: nowrap;
+		pointer-events: none;
+		opacity: 0;
+		transform: translateY(0.25rem);
+		transition:
+			opacity var(--duration-state) var(--easing-ui),
+			transform var(--duration-state) var(--easing-ui);
+
+		kbd {
+			font: inherit;
+			color: var(--color-text-secondary);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transform: none;
+	}
+}
+
+.hintVisible {
+	opacity: 1;
+	transform: none;
+}
+
+// Transparente Vollbild-Bühne: kein Panel, nur die Bilder schweben über dem
+// Backdrop. Bewusst ohne .t-modal — dessen Dialog-Opacity/Scale würde das
+// fliegende Bild mit ausblenden und mit dem FLIP-transform kollidieren.
+.stage {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: transparent;
+	color: var(--color-white);
+	overflow: hidden;
+	// Dialog bleibt im Top Layer, bis der Rückflug (--duration-move) fertig ist.
+	transition:
+		display var(--duration-move) allow-discrete,
+		overlay var(--duration-move) allow-discrete;
+
+	&::backdrop {
+		background-color: var(--color-modal-backdrop, rgb(0 0 0 / 60%));
+		opacity: 0;
+		transition:
+			opacity var(--duration-move) var(--easing-modal),
+			display var(--duration-move) allow-discrete,
+			overlay var(--duration-move) allow-discrete;
+	}
+
+	&[open]::backdrop {
+		opacity: 1;
+	}
+}
+
+@starting-style {
+	.stage[open]::backdrop {
+		opacity: 0;
+	}
+}
+
+// Nur programmatisch scrollbar (scrollIntoView): zentriert das aktive Slide.
+// Die Spacer erlauben auch dem ersten/letzten Slide, in der Mitte zu stehen.
+.track {
+	display: flex;
+	align-items: center;
+	gap: 2rem;
+	height: 100%;
+	overflow: hidden;
+
+	&::before,
+	&::after {
+		content: "";
+		flex: 0 0 50vw;
+	}
+}
+
+// Größe aus dem echten Seitenverhältnis (Hochkant-Screens und Querformat).
+// transform bleibt frei für den FLIP; Zustand läuft über opacity/scale.
+.slide {
+	flex: none;
+	position: relative;
+	aspect-ratio: var(--aspect);
+	height: min(80vh, calc(70vw / var(--aspect)));
+	opacity: 0.45;
+	scale: 0.9;
+	cursor: pointer;
+	transition:
+		opacity var(--duration-move) var(--easing-ui),
+		scale var(--duration-move) var(--easing-ui);
+}
+
+.active {
+	opacity: 1;
+	scale: 1;
+	cursor: default;
+}
+
+// Nachbarn erscheinen erst, wenn das gewählte Bild fast gelandet ist.
+.late {
+	animation: fadeIn var(--duration-move) var(--easing-ui) calc(var(--duration-panel) * 0.4) backwards;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+}
+
+.image {
+	object-fit: contain;
+	border-radius: 12px;
+	box-shadow: var(--shadow);
+}
+
+.caption {
+	position: fixed;
+	bottom: 1.5rem;
+	left: 50%;
+	translate: -50% 0;
+	font-size: 0.875rem;
+	pointer-events: none;
+}
+
+.prev,
+.next,
+.close {
+	position: fixed;
+}
+
+.prev {
+	left: 1.5rem;
+	top: 50%;
+	translate: 0 -50%;
+}
+
+.next {
+	right: 1.5rem;
+	top: 50%;
+	translate: 0 -50%;
+}
+
+.close {
+	top: 1.5rem;
+	right: 1.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.late {
+		animation: none;
+	}
+
+	.slide {
+		transition: none;
+	}
+}
