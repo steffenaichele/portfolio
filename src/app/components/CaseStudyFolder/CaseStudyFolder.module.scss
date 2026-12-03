@@ -17,8 +17,29 @@
 		grid-column: 1;
 		grid-row: 1;
 		display: flex;
+		gap: 16px;
 		flex-direction: column;
-		padding: 48px;
+		padding: 56px;
+		
+		&:last-child {
+			margin-top: auto;
+		}
+
+		.headline {
+			color: var(--color-text-primary);
+			font-size: 1.5rem;
+			font-weight: 600;
+			line-height: 1.05;
+			letter-spacing: -0.5px;
+		}
+
+		.subline {
+			color: var(--color-text-secondary);
+			font-size: 1rem;
+			font-weight: 400;
+			line-height: 1.4;
+			letter-spacing: -0.2px;
+		}
 	}
 
 	.shots {
