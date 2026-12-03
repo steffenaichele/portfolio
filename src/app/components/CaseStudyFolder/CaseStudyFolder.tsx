@@ -24,12 +24,13 @@ const CaseStudyFolder = ({ caseStudy }: CaseStudyFolderProps) => {
 					<span>Read case study</span>
 				</Button>
 			</div>
-			<div className={`${styles.shots} ${caseStudy.id}`}>
+			<div className={`${styles.shots} ${caseStudy.id}`} data-lightbox-group>
 				{shots.map((shot, index) => (
 					<div className={styles.shotWrapper} key={index}>
 						<Image
 							key={index}
 							src={shot.src}
+							data-lightbox={shot.src}
 							alt={shot.alt}
 							width={300}
 							height={200}

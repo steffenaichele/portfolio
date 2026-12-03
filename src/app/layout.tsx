@@ -9,6 +9,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+import Lightbox from "./components/Lightbox/Lightbox";
 import { ToastProvider } from "./components/ToastNotification/ToastNotification";
 import styles from "./layout.module.scss";
 
@@ -83,6 +84,7 @@ export default async function RootLayout({
 							{children}
 						</main>
 						<Footer />
+						<Lightbox />
 					</ToastProvider>
 				</NextIntlClientProvider>
 				<Analytics />
