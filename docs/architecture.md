@@ -13,7 +13,7 @@ Sie ist die Referenz für die Linear-Tickets. Wo Ist ≠ Ziel, ist das markiert.
 | `/datenschutz` | Datenschutzerklärung                         | **fehlt** → neu anlegen |
 
 **Entfällt komplett:**
-- `/cv` (CV lebt als `CVSection` auf der Landing)
+- `/cv` (CV lebt als Sektion auf der Landing)
 - `/projekte/[slug]` und alle Projekt-Detailseiten
 - `_about-me/`, `_cv/`, `_projects/` (aktuell per `_`-Prefix deaktiviert) → endgültig löschen
 
@@ -25,7 +25,7 @@ Light-weight, keine tiefen Hierarchien:
 - Keine Projekt-Unterseiten — Detailtiefe entsteht durch **Inline-Aufklappen** der Cards.
 
 ### Header (Struktur + Optik neu)
-Betrifft `Header.tsx`, `MobileNavigation.tsx`, `LanguageToggle.tsx`, `Logo.tsx`.
+Betrifft `Header.tsx`, `MobileNavigation.tsx`, `Logo.tsx`.
 - Visuell neu gedacht: Layout, Logo-Platzierung, Sticky-Verhalten.
 - Nav reduziert auf About/Work; Language-Toggle integriert.
 - **Design zuerst in Figma**, dann Implementierung (analog Desktop-Layout).
@@ -39,7 +39,7 @@ Betrifft `Footer.tsx`, ggf. `NotificationStackFooter.tsx`.
 
 **Ist:** `ImpressionCard` öffnet ein **Modal** (Focus-Trap, Escape, Backdrop — sauber gebaut, aber falsches Konzept).
 
-**Ziel:** Cards **klappen inline auf** (Verhalten analog `CVItem`, aber als eigene Komponente neu gebaut — `CVItem` bleibt unangetastet).
+**Ziel:** Cards **klappen inline auf**.
 - Aufgeklappt zeigt die Card optional einen `body` (Langtext), ggf. größeres Bild, später einen Prototyp.
 - Keine Overlays, keine Routenwechsel.
 - Eine Card = eine `Impression`. Optionaler `projectSlug` zieht Projekt-Kontext (Titel/Jahr) nach.

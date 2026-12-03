@@ -5,8 +5,8 @@ import ImprintModal from "../ImprintModal/ImprintModal";
 import styles from "./Footer.module.scss";
 
 // Footer: Meta + Impressum. Die Kontakt-Gruppe (Email/LinkedIn/GitHub) lebt
-// jetzt in der floating Nav (components/Nav). Der Sprachumschalter
-// (components/LanguageToggle) kommt post-launch mit DE zurück.
+// jetzt in der floating Nav (components/Nav). Ein Sprachumschalter
+// kommt post-launch mit DE zurück.
 const Footer = () => {
 	const t = useTranslations("layout.footer");
 

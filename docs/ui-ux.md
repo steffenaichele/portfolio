@@ -7,7 +7,7 @@ konkrete Klassen/Tokens entstehen in der Implementierung gegen den bestehenden C
 
 Reihenfolge der Sektionen:
 1. **Hero / About** — Begrüßung (`h1`), 2–3 Absätze About-Text. Ggf. Bild.
-2. **CV-Section** — bestehende `CVSection` mit aufklappbaren `CVItem`s. Unangetastet lassen.
+2. **CV-Section** — entfernt, wird vereinfacht neu gebaut (Inhalte in `messages/`).
 3. **Kontakt** — E-Mail via `CopyEmailButton` (Sileo-Toast), ggf. Links.
 
 `ProjectsSection` wird **entfernt** (Arbeiten leben auf `/work`).

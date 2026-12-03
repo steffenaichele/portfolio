@@ -4,7 +4,7 @@
 // einzige Quelle statt jeweils eigene Kopien.
 
 // CSS @media (prefers-reduced-motion) erreicht keine Inline-Styles — JS-Pfade
-// (Pillen-FLIP) müssen die Systemeinstellung selbst abfragen.
+// (Lightbox-FLIP) müssen die Systemeinstellung selbst abfragen.
 export function prefersReducedMotion(): boolean {
 	return (
 		typeof window !== "undefined" &&
@@ -12,20 +12,8 @@ export function prefersReducedMotion(): boolean {
 	);
 }
 
-// Geometrie eines Elements (relativ zum Wrapper), wie sie die Pillen-FLIPs in
-// Inline-Styles ablegen.
+// Geometrie eines Elements (relativ zum Wrapper), für den FLIP-Übergang.
 export type Bounds = { left: number; top: number; width: number; height: number };
-
-// Inline-Styles (left/top/width/height) eines Elements als Bounds lesen. Fehlt
-// ein Wert (noch nie platziert), wird 0 angenommen.
-export function readInlineBounds(element: HTMLElement): Bounds {
-	return {
-		left: parseFloat(element.style.left) || 0,
-		top: parseFloat(element.style.top) || 0,
-		width: parseFloat(element.style.width) || 0,
-		height: parseFloat(element.style.height) || 0,
-	};
-}
 
 // Inverse FLIP-Transform: lässt ein bereits an targetBounds platziertes Element
 // visuell noch an previousBounds erscheinen. Anschließend auf Identität animieren

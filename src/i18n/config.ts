@@ -1,5 +1,5 @@
 // Launch ist EN-only. "de" kommt post-launch zurück — dann hier ergänzen und
-// die Sprachen in components/LanguageToggle wieder aufnehmen.
+// einen Sprachumschalter wieder einbauen.
 const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 

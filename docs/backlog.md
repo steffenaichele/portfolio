@@ -25,7 +25,7 @@ Ziel: `/` allein deploybar und für Bewerbungen nutzbar. Alles, was die Landing 
 
 ### EPIC 2 — Header neu (Struktur + Optik)
 - Figma-Design zuerst (Layout, Logo, Sticky, Language-Toggle)
-- Implementierung: `Header.tsx`, `MobileNavigation.tsx`, `Logo.tsx`, `LanguageToggle.tsx`
+- Implementierung: `Header.tsx`, `MobileNavigation.tsx`, `Logo.tsx`
 - Nav reduziert auf About/Work
 
 ### EPIC 3 — Footer neu (erweitert)
