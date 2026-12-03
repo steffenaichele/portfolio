@@ -20,14 +20,13 @@ Sie ist die Referenz für die Linear-Tickets. Wo Ist ≠ Ziel, ist das markiert.
 ## 2. Navigationsmodell
 
 Light-weight, keine tiefen Hierarchien:
-- Nav-Items: **About** (`/`) und **Work** (`/work`). Beides via i18n (EN default, DE).
+- Keine Haupt-Navigation mehr (`Nav` entfernt); Header trägt nur das Logo.
 - Footer enthält rechtliche Links (`/imprint`, `/datenschutz`) + Social-Links.
 - Keine Projekt-Unterseiten — Detailtiefe entsteht durch **Inline-Aufklappen** der Cards.
 
 ### Header (Struktur + Optik neu)
 Betrifft `Header.tsx`, `MobileNavigation.tsx`, `Logo.tsx`.
 - Visuell neu gedacht: Layout, Logo-Platzierung, Sticky-Verhalten.
-- Nav reduziert auf About/Work; Language-Toggle integriert.
 - **Design zuerst in Figma**, dann Implementierung (analog Desktop-Layout).
 
 ### Footer (erweitert)

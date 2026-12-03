@@ -40,7 +40,7 @@ Adding a work impression:
 `globals.scss` pulls in the partials; `preflight.css` is the reset. Partials:
 
 - `_colors.scss` — raw palette
-- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-text-primary/secondary/tertiary`, item/button/modal/toast tokens)
+- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-text-primary/secondary/tertiary`, button/modal/toast tokens)
 - `_typography.scss` — `--font-sans`, Areal axis vars, and the `.text-heading` / `.text-body` text styles (literal values, no scale tokens)
 - `_motion.scss` — durations and easings, named by purpose
 - `_radius.scss`, `_shadow.scss`, `_breakpoints.scss`

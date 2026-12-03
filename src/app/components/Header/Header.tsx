@@ -3,11 +3,9 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Logo from "../Logo/Logo";
-import Nav from "../Nav/Nav";
 import styles from "./Header.module.scss";
 
-// Header trägt nur noch das Logo — die Haupt-Navigation lebt als floating Nav
-// (components/Nav) fixed am unteren Viewport-Rand.
+// Header trägt nur noch das Logo.
 const Header = () => {
 	const t = useTranslations("layout");
 
@@ -22,7 +20,6 @@ const Header = () => {
 					className={styles.logoButton}>
 					<Logo />
 				</Link>
-				<Nav />
 			</div>
 		</header>
 	);

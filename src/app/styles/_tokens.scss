@@ -8,18 +8,6 @@
 	--color-text-tertiary: var(--color-grey-800);
 	--color-text-inveted: var(--color-white);
 
-	--color-item-primary-bg-rest: var(--color-grey-600);
-	--color-item-primary-bg-hover: var(--color-grey-700);
-	--color-item-primary-bg-active: var(--color-white);
-
-	--color-item-secondary-rest: color-mix(in oklab, var(--color-white) 20%, transparent);
-	--color-item-secondary-hover: color-mix(in oklab, var(--color-white) 32%, transparent);
-	--color-item-secondary-active: color-mix(in oklab, var(--color-white) 44%, transparent);
-
-	--color-item-ghost-rest: transparent;
-	--color-item-ghost-hover: color-mix(in oklab, var(--color-white) 40%, transparent);
-	--color-item-ghost-active: color-mix(in oklab, var(--color-white) 55%, transparent);
-
 	--color-link-underline-default: var(--color-text-tertiary);
 	--color-link-underline-active: var(--color-text-secondary);
 
