@@ -1,10 +1,11 @@
 .section {
 	width: 100%;
+	max-width: 1024px;
 	position: relative;
 	display: flex;
 	
 	&.hero {
-		max-width: 640px;
+		max-width: 512px;
 		padding: 240px 0 0 0;
 		flex-direction: column;
 		gap: 24px;
@@ -28,7 +29,7 @@
 		flex-direction: row;
 		justify-content: center;
 		flex-wrap: wrap;
-		gap: 8px;
+		gap: 16px;
 	}
 }
 
