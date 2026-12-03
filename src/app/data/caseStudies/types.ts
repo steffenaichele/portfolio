@@ -5,7 +5,7 @@ export type CaseStudy = {
 	title: string;
 	timeframe?: string;
 
-	// Felder der Homepage-Karte (CaseStudyFolder). Alles außer headline ist
+	// Felder der Homepage-Karte (ProjectPreview). Alles außer headline ist
 	// optional: fehlt der Detail-Inhalt, bleibt die Karte eine reine Slab.
 	/** Editoriale Zeile — bewusst NICHT der Projekttitel. */
 	headline: string;
