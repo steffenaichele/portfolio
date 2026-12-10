@@ -1,0 +1,106 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import styles from "./SectionNav.module.scss";
+
+const SECTIONS = ["work", "about-me"] as const;
+
+const INDENT = 12; // = padding-left of the active link in SectionNav.module.scss
+
+// Pill follows the link's final width: padding animates, so offsetWidth would be mid-transition.
+const movePill = (nav: HTMLElement, link: HTMLElement) => {
+	const label = link.firstElementChild as HTMLElement;
+	const width = label.offsetWidth + (link.ariaCurrent ? INDENT : 0);
+	nav.style.setProperty("--pill-y", `${link.offsetTop}px`);
+	nav.style.setProperty("--pill-w", `${width}px`);
+};
+
+const SectionNav = () => {
+	const t = useTranslations("layout.nav");
+	const navRef = useRef<HTMLElement>(null);
+	const [active, setActive] = useState<(typeof SECTIONS)[number]>(SECTIONS[0]);
+	const [ready, setReady] = useState(false);
+	const lockedRef = useRef(false); // true while a link-click scroll is running
+
+	// Active = last section whose top passed the viewport's midline;
+	// at the page bottom the last section wins (it may be too short to reach the midline).
+	useEffect(() => {
+		const update = () => {
+			if (lockedRef.current) return;
+			const atBottom =
+				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+			let current: (typeof SECTIONS)[number] = SECTIONS[0];
+			for (const id of SECTIONS) {
+				const el = document.getElementById(id);
+				if (el && el.getBoundingClientRect().top <= window.innerHeight / 2) current = id;
+			}
+			setActive(atBottom ? SECTIONS[SECTIONS.length - 1] : current);
+		};
+		update();
+		window.addEventListener("scroll", update, { passive: true });
+		window.addEventListener("resize", update);
+		const unlock = () => {
+			lockedRef.current = false;
+			update();
+		};
+		window.addEventListener("scrollend", unlock);
+		return () => {
+			window.removeEventListener("scrollend", unlock);
+			window.removeEventListener("scroll", update);
+			window.removeEventListener("resize", update);
+		};
+	}, []);
+
+	// Center the indicator on the active link (transform only, see SectionNav.module.scss).
+	useEffect(() => {
+		const nav = navRef.current;
+		const link = nav?.querySelector<HTMLElement>(`[data-section="${active}"]`);
+		if (!nav || !link) return;
+		nav.style.setProperty("--indicator-y", `${link.offsetTop + link.offsetHeight / 2 - 2}px`);
+		const hovered = nav.querySelector<HTMLElement>("a:hover");
+		if (hovered) movePill(nav, hovered);
+		setReady(true);
+	}, [active]);
+
+	return (
+		<nav
+			ref={navRef}
+			className={styles.nav}
+			data-ready={ready || undefined}
+			onClick={(e) => {
+				const id = (e.target as HTMLElement).closest("a")?.dataset.section;
+				if (id !== "work" && id !== "about-me") return;
+				// Jump the indicator now; scroll updates are paused until the scroll ends
+				// (scrollend, or the timeout if no scroll happens, e.g. already at the target).
+				setActive(id);
+				lockedRef.current = true;
+				setTimeout(() => (lockedRef.current = false), 1000);
+			}}
+			onMouseOver={(e) => {
+				const link = (e.target as HTMLElement).closest<HTMLElement>("a");
+				if (!link) return;
+				if (navRef.current) movePill(navRef.current, link);
+			}}
+			aria-label={t("nav_label")}>
+			<a
+				href="#work"
+				data-section="work"
+				aria-current={active === "work" ? "location" : undefined}
+				className={`text-body ${styles.link}`}>
+				<span className={styles.label}>{t("work")}</span>
+			</a>
+			<a
+				href="#about-me"
+				data-section="about-me"
+				aria-current={active === "about-me" ? "location" : undefined}
+				className={`text-body ${styles.link}`}>
+				<span className={styles.label}>{t("about")}</span>
+			</a>
+			<span className={styles.indicator} aria-hidden="true" />
+			<span className={styles.pill} aria-hidden="true" />
+		</nav>
+	);
+};
+
+export default SectionNav;

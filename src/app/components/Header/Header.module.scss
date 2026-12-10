@@ -1,8 +1,10 @@
 @use "../../styles/breakpoints" as bp;
 
 .header {
-	grid-column: 1 / -1;
-	grid-row: 1 / 2;
+	position: fixed;
+	top: 24px;
+	left: 24px;
+	width: calc(100% - 48px); 
 	height: 32px;
 	z-index: 50;
 	align-self: start;
