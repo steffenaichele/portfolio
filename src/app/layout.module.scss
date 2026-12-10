@@ -17,124 +17,24 @@
 		position: relative;
 		width: 100%;
 		min-height: 100dvh;
-		padding: 0 32px;
+		padding: 24px;
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		grid-template-rows: 160px 1fr 32px;
+		gap: 16px;
 		color: var(--color-text-primary);
 		font-family: var(--font-sans);
 		text-wrap: balance;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 
-
-		.skipLink {
-			position: absolute;
-			width: 1px;
-			height: 1px;
-			padding: 0;
-			margin: -1px;
-			overflow: hidden;
-			clip: rect(0, 0, 0, 0);
-			white-space: nowrap;
-			border-width: 0;
-
-			&:focus {
-				position: absolute;
-				width: auto;
-				height: auto;
-				margin: 0;
-				overflow: visible;
-				clip: auto;
-				white-space: normal;
-				top: 1rem;
-				left: 1rem;
-				z-index: 50;
-				padding: 0.5rem 1rem;
-				background-color: var(--color-button-primary-bg);
-				color: var(--color-button-primary-label);
-			}
-		}
-
 		.main {
+			grid-column: 4 / -2;
+			grid-row: 2 / span 1;
 			width: 100%;
-			max-width: 1024px;
 			display: flex;
 			flex-direction: column;
-			align-items: center;
-			gap: 80px;
-		}
-
-		.bgGradient {
-			position: fixed;
-			width: 100%;
-			height: 560px;
-			top: 0;
-			left: 0;
-			z-index: -1;
-			overflow: hidden;
-			
-
-			.bgGradientInner {
-				position: absolute;
-				top: -240px;
-				left: -40%;
-				width: 180%;
-				height: 800px;
-				filter: blur(250px);
-
-				.bgGradientElement {
-					position: absolute;
-					border-radius: 100%;
-					
-					&:nth-child(1) {
-						top: 400px;
-						left: 5%;
-						width: 45%;
-						height: 400px;
-						background: var(--color-gradient-blue);
-					}
-
-					&:nth-child(2) {
-						top: 70px;
-						left: 10%;
-						width: 55%;
-						height: 310px;
-						background: var(--color-gradient-purple);
-					}
-
-					&:nth-child(3) {
-						top: 300px;
-						left: 35%;
-						width: 35%;
-						height: 420px;
-						background: var(--color-bg);
-					}
-
-					&:nth-child(4) {
-						top: 0;
-						left: 45%;
-						width: 50%;
-						height: 335px;
-						background: var(--color-gradient-pink);
-					}
-
-					&:nth-child(5) {
-						top: 250px;
-						left: 45%;
-						width: 45%;
-						height: 495px;
-						background: var(--color-gradient-peach);
-					}
-				}
-			}
-
-			.bgGradientBlend{
-					position: absolute;
-					top: 140px;
-					left: -40%;
-					width: 180%;
-					height: 840px;
-					background: var(--color-bg);
-					filter: blur(250px);
-				}
+			gap: 16px;
 		}
 	}
 }
