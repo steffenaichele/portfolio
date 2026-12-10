@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import WorkCard from "./components/WorkCard/WorkCard";
-import { caseStudies } from "./data/caseStudies";
+import placeholder1 from "@/images/placeholder1.jpg";
+import placeholder2 from "@/images/placeholder2.jpg";
+import placeholder4 from "@/images/placeholder4.png";
 import styles from "./page.module.scss";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,9 +21,29 @@ export default async function Home() {
 	return (
 		<>
 			<section id="work" className={styles.work}>
-				{caseStudies.map((caseStudy) => (
-					<WorkCard key={caseStudy.id} caseStudy={caseStudy} />
-				))}
+				<WorkCard
+					title="Strengthen a community by revamping the platform"
+					context="sauberle">
+					<Image
+						src={placeholder1}
+						alt=""
+						sizes="50vw"
+					/>
+				</WorkCard>
+				<WorkCard title="Eventmanagement, oida" context="sauberle">
+					<Image
+						src={placeholder2}
+						alt="Dashboard"
+						sizes="50vw"
+					/>
+				</WorkCard>
+				<WorkCard title="Habit App" context="sauberle">
+					<Image
+						src={placeholder4}
+						alt=""
+						sizes="50vw"
+					/>
+				</WorkCard>
 			</section>
 
 			<section id="about-me" className={styles.aboutme}>

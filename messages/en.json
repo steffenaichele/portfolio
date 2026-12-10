@@ -41,13 +41,6 @@
 		"slideshow_alt_2": "Project 2 preview",
 		"slideshow_alt_3": "Project 3 preview"
 	},
-	"workModal": {
-		"cta": "Read case study",
-		"previous": "Previous image",
-		"next": "Next image",
-		"close": "Close",
-		"counter": "{current} / {total}"
-	},
 	"cv": {
 		"meta_title": "CV – Steffen Aichele",
 		"meta_description": "Career history and education of Steffen Aichele, UI Designer & Frontend Developer.",

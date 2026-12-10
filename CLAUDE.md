@@ -17,11 +17,10 @@ Package manager is **pnpm** (`pnpm build` also runs the TypeScript check).
 **Translatable UI text and structured content are separate concerns.**
 
 - `messages/en.json` holds **only UI chrome**: headings, labels, aria-labels, meta titles/descriptions, button text.
-- `src/app/data/` holds **structured content**, typed, with English strings inline: case studies (one file per study in `caseStudies/`, registered in `caseStudies/index.ts`).
 
 Consequence: adding or editing content does not touch `messages/`, and a message file never grows arrays of domain objects.
 
-Work cards: each case study renders as a `WorkCard` on `/`. Clicking it opens a modal (info left, image carousel right) fed by the same `CaseStudy` entry.
+Work cards: `WorkCard` only renders text + one image (props `title`, `subline`, `image`, `alt`), passed from `page.tsx`. No modal, no data model.
 
 ### i18n
 - **EN-only at launch.** `locales = ["en"]`, `DEFAULT_LOCALE = "en"` in `src/i18n/config.ts`.
