@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import ImprintModal from "../ImprintModal/ImprintModal";
 import styles from "./Footer.module.scss";
 
 // Footer: Meta + Impressum. Ein Sprachumschalter kommt post-launch mit DE zurück.
@@ -16,9 +15,6 @@ const Footer = () => {
 					<p>
 						{t("built_with")} <span aria-hidden="true">✨</span>
 					</p>
-				</div>
-				<div className={styles.actions}>
-					<ImprintModal />
 				</div>
 			</div>
 		</footer>

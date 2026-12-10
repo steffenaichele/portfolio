@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import ProjectPreview from "./components/ProjectPreview/ProjectPreview";
+import WorkCard from "./components/WorkCard/WorkCard";
 import { caseStudies } from "./data/caseStudies";
 import styles from "./page.module.scss";
 
@@ -18,7 +18,13 @@ export default async function Home() {
 
 	return (
 		<>
-			<section className={`${styles.section} ${styles.hero}`}>
+			<section id="work" className={styles.work}>
+				{caseStudies.map((caseStudy) => (
+					<WorkCard key={caseStudy.id} caseStudy={caseStudy} />
+				))}
+			</section>
+
+			<section id="about-me" className={styles.aboutme}>
 				<p className={`text-body ${styles.greeting}`}>
 					{t("greeting")}
 				</p>
@@ -35,13 +41,6 @@ export default async function Home() {
 					height={76}
 					className={styles.heroImage}
 				/>
-			</section>
-			<section
-				id="case-studies"
-				className={`${styles.section} ${styles.caseStudies}`}>
-				{caseStudies.map((caseStudy) => (
-					<ProjectPreview key={caseStudy.id} caseStudy={caseStudy} />
-				))}
 			</section>
 		</>
 	);

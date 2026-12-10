@@ -1,21 +1,18 @@
 @use "../../styles/breakpoints" as bp;
 
 .header {
-	width: 100%;
-	position: fixed;
-	top: 0;
-	padding-top: 60px;
+	grid-column: 1 / -1;
+	grid-row: 1 / 2;
+	height: 32px;
 	z-index: 50;
+	align-self: start;
+	display: flex;
+	justify-content: space-between;
+	align-items: sta;
 
 	@media (width <= bp.$breakpoint-sm) {
 		padding-top: max(8rem, env(safe-area-inset-top));
 	}
 
-	.wrapper {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 16px;
-	}
 }
 

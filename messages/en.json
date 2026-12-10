@@ -39,23 +39,11 @@
 		"slideshow_alt_2": "Project 2 preview",
 		"slideshow_alt_3": "Project 3 preview"
 	},
-	"impressions": {
-		"meta_title": "Impressions – Steffen Aichele",
-		"meta_description": "A mix of selected work from client projects, my studies and other stops in my career so far.",
-		"page_title": "Impressions",
-		"page_description": "A mix of selected work from client projects, my studies and other stops in my career so far.",
-		"open_label": "Open {label}",
-		"zoom_label": "Zoom {label}",
-		"external_label": "Open {label} externally",
-		"modal_close": "Close modal",
-		"open_button": "Open"
-	},
-	"lightbox": {
-		"hint": "Press <kbd>Space</kbd> to preview",
-		"dialog_label": "Image preview",
+	"workModal": {
+		"cta": "Read case study",
 		"previous": "Previous image",
 		"next": "Next image",
-		"close": "Close preview",
+		"close": "Close",
 		"counter": "{current} / {total}"
 	},
 	"cv": {
