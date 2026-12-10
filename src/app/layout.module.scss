@@ -1,5 +1,6 @@
 :root {
 	scroll-behavior: smooth;
+	 // = top of the fixed SectionNav / first content row
 
 	@media (prefers-reduced-motion: reduce) {
 	:root {
@@ -34,7 +35,8 @@
 			width: 100%;
 			display: flex;
 			flex-direction: column;
-			gap: 16px;
+			gap: 320px;
+			
 		}
 	}
 }
