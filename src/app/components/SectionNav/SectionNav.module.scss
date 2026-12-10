@@ -15,7 +15,7 @@
 	align-items: center;
 	color: var(--color-text-tertiary);
 	transition:
-		color var(--duration-move) ease,
+		color var(--duration-move) var(--easing-ui),
 		padding-left var(--duration-move) var(--easing-ui),
 		transform var(--duration-state) var(--easing-ui);
 
@@ -72,7 +72,7 @@
 		opacity: 1;
 		transition:
 			transform var(--duration-move) var(--easing-ui),
-			background-color var(--duration-move) ease;
+			background-color var(--duration-move) var(--easing-ui);
 	}
 
 	// Same color change as the active link's label on hover.
@@ -95,14 +95,16 @@
 	top: 0;
 	width: calc(var(--pill-w, 0px) + 16px);
 	height: 32px;
-	transform: translateY(calc(var(--pill-y, 0px) - 4px));
+	// `translate` (not `transform`): the CSS order is translate → rotate → scale → transform,
+	// so a translateY in `transform` would be scaled too and the press feedback would drift upward.
+	translate: 0 calc(var(--pill-y, 0px) - 4px);
 	// border-radius: 8px;
 	background: white;
 	opacity: 0;
 	pointer-events: none;
 	transition:
 		opacity var(--duration-state) var(--easing-ui),
-		transform var(--duration-move) var(--easing-ui),
+		translate var(--duration-move) var(--easing-ui),
 		scale var(--duration-state) var(--easing-ui),
 		width var(--duration-move) var(--easing-ui);
 
