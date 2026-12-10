@@ -8,6 +8,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import Header from "./components/Header/Header";
+import SectionNav from "./components/SectionNav/SectionNav";
 import Footer from "./components/Footer/Footer";
 import styles from "./layout.module.scss";
 
@@ -63,6 +64,7 @@ export default async function RootLayout({
 			<body className={styles.body}>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<Header />
+					<SectionNav />
 					<main id="main-content" className={styles.main}>
 						{children}
 					</main>

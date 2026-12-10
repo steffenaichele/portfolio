@@ -5,6 +5,8 @@
 		},
 		"nav": {
 			"nav_label": "Navigation",
+			"work": "Work",
+			"about": "About",
 			"back_to_home": "Back to home",
 			"github_label": "GitHub (opens in new window)",
 			"linkedin_label": "LinkedIn (opens in new window)",

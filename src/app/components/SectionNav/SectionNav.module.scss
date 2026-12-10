@@ -1,0 +1,121 @@
+.nav {
+	position: fixed;
+	top: 200px;
+	left: 24px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start; // links hug their text, so the pill can match each link's width
+	gap: 8px;
+}
+
+.link {
+	position: relative;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	color: var(--color-text-tertiary);
+	transition:
+		color var(--duration-move) ease,
+		padding-left var(--duration-move) var(--easing-ui),
+		transform var(--duration-state) var(--easing-ui);
+
+	.label {
+		font-size: var(--font-size-sm);
+		line-height: 1;
+	}
+
+	&[aria-current="location"] {
+		color: var(--color-text-primary);
+		padding-left: 12px;
+	}
+
+	&:hover {
+		color: var(--color-text-primary);
+		filter: invert(1);
+
+		.indicator {
+			background: black;
+		}
+	}
+
+	&:active {
+		transform: scale(0.97);
+	}
+
+	// Fills the gap to the previous link so hover has no dead zone.
+	&:not(:first-child)::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		bottom: 100%;
+		height: 8px; // = .nav gap
+	}
+
+	&:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+}
+
+// 4px square left of the active link, slides vertically: only transform animates (compositor).
+.indicator {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 4px;
+	height: 4px;
+	background: var(--color-text-primary);
+	transform: translateY(var(--indicator-y, 0px));
+	opacity: 0;
+
+	[data-ready] > & {
+		opacity: 1;
+		transition:
+			transform var(--duration-move) var(--easing-ui),
+			background-color var(--duration-move) ease;
+	}
+
+	// Same color change as the active link's label on hover.
+	.nav:has(.link[aria-current="location"]:hover) & {
+		background: var(--color-text-secondary);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: none !important;
+	}
+}
+
+// Hover pill: visibility is CSS only (:has). Position/width are set by SectionNav on hover and
+// are never reset, so the pill fades out where it is and glides from there on the next hover.
+// (anchor() insets can't transition between different anchors, hence the vars.)
+.pill {
+	position: absolute;
+	z-index: -1;
+	left: -8px;
+	top: 0;
+	width: calc(var(--pill-w, 0px) + 16px);
+	height: 32px;
+	transform: translateY(calc(var(--pill-y, 0px) - 4px));
+	// border-radius: 8px;
+	background: white;
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		opacity var(--duration-state) var(--easing-ui),
+		transform var(--duration-move) var(--easing-ui),
+		scale var(--duration-state) var(--easing-ui),
+		width var(--duration-move) var(--easing-ui);
+
+	.nav:has(.link:hover) & {
+		opacity: 1;
+	}
+
+	// Same press feedback as the link.
+	.nav:has(.link:active) & {
+		scale: 0.97;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: opacity var(--duration-state) var(--easing-ui);
+	}
+}
