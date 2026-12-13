@@ -34,7 +34,9 @@ export default async function Home() {
 				</WorkCard>
 			</section>
 
-			<section id="about-me" className={`${styles.section} ${styles.aboutme}`}>
+			<section
+				id="about-me"
+				className={`${styles.section} ${styles.aboutme}`}>
 				<p className={`text-body ${styles.greeting}`}>
 					{t("greeting")}
 				</p>
@@ -68,7 +70,7 @@ export default async function Home() {
 								height={24}
 							/>
 							<h4 className={styles.cv_item__title}>
-								Future Forms
+								Freelance Visual & Product Designer
 							</h4>
 						</div>
 						<p className={styles.cv_item__description}>
@@ -79,18 +81,10 @@ export default async function Home() {
 						<div className={styles.cv_item_roles}>
 							<div className={styles.cv_item_role}>
 								<h5 className={styles.cv_item_role_title}>
-									Working Student UX Design & Engineering
+									Freelance Visual & Product Designer
 								</h5>
 								<p className={styles.cv_item_role_date}>
-									09/23 – 06/24
-								</p>
-							</div>
-							<div className={styles.cv_item_role}>
-								<h5 className={styles.cv_item_role_title}>
-									Interaction Design Intern
-								</h5>
-								<p className={styles.cv_item_role_date}>
-									03/23 – 08/23
+									[ Since 03/25 ]
 								</p>
 							</div>
 						</div>
@@ -119,7 +113,7 @@ export default async function Home() {
 									Working Student UX Design & Engineering
 								</h5>
 								<p className={styles.cv_item_role_date}>
-									09/23 – 06/24
+									[ 09/23 – 06/24 ]
 								</p>
 							</div>
 							<div className={styles.cv_item_role}>
@@ -127,7 +121,7 @@ export default async function Home() {
 									Interaction Design Intern
 								</h5>
 								<p className={styles.cv_item_role_date}>
-									03/23 – 08/23
+									[ 03/23 – 08/23 ]
 								</p>
 							</div>
 						</div>
@@ -142,7 +136,7 @@ export default async function Home() {
 								height={24}
 							/>
 							<h4 className={styles.cv_item__title}>
-								Future Forms
+								halbautomaten Communicationdesign
 							</h4>
 						</div>
 						<p className={styles.cv_item__description}>
@@ -153,18 +147,10 @@ export default async function Home() {
 						<div className={styles.cv_item_roles}>
 							<div className={styles.cv_item_role}>
 								<h5 className={styles.cv_item_role_title}>
-									Working Student UX Design & Engineering
+									Communicationdesigner
 								</h5>
 								<p className={styles.cv_item_role_date}>
-									09/23 – 06/24
-								</p>
-							</div>
-							<div className={styles.cv_item_role}>
-								<h5 className={styles.cv_item_role_title}>
-									Interaction Design Intern
-								</h5>
-								<p className={styles.cv_item_role_date}>
-									03/23 – 08/23
+									[ 03/22 – 02/23 ]
 								</p>
 							</div>
 						</div>
@@ -179,7 +165,7 @@ export default async function Home() {
 								height={24}
 							/>
 							<h4 className={styles.cv_item__title}>
-								Future Forms
+								amplify design
 							</h4>
 						</div>
 						<p className={styles.cv_item__description}>
@@ -190,18 +176,60 @@ export default async function Home() {
 						<div className={styles.cv_item_roles}>
 							<div className={styles.cv_item_role}>
 								<h5 className={styles.cv_item_role_title}>
-									Working Student UX Design & Engineering
+									Digital Designer (Working Student)
 								</h5>
 								<p className={styles.cv_item_role_date}>
-									09/23 – 06/24
+									[ 06/21 – 09/21 ]
+								</p>
+							</div>
+						</div>
+						<div className={styles.cv_item_roles}>
+							<div className={styles.cv_item_role}>
+								<h5 className={styles.cv_item_role_title}>
+									Digital Designer
+								</h5>
+								<p className={styles.cv_item_role_date}>
+									[ 01/20 – 03/21 ]
 								</p>
 							</div>
 							<div className={styles.cv_item_role}>
 								<h5 className={styles.cv_item_role_title}>
-									Interaction Design Intern
+									Apprenticeship as Media Designer for Digital
+									and Print Media (Conception and
+									Visualisation)
 								</h5>
 								<p className={styles.cv_item_role_date}>
-									03/23 – 08/23
+									[ 10/18 – 01/20 ]
+								</p>
+							</div>
+						</div>
+					</div>
+
+					<div className={styles.cv_item}>
+						<div className={styles.cv_item__header}>
+							<Image
+								src={placeholder1}
+								alt=""
+								width={24}
+								height={24}
+							/>
+							<h4 className={styles.cv_item__title}>
+								Paperdice Solutions
+							</h4>
+						</div>
+						<p className={styles.cv_item__description}>
+							lorem ipsum dolor sit amet, consectetur adipiscing
+							elit. Sed do eiusmod tempor incididunt ut labore et
+							dolore magna aliqua.
+						</p>
+						<div className={styles.cv_item_roles}>
+							<div className={styles.cv_item_role}>
+								<h5 className={styles.cv_item_role_title}>
+									Apprenticeship as Media Designer for Digital
+									and Print Media (Design and Technology)
+								</h5>
+								<p className={styles.cv_item_role_date}>
+									[ 07/17 – 09/18 ]
 								</p>
 							</div>
 						</div>
@@ -275,7 +303,8 @@ export default async function Home() {
 						<div className={styles.cv_item_roles}>
 							<div className={styles.cv_item_role}>
 								<h5 className={styles.cv_item_role_title}>
-									Allgemeine Hochschulreife Gestaltungs- und Medientechnik
+									Allgemeine Hochschulreife Gestaltungs- und
+									Medientechnik
 								</h5>
 								<p className={styles.cv_item_role_date}>
 									Sep 12 → Jul 16
