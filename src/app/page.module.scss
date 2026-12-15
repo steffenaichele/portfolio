@@ -154,3 +154,22 @@
 		}
 	}
 }
+
+.buttonTest {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+
+	.buttonTestGroup {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.buttonTestRow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px;
+	}
+}
