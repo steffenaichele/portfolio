@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import CvTabs from "./components/CvTabs/CvTabs";
 import WorkCard from "./components/WorkCard/WorkCard";
 import placeholder1 from "@/images/placeholder1.jpg";
 import placeholder2 from "@/images/placeholder2.jpg";
@@ -8,45 +9,35 @@ import placeholder4 from "@/images/placeholder4.png";
 import styles from "./page.module.scss";
 
 export async function generateMetadata(): Promise<Metadata> {
-	const t = await getTranslations('home');
+	const t = await getTranslations("home");
 	return {
-		title: t('meta_title'),
-		description: t('meta_description'),
+		title: t("meta_title"),
+		description: t("meta_description"),
 	};
 }
 
 export default async function Home() {
-	const t = await getTranslations('home');
+	const t = await getTranslations("home");
 
 	return (
 		<>
-			<section id="work" className={styles.work}>
+			<section id="work" className={`${styles.section} ${styles.work}`}>
 				<WorkCard
 					title="Strengthen a community by revamping the platform"
 					context="sauberle">
-					<Image
-						src={placeholder1}
-						alt=""
-						sizes="50vw"
-					/>
+					<Image src={placeholder1} alt="" sizes="50vw" />
 				</WorkCard>
 				<WorkCard title="Eventmanagement, oida" context="sauberle">
-					<Image
-						src={placeholder2}
-						alt="Dashboard"
-						sizes="50vw"
-					/>
+					<Image src={placeholder2} alt="Dashboard" sizes="50vw" />
 				</WorkCard>
 				<WorkCard title="Habit App" context="sauberle">
-					<Image
-						src={placeholder4}
-						alt=""
-						sizes="50vw"
-					/>
+					<Image src={placeholder4} alt="" sizes="50vw" />
 				</WorkCard>
 			</section>
 
-			<section id="about-me" className={styles.aboutme}>
+			<section
+				id="about-me"
+				className={`${styles.section} ${styles.aboutme}`}>
 				<p className={`text-body ${styles.greeting}`}>
 					{t("greeting")}
 				</p>
@@ -62,6 +53,337 @@ export default async function Home() {
 					width={76}
 					height={76}
 					className={styles.heroImage}
+				/>
+			</section>
+
+			<section id="cv" className={`${styles.section} ${styles.cv}`}>
+				<CvTabs
+					experience={
+						<div className={`${styles.cv_list}`}>
+							<div className={`${styles.cv_item} ${styles.current}`}>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												Since 03/25
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Freelance Visual & Product
+												Designer
+											</h5>
+										</div>
+									</div>
+								</div>
+								<p className={styles.cv_item__description}>
+									lorem ipsum dolor sit amet, consectetur
+									adipiscing elit. Sed do eiusmod tempor
+									incididunt ut labore et dolore magna aliqua.
+								</p>
+							</div>
+
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										Future Forms
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												09/23 → 06/24
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Working Student UX Design &
+												Engineering
+											</h5>
+										</div>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												03/23 → 08/23
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Interaction Design Intern
+											</h5>
+										</div>
+									</div>
+								</div>
+								<p className={styles.cv_item__description}>
+									lorem ipsum dolor sit amet, consectetur
+									adipiscing elit. Sed do eiusmod tempor
+									incididunt ut labore et dolore magna aliqua.
+								</p>
+							</div>
+
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										halbautomaten Communicationdesign
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												03/22 → 02/23
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Communicationdesigner
+											</h5>
+										</div>
+									</div>
+								</div>
+								<p className={styles.cv_item__description}>
+									lorem ipsum dolor sit amet, consectetur
+									adipiscing elit. Sed do eiusmod tempor
+									incididunt ut labore et dolore magna aliqua.
+								</p>
+							</div>
+
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										amplify design
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												06/21 → 09/21
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Digital Designer (Working
+												Student)
+											</h5>
+										</div>
+									</div>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												01/20 → 03/21
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Digital Designer
+											</h5>
+										</div>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												10/18 → 01/20
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Apprenticeship as Media Designer
+												for Digital and Print Media
+												(Conception and Visualisation)
+											</h5>
+										</div>
+									</div>
+								</div>
+								<p className={styles.cv_item__description}>
+									lorem ipsum dolor sit amet, consectetur
+									adipiscing elit. Sed do eiusmod tempor
+									incididunt ut labore et dolore magna aliqua.
+								</p>
+							</div>
+
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										Paperdice Solutions
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												07/17 → 09/18
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Apprenticeship as Media Designer
+												for Digital and Print Media
+												(Design and Technology)
+											</h5>
+										</div>
+									</div>
+								</div>
+								<p className={styles.cv_item__description}>
+									lorem ipsum dolor sit amet, consectetur
+									adipiscing elit. Sed do eiusmod tempor
+									incididunt ut labore et dolore magna aliqua.
+								</p>
+							</div>
+						</div>
+					}
+					education={
+						<div className={`${styles.cv_list}`}>
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										Hochschule für Gestaltung Schwäbisch
+										Gmünd
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={styles.cv_item_role_date}>
+												Mär 21 → Jul 24
+											</p>
+											<h5
+												className={styles.cv_item_role_title}>
+												Interaktionsgestaltung (BA)
+											</h5>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										Johannes-Gutenberg-Schule Stuttgart
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												Aug 18 → Jan 20
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Mediengestalter Digital & Print
+											</h5>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div className={styles.cv_item}>
+								<div className={styles.cv_item__header}>
+									<Image
+										src={placeholder1}
+										alt=""
+										className={styles.cv_item__logo}
+									/>
+									<h4 className={styles.cv_item__title}>
+										Gewerbliche Schule Schwäbisch Gmünd
+									</h4>
+								</div>
+								<div
+									className={styles.cv_item__roles_container}>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												Sep 12 → Jul 16
+											</p>
+											<h5
+												className={
+													styles.cv_item_role_title
+												}>
+												Allgemeine Hochschulreife
+												Gestaltungs- und Medientechnik
+											</h5>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					}
 				/>
 			</section>
 		</>

@@ -1,3 +1,8 @@
+.section {
+	scroll-snap-align: start;
+	min-height: calc(80dvh - 200px);
+}
+
 .work {
 	columns: 400px 2;
 }
@@ -18,5 +23,134 @@
 		margin-top: 20px;
 		border-radius: 10px;
 		box-shadow: var(--shadow);
+	}
+}
+
+.cv {
+	width: 100%;
+
+	.cv_list {
+		display: flex;
+		flex-direction: column;
+		gap: 80px;
+
+		.cv_item {
+			display: grid;
+			grid-template-columns: 44px minmax(0, 1fr) 1fr; // minmax(0, …): a long nowrap title must not widen the column
+			grid-template-rows: auto;
+			gap: 16px;
+
+			&.current {
+				
+			}
+
+			.cv_item__header {
+				grid-column: 1 / -1;
+				grid-row: 1 / 2;
+				display: grid;
+				grid-template-columns: subgrid;
+				align-items: center;
+				gap: 12px;
+
+				.cv_item__logo {
+					grid-column: 1 / 2;
+					grid-row: 1 / 2;
+					width: 32px;
+					margin-right: 16px;
+					aspect-ratio: 1/1;
+					border-radius: 4px;
+				}
+
+				.cv_item__title {
+					grid-column: 2 / -1;
+					grid-row: 1 / 2;
+					color: var(--color-text-primary);
+					font-size: 1.25rem;
+					line-height: 1rem;
+					letter-spacing: -0.2px;
+					font-weight: 500;
+					letter-spacing: -0.2px;
+					white-space: nowrap;
+				}
+			}
+
+			.cv_item__description {
+				grid-column: 2 / span 1;
+				grid-row: 2 / 3;
+				color: var(--color-text-secondary);
+				font-size: 1rem;
+				line-height: 1.5;
+				letter-spacing: -0.2px;
+			}
+
+			.cv_item__roles_container {
+				grid-column: 3 / span 1;
+				grid-row: 2 / 3;
+				padding: 12px;
+				display: flex;
+				flex-direction: column;
+				background-color: var(--color-grey-1000);
+				border-radius: 12px;
+
+				.cv_item_roles {
+					max-width: 100%;
+					display: flex;
+					flex-direction: column;
+					gap: 16px;
+
+					&:not(:first-of-type) {
+						margin-top: 32px;
+					}
+
+					.cv_item_role {
+						display: flex;
+						flex-direction: row;
+						gap: 16px;
+
+						&:not(:last-of-type) {
+							.cv_item_role_date::after {
+								content: "";
+								position: absolute;
+								top: 24px;
+								left: 50%;
+								transform: translateX(-50%);
+								width: 2px;
+								height: 100%;
+								background-color: var(--color-white);
+							}
+						}
+
+						.cv_item_role_date {
+							position: relative;
+							display: flex;
+							align-items: center;
+							justify-content: center;
+							height: 24px;
+							padding: 0 8px;
+							color: var(--color-grey-1100);
+							background-color: var(--color-white);
+							border-radius: 4px;
+							font-size: 1rem;
+							line-height: 1;
+							white-space: nowrap;
+							flex-shrink: 0;
+							font-weight: 450;
+							// Set here, not via --font-axis-mono: body resolves that var once, so overrides never reach children.
+							font-variation-settings:
+								"MONO" 100,
+								"DRKM" var(--font-axis-darkmode);
+							letter-spacing: -1px;
+						}
+
+						.cv_item_role_title {
+							color: var(--color-text-primary);
+							font-size: 1rem;
+							line-height: 1.4rem;
+							letter-spacing: -0.2px;
+						}
+					}
+				}
+			}
+		}
 	}
 }

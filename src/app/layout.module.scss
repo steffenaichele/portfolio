@@ -1,5 +1,12 @@
 :root {
+
+	--max-content-width: 1600px;
+	--column-count: 12;
+	--gutter: 24px;
+	--col: calc((var(--max-content-width) - (var(--column-count) - 1) * var(--gutter)) / var(--column-count));
+
 	scroll-behavior: smooth;
+	 // = top of the fixed SectionNav / first content row
 
 	@media (prefers-reduced-motion: reduce) {
 	:root {
@@ -19,7 +26,10 @@
 		min-height: 100dvh;
 		padding: 24px;
 		display: grid;
-		grid-template-columns: repeat(12, 1fr);
+		grid-template-columns: 
+			minmax(0, 1fr)
+			repeat(var(--column-count), minmax(0, var(--col)))
+			minmax(0, 1fr);
 		grid-template-rows: 160px 1fr 32px;
 		gap: 16px;
 		color: var(--color-text-primary);
@@ -29,12 +39,12 @@
 		-moz-osx-font-smoothing: grayscale;
 
 		.main {
-			grid-column: 4 / -2;
+			grid-column: 4 / -4;
 			grid-row: 2 / span 1;
 			width: 100%;
 			display: flex;
 			flex-direction: column;
-			gap: 16px;
+			gap: 320px;
 		}
 	}
 }

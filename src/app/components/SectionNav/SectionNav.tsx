@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import styles from "./SectionNav.module.scss";
 
-const SECTIONS = ["work", "about-me"] as const;
+const SECTIONS = ["work", "about-me", "cv"] as const;
 
 const INDENT = 12; // = padding-left of the active link in SectionNav.module.scss
 
@@ -22,18 +22,24 @@ const SectionNav = () => {
 	const [active, setActive] = useState<(typeof SECTIONS)[number]>(SECTIONS[0]);
 	const [ready, setReady] = useState(false);
 	const lockedRef = useRef(false); // true while a link-click scroll is running
+	const scrollingRef = useRef(false); // true once that scroll actually started
 
-	// Active = last section whose top passed the viewport's midline;
-	// at the page bottom the last section wins (it may be too short to reach the midline).
+	// Active = last section whose top reached the nav's top edge, which is also where scroll-snap
+	// parks a section (scroll-padding-top). A midline would flip too early and fight the snap.
+	// At the page bottom the last section wins (it may be too short to reach the line).
 	useEffect(() => {
 		const update = () => {
-			if (lockedRef.current) return;
+			if (lockedRef.current) {
+				scrollingRef.current = true;
+				return;
+			}
 			const atBottom =
 				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+			const line = (navRef.current?.getBoundingClientRect().top ?? 0) + 2;
 			let current: (typeof SECTIONS)[number] = SECTIONS[0];
 			for (const id of SECTIONS) {
 				const el = document.getElementById(id);
-				if (el && el.getBoundingClientRect().top <= window.innerHeight / 2) current = id;
+				if (el && el.getBoundingClientRect().top <= line) current = id;
 			}
 			setActive(atBottom ? SECTIONS[SECTIONS.length - 1] : current);
 		};
@@ -70,12 +76,16 @@ const SectionNav = () => {
 			data-ready={ready || undefined}
 			onClick={(e) => {
 				const id = (e.target as HTMLElement).closest("a")?.dataset.section;
-				if (id !== "work" && id !== "about-me") return;
+				if (id !== "work" && id !== "about-me" && id !== "cv") return;
 				// Jump the indicator now; scroll updates are paused until the scroll ends
-				// (scrollend, or the timeout if no scroll happens, e.g. already at the target).
+				// (scrollend). No scroll event within 150ms means nothing will scroll (already at
+				// the target), so unlock. A fixed timeout would end mid-scroll on long jumps.
 				setActive(id);
 				lockedRef.current = true;
-				setTimeout(() => (lockedRef.current = false), 1000);
+				scrollingRef.current = false;
+				setTimeout(() => {
+					if (!scrollingRef.current) lockedRef.current = false;
+				}, 150);
 			}}
 			onMouseOver={(e) => {
 				const link = (e.target as HTMLElement).closest<HTMLElement>("a");
@@ -96,6 +106,13 @@ const SectionNav = () => {
 				aria-current={active === "about-me" ? "location" : undefined}
 				className={`text-body ${styles.link}`}>
 				<span className={styles.label}>{t("about")}</span>
+			</a>
+			<a
+				href="#cv"
+				data-section="cv"
+				aria-current={active === "cv" ? "location" : undefined}
+				className={`text-body ${styles.link}`}>
+				<span className={styles.label}>{t("cv")}</span>
 			</a>
 			<span className={styles.indicator} aria-hidden="true" />
 			<span className={styles.pill} aria-hidden="true" />
