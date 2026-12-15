@@ -1,7 +1,8 @@
 {
 	"layout": {
 		"header": {
-			"logo_label": "Steffen Aichele – Home"
+			"logo_label": "Steffen Aichele – Home",
+			"theme_toggle": "Dark mode"
 		},
 		"nav": {
 			"nav_label": "Navigation",

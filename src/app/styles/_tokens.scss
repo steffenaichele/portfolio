@@ -1,35 +1,123 @@
+// Semantic tokens. Light and dark are defined separately and in full, so each
+// mode can pick different scale steps. Keep both mixins in sync: every token
+// must exist in both.
+
 :root {
 	--max-width: 768px;
+}
 
-	--color-bg: var(--color-grey-1100);
+@mixin light {
+	--font-axis-darkmode: 0;
 
-	--color-text-primary: var(--color-grey-100);
-	--color-text-secondary: var(--color-grey-900);
-	--color-text-tertiary: var(--color-grey-800);
-	--color-text-inverted: var(--color-white);
+	--color-bg: var(--color-white);
 
-	--color-link-underline-default: var(--color-text-tertiary);
-	--color-link-underline-active: var(--color-text-secondary);
+	--color-transparent: var(--color-black-transparent);
+	--color-transparent-hover: var(--color-gray-a3);
+	--color-transparent-active: var(--color-gray-a4);
 
-	--color-control-bg: color-mix(in oklch, var(--color-white) 20%, transparent);
-	--color-control-stroke: color-mix(in oklch, var(--color-white) 30%, transparent);
+	--color-foreground-primary: var(--color-gray-a12);
+	--color-foreground-paragraph: var(--color-gray-a9);
+	--color-foreground-secondary: var(--color-gray-a11);
+	--color-foreground-tertiary: var(--color-gray-a9);
+	--color-foreground-on-inverted: var(--color-white);
 
-	--color-button-primary-label: var(--color-text-primary);
-	--color-button-primary-icon: var(--color-text-secondary);
-	--color-button-primary-bg: var(--color-grey-600);
-	--color-button-primary-bg-hover: var(--color-grey-700);
+	--color-surface-container: var(--color-gray-1);
+	--color-surface-card: var(--color-gray-1);
+	--color-surface-sunken: var(--color-black-a1);
+	--color-surface-modal: var(--color-white);
+	--color-surface-overlay: var(--color-black-a6);
 
-	--color-section-devider: var(--color-grey-600);
+	--color-component-default: var(--color-gray-a3);
+	--color-component-hover: var(--color-gray-a4);
+	--color-component-active: var(--color-gray-a5);
+	--color-component-inverted-default: var(--color-black-a12);
+	--color-component-inverted-hover: var(--color-black-a10);
+	--color-component-inverted-active: var(--color-black-a9);
+	--color-component-sunken: var(--color-white);
+	--color-component-inverted: var(--color-white-a2);
+	--color-component-subtle: var(--color-white);
+	--color-component-subtle-hover: var(--color-white);
+	--color-component-strong: var(--color-white);
+	--color-component-strong-hover: var(--color-gray-2);
 
-	--color-case-tag-bg: var(--color-grey-600);
-	--color-case-shot-bg: var(--color-grey-500);
-	--color-case-shot-stroke: var(--color-grey-600);
+	--color-button-primary-label: var(--color-foreground-primary);
+	--color-button-primary-icon: var(--color-foreground-secondary);
+	--color-button-primary-bg: var(--color-gray-6);
+	--color-button-primary-bg-hover: var(--color-gray-7);
 
-	--color-surface-bg: var(--color-white);
-	--color-surface-bg-hover: var(--color-grey-400);
+	--color-section-devider: var(--color-gray-6);
 
-	--color-modal-backdrop: rgb(0 0 0 / 60%);
+	--color-case-tag-bg: var(--color-gray-6);
+	--color-case-shot-bg: var(--color-gray-5);
+	--color-case-shot-stroke: var(--color-gray-6);
 
-	--color-toast-success-icon: var(--color-emerald-600);
-	--color-toast-error-icon: var(--color-orange-600);
+	--color-surface-bg: var(--color-gray-1);
+	--color-surface-bg-hover: var(--color-gray-4);
+
+	--color-modal-backdrop: var(--color-black-a8);
+}
+
+@mixin dark {
+	--font-axis-darkmode: 1;
+
+	--color-bg: var(--color-gray-1);
+
+	--color-transparent: var(--color-black-transparent);
+	--color-transparent-hover: var(--color-gray-a4);
+	--color-transparent-active: var(--color-gray-a5);
+
+	--color-foreground-primary: var(--color-gray-12);
+	--color-foreground-paragraph: var(--color-white-a10);
+	--color-foreground-secondary: var(--color-gray-a11);
+	--color-foreground-tertiary: var(--color-gray-a9);
+	--color-foreground-on-inverted: var(--color-black);
+
+	--color-surface-container: var(--color-gray-1);
+	--color-surface-card: var(--color-gray-a2);
+	--color-surface-sunken: var(--color-black-a6);
+	--color-surface-modal: var(--color-gray-3);
+	--color-surface-overlay: var(--color-black-a8);
+
+	--color-component-default: var(--color-gray-a3);
+	--color-component-hover: var(--color-gray-a4);
+	--color-component-active: var(--color-gray-a5);
+	--color-component-inverted-default: var(--color-white-a12);
+	--color-component-inverted-hover: var(--color-white-a10);
+	--color-component-inverted-active: var(--color-white-a9);
+	--color-component-sunken: var(--color-gray-4);
+	--color-component-inverted: var(--color-black-a2);
+	--color-component-subtle: var(--color-gray-a2);
+	--color-component-subtle-hover: var(--color-gray-a3);
+	--color-component-strong: var(--color-gray-a3);
+	--color-component-strong-hover: var(--color-gray-a4);
+
+	--color-button-primary-label: var(--color-foreground-primary);
+	--color-button-primary-icon: var(--color-foreground-secondary);
+	--color-button-primary-bg: var(--color-gray-6);
+	--color-button-primary-bg-hover: var(--color-gray-7);
+
+	--color-section-devider: var(--color-gray-6);
+
+	--color-case-tag-bg: var(--color-gray-6);
+	--color-case-shot-bg: var(--color-gray-5);
+	--color-case-shot-stroke: var(--color-gray-6);
+
+	--color-surface-bg: var(--color-gray-1);
+	--color-surface-bg-hover: var(--color-gray-4);
+
+	--color-modal-backdrop: var(--color-black-a8);
+}
+
+:root {
+	@include light;
+}
+
+:root[data-theme="dark"] {
+	@include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		@include dark;
+	}
 }

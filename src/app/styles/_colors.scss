@@ -1,27 +1,72 @@
-// Primitive color palette — synced from Figma "_primitive" variable
-// collection. Do not use directly in components; reference semantic
-// tokens in _tokens.scss instead.
-:root {
-	--color-white: #fff;
-	--color-black: #000;
-	
-	// Grey — synced from Figma "color/grey"
-	--color-grey-0: #FFFFFF;
-	--color-grey-100: #FDFAFA;
-	--color-grey-200: #F8F6F6;
-	--color-grey-300: #EFEDED;
-	--color-grey-400: #E6E3E3;
-	--color-grey-500: #DEDCDC;
-	--color-grey-600: #C9C7C7;
-	--color-grey-700: #ABA9A9;
-	--color-grey-800: #807D7D;
-	--color-grey-900: #666464;
-	--color-grey-1000: #383737;
-	--color-grey-1100: #0D0C0C;
+// Primitive color palette. Do not use directly in components; reference
+// semantic tokens in _tokens.scss instead.
+//
+// Four 12-step scales, named --color-gray-<step>, --color-gray-a<step>, --color-black-a<step>, --color-white-a<step>:
+//   gray    — solid, changes per mode
+//   gray-a  — alpha, changes per mode
+//   black-a / white-a — alpha, identical in both modes
+// Plus single values: --color-black, --color-white, --color-black-transparent,
+// --color-white-transparent (also identical in both modes).
+//
+// TODO: placeholder values — paste the real ones into the lists below.
 
-	// Gradient — Figma "Selection colors"
-	--color-gradient-blue: #AEC1EA;
-	--color-gradient-purple: #CDBDF2;
-	--color-gradient-pink: #F0BFCC;
-	--color-gradient-peach: #FBDCC4;
+@use "sass:list";
+
+$gray-light:
+	#fcfcfc, #f9f9f9, #f0f0f0, #e8e8e8, #e0e0e0, #d9d9d9, #cecece, #bbbbbb,
+	#8d8d8d, #838383, #646464, #202020;
+$gray-dark:
+	#111111, #191919, #222222, #2a2a2a, #313131, #3a3a3a, #484848, #606060,
+	#6e6e6e, #7b7b7b, #b4b4b4, #eeeeee;
+
+$gray-a-light:
+	rgb(0 0 0 / 1%), rgb(0 0 0 / 2%), rgb(0 0 0 / 6%), rgb(0 0 0 / 9%),
+	rgb(0 0 0 / 12%), rgb(0 0 0 / 15%), rgb(0 0 0 / 19%), rgb(0 0 0 / 27%),
+	rgb(0 0 0 / 45%), rgb(0 0 0 / 49%), rgb(0 0 0 / 61%), rgb(0 0 0 / 88%);
+$gray-a-dark:
+	rgb(255 255 255 / 0%), rgb(255 255 255 / 4%), rgb(255 255 255 / 7%), rgb(255 255 255 / 11%),
+	rgb(255 255 255 / 13%), rgb(255 255 255 / 17%), rgb(255 255 255 / 23%), rgb(255 255 255/ 33%),
+	rgb(255 255 255/ 39%), rgb(255 255 255 / 44%), rgb(255 255 255 / 69%), rgb(255 255 255 / 93%);
+
+$black-a:
+	rgb(0 0 0 / 5%), rgb(0 0 0 / 10%), rgb(0 0 0 / 15%), rgb(0 0 0 / 20%),
+	rgb(0 0 0 / 30%), rgb(0 0 0 / 40%), rgb(0 0 0 / 50%), rgb(0 0 0 / 60%),
+	rgb(0 0 0 / 70%), rgb(0 0 0 / 80%), rgb(0 0 0 / 90%), rgb(0 0 0 / 95%);
+$white-a:
+	rgb(255 255 255 / 5%), rgb(255 255 255 / 10%), rgb(255 255 255 / 15%),
+	rgb(255 255 255 / 20%), rgb(255 255 255 / 30%), rgb(255 255 255 / 40%),
+	rgb(255 255 255 / 50%), rgb(255 255 255 / 60%), rgb(255 255 255 / 70%),
+	rgb(255 255 255 / 80%), rgb(255 255 255 / 90%), rgb(255 255 255 / 95%);
+
+@mixin scale($name, $values) {
+	@for $i from 1 through 12 {
+		--color-#{$name}#{$i}: #{list.nth($values, $i)};
+	}
+}
+
+:root {
+	@include scale("gray-", $gray-light);
+	@include scale("gray-a", $gray-a-light);
+	@include scale("black-a", $black-a);
+	@include scale("white-a", $white-a);
+
+	--color-black: #000;
+	--color-white: #fff;
+	--color-black-transparent: rgb(0 0 0 / 0%);
+	--color-white-transparent: rgb(255 255 255 / 0%);
+}
+
+@mixin dark {
+	@include scale("gray-", $gray-dark);
+	@include scale("gray-a", $gray-a-dark);
+}
+
+:root[data-theme="dark"] {
+	@include dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		@include dark;
+	}
 }

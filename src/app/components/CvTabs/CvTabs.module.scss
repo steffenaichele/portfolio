@@ -27,7 +27,7 @@
 			height: 48px;
 			// `translate` (not `transform`) so the press `scale` doesn't distort the offset.
 			translate: var(--pill-x, 0px) 0;
-			background: white;
+			background: var(--color-component-inverted-default);
 			opacity: 0;
 			pointer-events: none;
 			transition:
@@ -48,7 +48,7 @@
 		height: 24px;
 		display: flex;
 		align-items: center;
-		color: var(--color-text-tertiary);
+		color: var(--color-foreground-tertiary);
 		transition:
 			color var(--duration-move) var(--easing-ui),
 			transform var(--duration-state) var(--easing-ui);
@@ -59,12 +59,11 @@
 		}
 
 		&[aria-selected="true"] {
-			color: var(--color-text-primary);
+			color: var(--color-foreground-primary);
 		}
 
 		&:hover {
-			color: var(--color-text-primary);
-			filter: invert(1);
+			color: var(--color-foreground-on-inverted);
 		}
 
 		&:active {
