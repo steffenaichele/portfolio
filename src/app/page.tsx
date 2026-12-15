@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { RiAddLine, RiArrowRightLine } from "@remixicon/react";
+import { RiAddLine, RiArrowRightLine, RiArrowRightUpLine } from "@remixicon/react";
 import Button from "./components/Button/Button";
 import Icon from "./components/Icon";
 import CvTabs from "./components/CvTabs/CvTabs";
@@ -67,16 +67,17 @@ export default async function Home() {
 					experience={
 						<div className={`${styles.cv_list}`}>
 							<div className={`${styles.cv_item} ${styles.current}`}>
+								<div className={styles.cv_item__header}>
+									<p className={styles.cv_item__description}>
+										lorem ipsum dolor sit amet, consectetur
+										adipiscing elit. Sed do eiusmod tempor
+										incididunt ut labore et dolore magna aliqua.
+									</p>
+								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												Since 03/25
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
@@ -84,14 +85,15 @@ export default async function Home() {
 												Freelance Visual & Product
 												Designer
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												Since 03/25
+											</p>
 										</div>
 									</div>
 								</div>
-								<p className={styles.cv_item__description}>
-									lorem ipsum dolor sit amet, consectetur
-									adipiscing elit. Sed do eiusmod tempor
-									incididunt ut labore et dolore magna aliqua.
-								</p>
 							</div>
 
 							<div className={styles.cv_item}>
@@ -104,17 +106,26 @@ export default async function Home() {
 									<h4 className={styles.cv_item__title}>
 										Future Forms
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="Future Forms website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
+									<p className={styles.cv_item__description}>
+										lorem ipsum dolor sit amet, consectetur
+										adipiscing elit. Sed do eiusmod tempor
+										incididunt ut labore et dolore magna aliqua.
+									</p>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												09/23 → 06/24
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
@@ -122,28 +133,29 @@ export default async function Home() {
 												Working Student UX Design &
 												Engineering
 											</h5>
-										</div>
-										<div className={styles.cv_item_role}>
 											<p
 												className={
 													styles.cv_item_role_date
 												}>
-												03/23 → 08/23
+												09/23 → 06/24
 											</p>
+										</div>
+										<div className={styles.cv_item_role}>
 											<h5
 												className={
 													styles.cv_item_role_title
 												}>
 												Interaction Design Intern
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												03/23 → 08/23
+											</p>
 										</div>
 									</div>
 								</div>
-								<p className={styles.cv_item__description}>
-									lorem ipsum dolor sit amet, consectetur
-									adipiscing elit. Sed do eiusmod tempor
-									incididunt ut labore et dolore magna aliqua.
-								</p>
 							</div>
 
 							<div className={styles.cv_item}>
@@ -156,31 +168,41 @@ export default async function Home() {
 									<h4 className={styles.cv_item__title}>
 										halbautomaten Communicationdesign
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="halbautomaten Communicationdesign website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
+									<p className={styles.cv_item__description}>
+										lorem ipsum dolor sit amet, consectetur
+										adipiscing elit. Sed do eiusmod tempor
+										incididunt ut labore et dolore magna aliqua.
+									</p>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												03/22 → 02/23
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
 												}>
 												Communicationdesigner
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												03/22 → 02/23
+											</p>
 										</div>
 									</div>
 								</div>
-								<p className={styles.cv_item__description}>
-									lorem ipsum dolor sit amet, consectetur
-									adipiscing elit. Sed do eiusmod tempor
-									incididunt ut labore et dolore magna aliqua.
-								</p>
 							</div>
 
 							<div className={styles.cv_item}>
@@ -193,17 +215,26 @@ export default async function Home() {
 									<h4 className={styles.cv_item__title}>
 										amplify design
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="amplify design website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
+									<p className={styles.cv_item__description}>
+										lorem ipsum dolor sit amet, consectetur
+										adipiscing elit. Sed do eiusmod tempor
+										incididunt ut labore et dolore magna aliqua.
+									</p>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												06/21 → 09/21
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
@@ -211,30 +242,30 @@ export default async function Home() {
 												Digital Designer (Working
 												Student)
 											</h5>
-										</div>
-									</div>
-									<div className={styles.cv_item_roles}>
-										<div className={styles.cv_item_role}>
 											<p
 												className={
 													styles.cv_item_role_date
 												}>
-												01/20 → 03/21
+												06/21 → 09/21
 											</p>
+										</div>
+									</div>
+									<div className={styles.cv_item_roles}>
+										<div className={styles.cv_item_role}>
 											<h5
 												className={
 													styles.cv_item_role_title
 												}>
 												Digital Designer
 											</h5>
-										</div>
-										<div className={styles.cv_item_role}>
 											<p
 												className={
 													styles.cv_item_role_date
 												}>
-												10/18 → 01/20
+												01/20 → 03/21
 											</p>
+										</div>
+										<div className={styles.cv_item_role}>
 											<h5
 												className={
 													styles.cv_item_role_title
@@ -243,14 +274,15 @@ export default async function Home() {
 												for Digital and Print Media
 												(Conception and Visualisation)
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												10/18 → 01/20
+											</p>
 										</div>
 									</div>
 								</div>
-								<p className={styles.cv_item__description}>
-									lorem ipsum dolor sit amet, consectetur
-									adipiscing elit. Sed do eiusmod tempor
-									incididunt ut labore et dolore magna aliqua.
-								</p>
 							</div>
 
 							<div className={styles.cv_item}>
@@ -263,17 +295,26 @@ export default async function Home() {
 									<h4 className={styles.cv_item__title}>
 										Paperdice Solutions
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="Paperdice Solutions website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
+									<p className={styles.cv_item__description}>
+										lorem ipsum dolor sit amet, consectetur
+										adipiscing elit. Sed do eiusmod tempor
+										incididunt ut labore et dolore magna aliqua.
+									</p>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												07/17 → 09/18
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
@@ -282,14 +323,15 @@ export default async function Home() {
 												for Digital and Print Media
 												(Design and Technology)
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												07/17 → 09/18
+											</p>
 										</div>
 									</div>
 								</div>
-								<p className={styles.cv_item__description}>
-									lorem ipsum dolor sit amet, consectetur
-									adipiscing elit. Sed do eiusmod tempor
-									incididunt ut labore et dolore magna aliqua.
-								</p>
 							</div>
 						</div>
 					}
@@ -306,19 +348,29 @@ export default async function Home() {
 										Hochschule für Gestaltung Schwäbisch
 										Gmünd
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="Hochschule für Gestaltung Schwäbisch Gmünd website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={styles.cv_item_role_date}>
-												Mär 21 → Jul 24
-											</p>
 											<h5
 												className={styles.cv_item_role_title}>
 												Interaktionsgestaltung (BA)
 											</h5>
+											<p
+												className={styles.cv_item_role_date}>
+												Mär 21 → Jul 24
+											</p>
 										</div>
 									</div>
 								</div>
@@ -334,23 +386,33 @@ export default async function Home() {
 									<h4 className={styles.cv_item__title}>
 										Johannes-Gutenberg-Schule Stuttgart
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="Johannes-Gutenberg-Schule Stuttgart website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												Aug 18 → Jan 20
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
 												}>
 												Mediengestalter Digital & Print
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												Aug 18 → Jan 20
+											</p>
 										</div>
 									</div>
 								</div>
@@ -366,17 +428,21 @@ export default async function Home() {
 									<h4 className={styles.cv_item__title}>
 										Gewerbliche Schule Schwäbisch Gmünd
 									</h4>
+									<Button
+										variant="transparent"
+										size="sm"
+										content="icon"
+										href="https://example.com"
+										external
+										className={styles.cv_item__link}
+										aria-label="Gewerbliche Schule Schwäbisch Gmünd website (opens in new window)">
+										<Icon icon={RiArrowRightUpLine} />
+									</Button>
 								</div>
 								<div
 									className={styles.cv_item__roles_container}>
 									<div className={styles.cv_item_roles}>
 										<div className={styles.cv_item_role}>
-											<p
-												className={
-													styles.cv_item_role_date
-												}>
-												Sep 12 → Jul 16
-											</p>
 											<h5
 												className={
 													styles.cv_item_role_title
@@ -384,6 +450,12 @@ export default async function Home() {
 												Allgemeine Hochschulreife
 												Gestaltungs- und Medientechnik
 											</h5>
+											<p
+												className={
+													styles.cv_item_role_date
+												}>
+												Sep 12 → Jul 16
+											</p>
 										</div>
 									</div>
 								</div>
