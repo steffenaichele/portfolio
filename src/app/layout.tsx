@@ -24,6 +24,11 @@ const Areal = localFont({
 	display: "swap",
 });
 
+const DepartureMono = localFont({
+	src: "../fonts/DepartureMono-Regular.woff2",
+	variable: "--departure-mono",
+	display: "swap",
+});
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://steffenaichele.xyz"),
@@ -61,7 +66,7 @@ export default async function RootLayout({
 			lang={locale}
 			data-scroll-behavior="smooth"
 			suppressHydrationWarning
-			className={`${styles.html} ${Areal.variable}`}>
+			className={`${styles.html} ${Areal.variable} ${DepartureMono.variable}`}>
 			<head>
 				<script
 					dangerouslySetInnerHTML={{
