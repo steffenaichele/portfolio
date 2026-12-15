@@ -1,0 +1,92 @@
+.tabs {
+	--gap: 16px;
+
+	.list {
+		position: relative;
+		isolation: isolate; // keeps the pill (z-index -1) inside the list
+		display: flex;
+		gap: var(--gap);
+		margin-bottom: 32px;
+
+		&:has(.tab:hover) .pill {
+			opacity: 1;
+		}
+
+		&:has(.tab:active) .pill {
+			scale: 0.97;
+		}
+
+		// Visibility is CSS only (:has); position/width are set on hover and never reset, so the pill
+		// fades out where it is and glides from there on the next hover.
+		.pill {
+			position: absolute;
+			z-index: -1;
+			left: -8px;
+			top: -12px;
+			width: calc(var(--pill-w, 0px) + 16px);
+			height: 48px;
+			// `translate` (not `transform`) so the press `scale` doesn't distort the offset.
+			translate: var(--pill-x, 0px) 0;
+			background: white;
+			opacity: 0;
+			pointer-events: none;
+			transition:
+				opacity var(--duration-state) var(--easing-ui),
+				translate var(--duration-move) var(--easing-ui),
+				scale var(--duration-state) var(--easing-ui),
+				width var(--duration-move) var(--easing-ui);
+
+			@media (prefers-reduced-motion: reduce) {
+				transition: opacity var(--duration-state) var(--easing-ui);
+			}
+		}
+	}
+
+	// Horizontal take on SectionNav: same hover pill and press feedback.
+	.tab {
+		position: relative;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		color: var(--color-text-tertiary);
+		transition:
+			color var(--duration-move) var(--easing-ui),
+			transform var(--duration-state) var(--easing-ui);
+
+		.label {
+			font-size: 32px;
+			line-height: 1;
+		}
+
+		&[aria-selected="true"] {
+			color: var(--color-text-primary);
+		}
+
+		&:hover {
+			color: var(--color-text-primary);
+			filter: invert(1);
+		}
+
+		&:active {
+			transform: scale(0.97);
+		}
+
+		// Fills the gap to the previous tab so hover has no dead zone.
+		&:not(:first-child)::before {
+			content: "";
+			position: absolute;
+			inset-block: 0;
+			right: 100%;
+			width: var(--gap);
+		}
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+	}
+
+	.panel {
+		width: 100%;
+	}
+}
