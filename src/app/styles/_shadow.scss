@@ -1,41 +1,42 @@
 // Elevation (design.interfere.com/shadows): border → default → large → extra-large.
 // Values depend on the mode, so they are mixins that _tokens.scss includes
-// in its light and dark mixins.
+// in its light and dark mixins. Colors are the nearest black-a / white-a steps
+// of the source values (5–7% → a1, 10% → a2, 15% → a3).
 
 @mixin light {
-	--shadow-border: 0 0 0 1px #00000012;
+	--shadow-border: 0 0 0 1px var(--color-black-a1);
 	--shadow-default:
-		0 0 0 0.5px #0000 inset,
-		0 0 0 0.5px #0000000f,
-		0 1px 1px -1px #0000001a,
-		0 1px 2px 0 #0000000d;
+		0 0 0 0.5px var(--color-black-transparent) inset,
+		0 0 0 0.5px var(--color-black-a1),
+		0 1px 1px -1px var(--color-black-a2),
+		0 1px 2px 0 var(--color-black-a1);
 	--shadow-large:
 		0 0 0 0.5px color-mix(in oklab, var(--color-gray-a3), var(--color-gray-3) 25%),
 		0 2px 3px -2px var(--color-gray-a3),
 		0 3px 12px -4px var(--color-black-a2),
 		0 4px 16px -8px var(--color-black-a1);
 	--shadow-extra-large:
-		0 0 0 0.5px #0000 inset,
-		0 0 0 0.5px #0000000f,
-		0 8px 40px 0 #0000000d,
-		0 12px 32px -16px #00000026;
+		0 0 0 0.5px var(--color-black-transparent) inset,
+		0 0 0 0.5px var(--color-black-a1),
+		0 8px 40px 0 var(--color-black-a1),
+		0 12px 32px -16px var(--color-black-a3);
 }
 
 @mixin dark {
-	--shadow-border: 0 0 0 1px #ffffff12;
+	--shadow-border: 0 0 0 1px var(--color-white-a1);
 	--shadow-default:
-		0 0 0 0.5px #ffffff12 inset,
-		0 0 0 0.5px #0000,
-		0 1px 1px -1px #0000,
-		0 1px 2px 0 #0000;
+		0 0 0 0.5px var(--color-white-a1) inset,
+		0 0 0 0.5px var(--color-black-transparent),
+		0 1px 1px -1px var(--color-black-transparent),
+		0 1px 2px 0 var(--color-black-transparent);
 	--shadow-large:
 		0 0 0 1px color-mix(in oklab, var(--color-gray-a3), var(--color-gray-6) 25%),
 		0 2px 3px -2px var(--color-black-a3),
 		0 3px 8px -2px var(--color-black-a6),
 		0 4px 12px -4px var(--color-black-a7);
 	--shadow-extra-large:
-		0 0 0 0.5px #ffffff12 inset,
-		0 0 0 0.5px #0000,
-		0 8px 40px 0 #0000000d,
-		0 12px 32px -16px #00000026;
+		0 0 0 0.5px var(--color-white-a1) inset,
+		0 0 0 0.5px var(--color-black-transparent),
+		0 8px 40px 0 var(--color-black-a1),
+		0 12px 32px -16px var(--color-black-a3);
 }
