@@ -9,7 +9,7 @@
 @mixin light {
 	--font-axis-darkmode: 0;
 
-	--color-bg: var(--color-white);
+	--color-bg: var(--color-gray-4);
 
 	--color-transparent: var(--color-black-transparent);
 	--color-transparent-hover: var(--color-gray-a3);
@@ -26,6 +26,7 @@
 	--color-surface-sunken: var(--color-black-a1);
 	--color-surface-modal: var(--color-white);
 	--color-surface-overlay: var(--color-black-a6);
+	--color-surface-standout: var(--color-gray-12);
 
 	--color-component-default: var(--color-gray-a3);
 	--color-component-hover: var(--color-gray-a4);
@@ -60,7 +61,7 @@
 @mixin dark {
 	--font-axis-darkmode: 1;
 
-	--color-bg: var(--color-gray-1);
+	--color-bg: var(--color-black);
 
 	--color-transparent: var(--color-black-transparent);
 	--color-transparent-hover: var(--color-gray-a4);
@@ -77,6 +78,7 @@
 	--color-surface-sunken: var(--color-black-a6);
 	--color-surface-modal: var(--color-gray-3);
 	--color-surface-overlay: var(--color-black-a8);
+	--color-surface-standout: var(--color-gray-3);
 
 	--color-component-default: var(--color-gray-a3);
 	--color-component-hover: var(--color-gray-a4);

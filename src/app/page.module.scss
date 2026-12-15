@@ -35,13 +35,16 @@
 		gap: 80px;
 
 		.cv_item {
+			background-color: var(--color-surface-card);
 			display: grid;
 			grid-template-columns: 44px minmax(0, 1fr) 1fr; // minmax(0, …): a long nowrap title must not widen the column
 			grid-template-rows: auto;
 			gap: 16px;
+			padding: 12px;
+			border-radius: 20px;
 
 			&.current {
-				
+				background-color: var(--color-surface-card);
 			}
 
 			.cv_item__header {
@@ -89,7 +92,7 @@
 				padding: 12px;
 				display: flex;
 				flex-direction: column;
-				background-color: var(--color-gray-3);
+				background-color: var(--color-component-strong);
 				border-radius: 12px;
 
 				.cv_item_roles {
@@ -104,8 +107,8 @@
 
 					.cv_item_role {
 						display: flex;
-						flex-direction: row;
-						gap: 16px;
+						flex-direction: column;
+						gap: 4px;
 
 						&:not(:last-of-type) {
 							.cv_item_role_date::after {
@@ -122,13 +125,7 @@
 
 						.cv_item_role_date {
 							position: relative;
-							display: flex;
-							align-items: center;
-							justify-content: center;
-							height: 24px;
-							padding: 0 8px;
-							color: var(--color-gray-1);
-							background-color: var(--color-gray-12);
+							color: var(--color-foreground-tertiary);
 							border-radius: 4px;
 							font-size: 1rem;
 							line-height: 1;
