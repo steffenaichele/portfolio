@@ -42,8 +42,8 @@
 	gap: 16px;
 	padding: 12px;
 	background-color: var(--color-surface-card);
-	border-radius: 12px;
-	box-shadow: var(--shadow-large);
+	border-radius: 16px;
+	box-shadow: var(--shadow-default);
 	align-items: start;
 }
 
@@ -93,6 +93,7 @@
 	// justify-content: center;
 	background-color: var(--color-component-strong);
 	border-radius: 8px;
+	box-shadow: var(--shadow-border);
 }
 
 .cv_item_roles {
