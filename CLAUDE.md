@@ -37,7 +37,7 @@ Work cards: `WorkCard` only renders text + one image (props `title`, `subline`, 
 - `_tokens.scss` — semantic tokens (`--color-bg`, `--color-foreground-primary/paragraph/secondary/tertiary`, button/modal/toast tokens)
 - `_typography.scss` — `--font-sans`, Areal axis vars, and the `.text-heading` / `.text-body` text styles (literal values, no scale tokens)
 - `_motion.scss` — durations and easings, named by purpose
-- `_radius.scss`, `_breakpoints.scss` (shadow tokens `--shadow-border|default|large|extra-large` live in `_tokens.scss`, per mode)
+- `_radius.scss`, `_shadow.scss` (elevation tokens `--shadow-border|default|large|extra-large`, as light/dark mixins included by `_tokens.scss`), `_breakpoints.scss`
 - `_modal.scss` — shared `.t-modal` open/close transitions for `<dialog>` (`@starting-style` + `transition-behavior: allow-discrete`)
 
 Component-specific styling goes in the component's own `.module.scss`. Only genuinely shared definitions belong in a global partial.
