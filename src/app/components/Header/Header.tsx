@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import Logo from "../Logo/Logo";
-import Button from "../Button/Button";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 // import Icon from "../Icon/Icon";
 import styles from "./Header.module.scss";
 
@@ -21,9 +21,7 @@ const Header = () => {
 					className={styles.logoButton}>
 					<Logo />
 				</Link>
-			<Button content="text" variant="plain" size="md" aria-label="Language switcher">
-				<span>hi</span>
-			</Button>
+			<ThemeToggle />
 		</header>
 	);
 };

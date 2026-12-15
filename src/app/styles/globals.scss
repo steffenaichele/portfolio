@@ -7,7 +7,7 @@
 @use "modal";
 
 :root {
-	color-scheme: light;
+	color-scheme: light dark;
 	// Der Body-Scroll-Lock der Modals löst sich mit dem nativen close-Event,
 	// also zu BEGINN der Exit-Transition. Ohne reservierte Rinne käme die
 	// Scrollbar zurück, während der Backdrop noch ausblendet — sichtbarer Sprung.
@@ -33,4 +33,12 @@
 		"calt" 1;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	color-scheme: dark;
 }

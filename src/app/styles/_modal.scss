@@ -40,7 +40,7 @@
 	// Fallback, weil ::backdrop erst seit Chrome 122 vom Dialog erbt — ohne
 	// Vererbung wäre die Custom Property hier undefiniert und der Backdrop
 	// unsichtbar. Wert gespiegelt aus --color-modal-backdrop (_tokens.scss).
-	background-color: var(--color-modal-backdrop, rgb(0 0 0 / 60%));
+	background-color: var(--color-modal-backdrop);
 }
 
 .t-modal[open],

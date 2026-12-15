@@ -13,7 +13,7 @@
 	height: 24px;
 	display: flex;
 	align-items: center;
-	color: var(--color-text-tertiary);
+	color: var(--color-foreground-tertiary);
 	transition:
 		color var(--duration-move) var(--easing-ui),
 		padding-left var(--duration-move) var(--easing-ui),
@@ -25,12 +25,12 @@
 	}
 
 	&[aria-current="location"] {
-		color: var(--color-text-primary);
+		color: var(--color-foreground-primary);
 		padding-left: 12px;
 	}
 
 	&:hover {
-		color: var(--color-text-primary);
+		color: var(--color-foreground-primary);
 		filter: invert(1);
 
 		.indicator {
@@ -64,7 +64,7 @@
 	top: 0;
 	width: 4px;
 	height: 4px;
-	background: var(--color-text-primary);
+	background: var(--color-foreground-primary);
 	transform: translateY(var(--indicator-y, 0px));
 	opacity: 0;
 
@@ -77,7 +77,7 @@
 
 	// Same color change as the active link's label on hover.
 	.nav:has(.link[aria-current="location"]:hover) & {
-		background: var(--color-text-secondary);
+		background: var(--color-foreground-secondary);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

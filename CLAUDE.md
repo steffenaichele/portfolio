@@ -33,8 +33,8 @@ Work cards: `WorkCard` only renders text + one image (props `title`, `subline`, 
 ### Global SCSS partials (`src/app/styles/`)
 `globals.scss` pulls in the partials; `preflight.css` is the reset. Partials:
 
-- `_colors.scss` — raw palette
-- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-text-primary/secondary/tertiary`, button/modal/toast tokens)
+- `_colors.scss` — raw palette: `--color-gray-1…12` and `--color-gray-a1…12` (switch per mode via `data-theme` / `prefers-color-scheme`), `--color-black-a1…12`, `--color-white-a1…12` (mode-independent). Values are placeholders until replaced
+- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-foreground-primary/paragraph/secondary/tertiary`, button/modal/toast tokens)
 - `_typography.scss` — `--font-sans`, Areal axis vars, and the `.text-heading` / `.text-body` text styles (literal values, no scale tokens)
 - `_motion.scss` — durations and easings, named by purpose
 - `_radius.scss`, `_shadow.scss`, `_breakpoints.scss`

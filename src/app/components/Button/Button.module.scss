@@ -19,11 +19,11 @@
 	user-select: none;
 
 	&:focus-visible {
-		outline: 1px solid var(--color-orange-300);
+		outline: 1px solid var(--color-foreground-primary);
 	}
 
 	svg {
-		color: var(--color-text-secondary);
+		color: var(--color-foreground-secondary);
 	}
 
 	&:active {
@@ -48,7 +48,7 @@
 }
 
 .plain {
-	color: var(--color-text-primary);
+	color: var(--color-foreground-primary);
 
 	&.md {
 		&.text {

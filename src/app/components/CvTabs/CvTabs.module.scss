@@ -48,7 +48,7 @@
 		height: 24px;
 		display: flex;
 		align-items: center;
-		color: var(--color-text-tertiary);
+		color: var(--color-foreground-tertiary);
 		transition:
 			color var(--duration-move) var(--easing-ui),
 			transform var(--duration-state) var(--easing-ui);
@@ -59,11 +59,11 @@
 		}
 
 		&[aria-selected="true"] {
-			color: var(--color-text-primary);
+			color: var(--color-foreground-primary);
 		}
 
 		&:hover {
-			color: var(--color-text-primary);
+			color: var(--color-foreground-primary);
 			filter: invert(1);
 		}
 

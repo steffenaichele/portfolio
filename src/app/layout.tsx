@@ -60,7 +60,15 @@ export default async function RootLayout({
 		<html
 			lang={locale}
 			data-scroll-behavior="smooth"
+			suppressHydrationWarning
 			className={`${styles.html} ${Areal.variable}`}>
+			<head>
+				<script
+					dangerouslySetInnerHTML={{
+						__html: `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+					}}
+				/>
+			</head>
 			<body className={styles.body}>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<Header />
