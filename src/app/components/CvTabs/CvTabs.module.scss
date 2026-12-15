@@ -27,7 +27,7 @@
 			height: 48px;
 			// `translate` (not `transform`) so the press `scale` doesn't distort the offset.
 			translate: var(--pill-x, 0px) 0;
-			background: white;
+			background: var(--color-component-inverted-default);
 			opacity: 0;
 			pointer-events: none;
 			transition:
@@ -63,8 +63,7 @@
 		}
 
 		&:hover {
-			color: var(--color-foreground-primary);
-			filter: invert(1);
+			color: var(--color-foreground-on-inverted);
 		}
 
 		&:active {

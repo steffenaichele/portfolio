@@ -1,7 +1,7 @@
 // Primitive color palette. Do not use directly in components; reference
 // semantic tokens in _tokens.scss instead.
 //
-// Four 12-step scales, all named --color-<scale>-<step>:
+// Four 12-step scales, named --color-gray-<step>, --color-gray-a<step>, --color-black-a<step>, --color-white-a<step>:
 //   gray    — solid, changes per mode
 //   gray-a  — alpha, changes per mode
 //   black-a / white-a — alpha, identical in both modes
@@ -24,9 +24,9 @@ $gray-a-light:
 	rgb(0 0 0 / 12%), rgb(0 0 0 / 15%), rgb(0 0 0 / 19%), rgb(0 0 0 / 27%),
 	rgb(0 0 0 / 45%), rgb(0 0 0 / 49%), rgb(0 0 0 / 61%), rgb(0 0 0 / 88%);
 $gray-a-dark:
-	rgb(0 0 0 / 0%), rgb(0 0 0 / 4%), rgb(0 0 0 / 7%), rgb(0 0 0 / 11%),
-	rgb(0 0 0 / 13%), rgb(0 0 0 / 17%), rgb(0 0 0 / 23%), rgb(0 0 0 / 33%),
-	rgb(0 0 0 / 39%), rgb(0 0 0 / 44%), rgb(0 0 0 / 69%), rgb(0 0 0 / 93%);
+	rgb(255 255 255 / 0%), rgb(255 255 255 / 4%), rgb(255 255 255 / 7%), rgb(255 255 255 / 11%),
+	rgb(255 255 255 / 13%), rgb(255 255 255 / 17%), rgb(255 255 255 / 23%), rgb(255 255 255/ 33%),
+	rgb(255 255 255/ 39%), rgb(255 255 255 / 44%), rgb(255 255 255 / 69%), rgb(255 255 255 / 93%);
 
 $black-a:
 	rgb(0 0 0 / 5%), rgb(0 0 0 / 10%), rgb(0 0 0 / 15%), rgb(0 0 0 / 20%),
@@ -40,12 +40,12 @@ $white-a:
 
 @mixin scale($name, $values) {
 	@for $i from 1 through 12 {
-		--color-#{$name}-#{$i}: #{list.nth($values, $i)};
+		--color-#{$name}#{$i}: #{list.nth($values, $i)};
 	}
 }
 
 :root {
-	@include scale("gray", $gray-light);
+	@include scale("gray-", $gray-light);
 	@include scale("gray-a", $gray-a-light);
 	@include scale("black-a", $black-a);
 	@include scale("white-a", $white-a);
@@ -57,7 +57,7 @@ $white-a:
 }
 
 @mixin dark {
-	@include scale("gray", $gray-dark);
+	@include scale("gray-", $gray-dark);
 	@include scale("gray-a", $gray-a-dark);
 }
 
