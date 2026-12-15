@@ -1,8 +1,8 @@
 import { Children, cloneElement, isValidElement, ReactElement, ReactNode } from "react";
 import Icon from "../components/Icon";
 
-export type Size = "md" | "sm";
-export type ContentType = "text" | "icon" | "iconText";
+export type Size = "xs" | "sm" | "md" | "lg" | "xl";
+export type ContentType = "text" | "leadingIcon" | "trailingIcon" | "icon";
 
 // Text-Kind anpassen (Icon-Kind bleibt unverändert) — die Kind-Struktur
 // (Text-Element + optional <Icon>) bleibt dadurch immer exakt [Text, Icon],

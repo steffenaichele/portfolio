@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { RiAddLine, RiArrowRightLine } from "@remixicon/react";
+import Button from "./components/Button/Button";
+import Icon from "./components/Icon";
 import CvTabs from "./components/CvTabs/CvTabs";
 import WorkCard from "./components/WorkCard/WorkCard";
 import placeholder1 from "@/images/placeholder1.jpg";
 import placeholder2 from "@/images/placeholder2.jpg";
 import placeholder4 from "@/images/placeholder4.png";
 import styles from "./page.module.scss";
+
+const variants = ["primary", "secondary", "transparent"] as const;
+const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
 	const t = await getTranslations("home");
@@ -385,6 +391,36 @@ export default async function Home() {
 						</div>
 					}
 				/>
+			</section>
+
+			{/* Temporary: button test section */}
+			<section id="button-test" className={`${styles.section} ${styles.buttonTest}`}>
+				{variants.map((variant) => (
+					<div key={variant} className={styles.buttonTestGroup}>
+						<h2 className="text-body">{variant}</h2>
+						{sizes.map((size) => (
+							<div key={size} className={styles.buttonTestRow}>
+								<Button variant={variant} size={size}>
+									<span>{size}</span>
+								</Button>
+								<Button variant={variant} size={size} content="leadingIcon">
+									<Icon icon={RiAddLine} />
+									<span>{size}</span>
+								</Button>
+								<Button variant={variant} size={size} content="trailingIcon">
+									<span>{size}</span>
+									<Icon icon={RiArrowRightLine} />
+								</Button>
+								<Button variant={variant} size={size} content="icon" aria-label={`${variant} ${size} icon`}>
+									<Icon icon={RiAddLine} />
+								</Button>
+								<Button variant={variant} size={size} disabled>
+									<span>disabled</span>
+								</Button>
+							</div>
+						))}
+					</div>
+				))}
 			</section>
 		</>
 	);

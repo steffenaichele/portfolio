@@ -31,7 +31,7 @@ const ThemeToggle = () => {
 	return (
 		<Button
 			content="icon"
-			variant="plain"
+			variant="transparent"
 			size="md"
 			onClick={toggle}
 			aria-label={t("header.theme_toggle")}
