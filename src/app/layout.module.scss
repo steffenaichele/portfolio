@@ -48,3 +48,19 @@
 		}
 	}
 }
+
+.skipLink {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 100; // above the fixed header
+	padding: 8px 16px;
+	border-radius: var(--radius-md);
+	background-color: var(--color-component-inverted-default);
+	color: var(--color-foreground-on-inverted);
+
+	// Off screen until a keyboard user tabs to it.
+	&:not(:focus) {
+		transform: translateY(-200%);
+	}
+}
