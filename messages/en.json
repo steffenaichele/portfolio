@@ -55,7 +55,7 @@
 		"cv_section_heading": "How did we get here?",
 		"experience_sr_label": "Experience",
 		"education_sr_label": "Education",
-		"visit_organization_label": "Visit {organization}"
+		"visit_organization_label": "Visit {organization} (opens in new window)"
 	},
 	"case_study": {
 		"nav_label": "Case study sections",

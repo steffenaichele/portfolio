@@ -256,8 +256,8 @@ Reusable components live in `src/app/components/`. Check there before creating a
 ## Open gaps in the code
 
 - Off-scale spacing: `gap: 56px` (CV list), `gap: 320px` (page sections), `--button-padding: 10px` (md button).
-- `foreground-tertiary` is used for small text: greeting, footer meta, nav links, CV dates.
-- `page.module.scss` uses the primitive `--color-gray-a6` for a divider, and raw radii (4, 8, 10, 16px).
+- `foreground-tertiary` is used for small text: greeting, footer meta, nav links.
+- `CvItem.module.scss` uses the primitive `--color-gray-a6` for a divider, and raw radii (4, 8, 16px).
 - `Button.module.scss` writes radii as raw values or `calc()`.
 - `Logo.module.scss` uses a raw `rgba()` shadow.
 - The hero image radius (10px) matches no token.

@@ -31,145 +31,20 @@
 .cv {
 	width: 100%;
 
+	// Visually hidden, still read by screen readers.
+	.srOnly {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
 	.cv_list {
 		display: flex;
 		flex-direction: column;
 		gap: 56px;
-
-		.cv_item {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: var(--space-16);
-			padding: var(--space-12);
-			background-color: var(--color-surface-card);
-			border-radius: 16px;
-			box-shadow: var(--shadow-default);
-			align-items: start;
-
-			.cv_item__content {
-				grid-column: 1 / span 1;
-				display: flex;
-				flex-direction: column;
-				gap: var(--space-20);
-				padding: var(--space-16);
-
-				.cv_item__header {
-					position: relative;
-					display: grid;
-					grid-template-columns: 32px minmax(0, 1fr) auto;
-					grid-template-rows: auto;
-					gap: var(--space-20);
-
-					.cv_item__logo {
-						grid-column: 1 / 2;
-						grid-row: 1 / span 1;
-						width: 32px;
-						aspect-ratio: 1/1;
-						border-radius: 4px;
-						justify-self: start;
-						background-color: var(--color-component-default);
-						box-shadow: var(--shadow-border);
-					}
-
-					.cv_item__title {
-						grid-column: 2 / 3;
-						grid-row: 1 / span 1;
-						color: var(--color-foreground-primary);
-						font-size: var(--font-size-20);
-						line-height: 1.2;
-						letter-spacing: -0.2px;
-						font-weight: 500;
-						justify-self: start;
-					}
-
-					.cv_item__link {
-						grid-column: 3 / 4;
-						grid-row: 1 / span 1;
-						align-self: center;
-						justify-self: end;
-					}
-
-					@media (width <= bp.$breakpoint-xl) {
-						grid-template-columns: minmax(0, 1fr) auto;
-
-						.cv_item__logo {
-							position: absolute;
-							top: -52px;
-							left: 0px;
-							width: 56px;
-							border-radius: 8px;
-							box-shadow: var(--shadow-border) var(--shadow-large);
-						}
-
-						.cv_item__title {
-							grid-column: 1 / 2;
-							grid-row: 2 / span 1;
-						}
-
-						.cv_item__link {
-							grid-column: 2 / 3;
-							grid-row: 2 / span 1;
-						}
-					}
-				}
-
-				.cv_item__description {
-					color: var(--color-foreground-secondary);
-					font-size: var(--font-size-16);
-					line-height: 1.5;
-					letter-spacing: -0.2px;
-				}
-			}
-
-			.cv_item__roles_container {
-				grid-column: 2;
-				height: 100%;
-				padding: var(--space-24);
-				display: flex;
-				flex-direction: column;
-				background-color: var(--color-component-strong);
-				border-radius: 8px;
-				box-shadow: var(--shadow-border);
-
-				// @media (width <= bp.$breakpoint-lg) {
-				// 	grid-column: 1;
-				// }
-
-				.cv_item_roles {
-					max-width: 100%;
-					display: flex;
-					flex-direction: column;
-					gap: var(--space-24);
-
-					&:not(:first-of-type) {
-						margin-top: var(--space-24);
-						padding-top: var(--space-24);
-						border-top: 1px dashed var(--color-gray-a6);
-					}
-					.cv_item_role {
-						display: flex;
-						flex-direction: column;
-						gap: var(--space-6);
-						.cv_item_role_title {
-							color: var(--color-foreground-primary);
-							font-size: var(--font-size-16);
-							font-weight: 500;
-							line-height: 1.3rem;
-							letter-spacing: -0.2px;
-						}
-
-						.cv_item_role_date {
-							color: var(--color-foreground-tertiary);
-							font-size: var(--font-size-13);
-							font-family: var(--font-mono);
-							line-height: 1;
-							white-space: nowrap;
-							letter-spacing: -1px;
-						}
-					}
-				}
-			}
-		}
 	}
 }
 
