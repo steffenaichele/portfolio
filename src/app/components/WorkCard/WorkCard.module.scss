@@ -1,7 +1,7 @@
 .workCard {
 	position: relative;
 	width: 100%;
-	margin-bottom: 40px;
+	margin-bottom: var(--space-40);
 	break-inside: avoid;
 
 	.text {
@@ -11,7 +11,7 @@
 		width: 100%;
 		display: flex;
 		flex-direction: row;
-		gap: 8px;
+		gap: var(--space-8);
 
 		// Eine Zeile, Überlänge wird mit … gekürzt. min-width: 0 erlaubt Flex-Items zu schrumpfen.
 		.title,
@@ -24,13 +24,13 @@
 
 		.title {
 			color: var(--color-foreground-primary);
-			font-size: 1rem;
+			font-size: var(--font-size-16);
 			line-height: 1;
 			letter-spacing: -0.2px;
 		}
 		.context {
 			color: var(--color-foreground-secondary);
-			font-size: 1rem;
+			font-size: var(--font-size-16);
 			line-height: 1;
 			letter-spacing: -0.2px;
 		}

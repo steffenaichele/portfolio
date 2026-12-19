@@ -67,7 +67,7 @@ export default async function Home() {
 					experience={
 						<div className={`${styles.cv_list}`}>
 							<div className={`${styles.cv_item} ${styles.current}`}>
-								<div className={styles.cv_item__header}>
+								<div className={styles.cv_item__content}>
 									<p className={styles.cv_item__description}>
 										lorem ipsum dolor sit amet, consectetur
 										adipiscing elit. Sed do eiusmod tempor
@@ -97,25 +97,27 @@ export default async function Home() {
 							</div>
 
 							<div className={styles.cv_item}>
-								<div className={styles.cv_item__header}>
-									<Image
-										src={placeholder1}
-										alt=""
-										className={styles.cv_item__logo}
-									/>
-									<h4 className={styles.cv_item__title}>
-										Future Forms
-									</h4>
-									<Button
-										variant="transparent"
-										size="sm"
-										content="icon"
-										href="https://example.com"
-										external
-										className={styles.cv_item__link}
-										aria-label="Future Forms website (opens in new window)">
-										<Icon icon={RiArrowRightUpLine} />
-									</Button>
+								<div className={styles.cv_item__content}>
+									<div className={styles.cv_item__header}>
+										<Image
+											src={placeholder1}
+											alt=""
+											className={styles.cv_item__logo}
+										/>
+										<h4 className={styles.cv_item__title}>
+											Future Forms
+										</h4>
+										<Button
+											variant="transparent"
+											size="sm"
+											content="icon"
+											href="https://example.com"
+											external
+											className={styles.cv_item__link}
+											aria-label="Future Forms website (opens in new window)">
+											<Icon icon={RiArrowRightUpLine} />
+										</Button>
+									</div>
 									<p className={styles.cv_item__description}>
 										lorem ipsum dolor sit amet, consectetur
 										adipiscing elit. Sed do eiusmod tempor
@@ -159,25 +161,27 @@ export default async function Home() {
 							</div>
 
 							<div className={styles.cv_item}>
-								<div className={styles.cv_item__header}>
-									<Image
-										src={placeholder1}
-										alt=""
-										className={styles.cv_item__logo}
-									/>
-									<h4 className={styles.cv_item__title}>
-										halbautomaten Communicationdesign
-									</h4>
-									<Button
-										variant="transparent"
-										size="sm"
-										content="icon"
-										href="https://example.com"
-										external
-										className={styles.cv_item__link}
-										aria-label="halbautomaten Communicationdesign website (opens in new window)">
-										<Icon icon={RiArrowRightUpLine} />
-									</Button>
+								<div className={styles.cv_item__content}>
+									<div className={styles.cv_item__header}>
+										<Image
+											src={placeholder1}
+											alt=""
+											className={styles.cv_item__logo}
+										/>
+										<h4 className={styles.cv_item__title}>
+											halbautomaten Communicationdesign
+										</h4>
+										<Button
+											variant="transparent"
+											size="sm"
+											content="icon"
+											href="https://example.com"
+											external
+											className={styles.cv_item__link}
+											aria-label="halbautomaten Communicationdesign website (opens in new window)">
+											<Icon icon={RiArrowRightUpLine} />
+										</Button>
+									</div>
 									<p className={styles.cv_item__description}>
 										lorem ipsum dolor sit amet, consectetur
 										adipiscing elit. Sed do eiusmod tempor
@@ -206,25 +210,27 @@ export default async function Home() {
 							</div>
 
 							<div className={styles.cv_item}>
-								<div className={styles.cv_item__header}>
-									<Image
-										src={placeholder1}
-										alt=""
-										className={styles.cv_item__logo}
-									/>
-									<h4 className={styles.cv_item__title}>
-										amplify design
-									</h4>
-									<Button
-										variant="transparent"
-										size="sm"
-										content="icon"
-										href="https://example.com"
-										external
-										className={styles.cv_item__link}
-										aria-label="amplify design website (opens in new window)">
-										<Icon icon={RiArrowRightUpLine} />
-									</Button>
+								<div className={styles.cv_item__content}>
+									<div className={styles.cv_item__header}>
+										<Image
+											src={placeholder1}
+											alt=""
+											className={styles.cv_item__logo}
+										/>
+										<h4 className={styles.cv_item__title}>
+											amplify design
+										</h4>
+										<Button
+											variant="transparent"
+											size="sm"
+											content="icon"
+											href="https://example.com"
+											external
+											className={styles.cv_item__link}
+											aria-label="amplify design website (opens in new window)">
+											<Icon icon={RiArrowRightUpLine} />
+										</Button>
+									</div>
 									<p className={styles.cv_item__description}>
 										lorem ipsum dolor sit amet, consectetur
 										adipiscing elit. Sed do eiusmod tempor
@@ -286,25 +292,27 @@ export default async function Home() {
 							</div>
 
 							<div className={styles.cv_item}>
-								<div className={styles.cv_item__header}>
-									<Image
-										src={placeholder1}
-										alt=""
-										className={styles.cv_item__logo}
-									/>
-									<h4 className={styles.cv_item__title}>
-										Paperdice Solutions
-									</h4>
-									<Button
-										variant="transparent"
-										size="sm"
-										content="icon"
-										href="https://example.com"
-										external
-										className={styles.cv_item__link}
-										aria-label="Paperdice Solutions website (opens in new window)">
-										<Icon icon={RiArrowRightUpLine} />
-									</Button>
+								<div className={styles.cv_item__content}>
+									<div className={styles.cv_item__header}>
+										<Image
+											src={placeholder1}
+											alt=""
+											className={styles.cv_item__logo}
+										/>
+										<h4 className={styles.cv_item__title}>
+											Paperdice Solutions
+										</h4>
+										<Button
+											variant="transparent"
+											size="sm"
+											content="icon"
+											href="https://example.com"
+											external
+											className={styles.cv_item__link}
+											aria-label="Paperdice Solutions website (opens in new window)">
+											<Icon icon={RiArrowRightUpLine} />
+										</Button>
+									</div>
 									<p className={styles.cv_item__description}>
 										lorem ipsum dolor sit amet, consectetur
 										adipiscing elit. Sed do eiusmod tempor

@@ -1,18 +1,18 @@
+@use "./styles/breakpoints" as bp;
+
 :root {
 
 	--max-content-width: 1600px;
 	--column-count: 12;
-	--gutter: 24px;
+	--gutter: var(--space-24);
 	--col: calc((var(--max-content-width) - (var(--column-count) - 1) * var(--gutter)) / var(--column-count));
 
 	scroll-behavior: smooth;
 	 // = top of the fixed SectionNav / first content row
 
 	@media (prefers-reduced-motion: reduce) {
-	:root {
 		scroll-behavior: auto;
 	}
-}
 }
 
 .html {
@@ -24,19 +24,24 @@
 		position: relative;
 		width: 100%;
 		min-height: 100dvh;
-		padding: 24px;
+		padding: var(--space-24);
 		display: grid;
 		grid-template-columns: 
 			minmax(0, 1fr)
 			repeat(var(--column-count), minmax(0, var(--col)))
 			minmax(0, 1fr);
 		grid-template-rows: 160px 1fr 32px;
-		gap: 16px;
+		gap: var(--space-16);
 		color: var(--color-foreground-primary);
 		font-family: var(--font-sans);
 		text-wrap: balance;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
+
+		@media (width <= bp.$breakpoint-lg) {
+			grid-template-columns: 
+			repeat(var(--column-count), minmax(0, 1fr));
+		}
 
 		.main {
 			grid-column: 4 / -4;
@@ -45,6 +50,10 @@
 			display: flex;
 			flex-direction: column;
 			gap: 320px;
+
+			@media (width <= bp.$breakpoint-lg) {
+				grid-column: 4 / -1;
+			}
 		}
 	}
 }
@@ -54,7 +63,7 @@
 	top: 8px;
 	left: 8px;
 	z-index: 100; // above the fixed header
-	padding: 8px 16px;
+	padding: var(--space-8) var(--space-16);
 	border-radius: var(--radius-md);
 	background-color: var(--color-component-inverted-default);
 	color: var(--color-foreground-on-inverted);

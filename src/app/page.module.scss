@@ -1,3 +1,5 @@
+@use "./styles/breakpoints" as bp;
+
 .section {
 	scroll-snap-align: start;
 	min-height: calc(80dvh - 200px);
@@ -9,7 +11,7 @@
 
 .aboutme {
 	flex-direction: column;
-	gap: 24px;
+	gap: var(--space-24);
 
 	.greeting {
 		color: var(--color-foreground-tertiary);
@@ -20,7 +22,7 @@
 	}
 
 	.heroImage {
-		margin-top: 20px;
+		margin-top: var(--space-20);
 		border-radius: 10px;
 		box-shadow: var(--shadow-large);
 	}
@@ -28,125 +30,164 @@
 
 .cv {
 	width: 100%;
-}
 
-.cv_list {
-	display: flex;
-	flex-direction: column;
-	gap: 56px;
-}
+	.cv_list {
+		display: flex;
+		flex-direction: column;
+		gap: 56px;
 
-.cv_item {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 16px;
-	padding: 12px;
-	background-color: var(--color-surface-card);
-	border-radius: 16px;
-	box-shadow: var(--shadow-default);
-	align-items: start;
-}
+		.cv_item {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: var(--space-16);
+			padding: var(--space-12);
+			background-color: var(--color-surface-card);
+			border-radius: 16px;
+			box-shadow: var(--shadow-default);
+			align-items: start;
 
-.cv_item__header {
-	grid-column: 1;
-	display: grid;
-	grid-template-columns: 32px minmax(0, 1fr) auto; // logo fixed, title wraps
-	align-items: start;
-	gap: 20px;
-	padding: 16px;
-}
+			.cv_item__content {
+				grid-column: 1 / span 1;
+				display: flex;
+				flex-direction: column;
+				gap: var(--space-20);
+				padding: var(--space-16);
 
-.cv_item__logo {
-	width: 32px;
-	aspect-ratio: 1/1;
-	border-radius: 4px;
-}
+				.cv_item__header {
+					position: relative;
+					display: grid;
+					grid-template-columns: 32px minmax(0, 1fr) auto;
+					grid-template-rows: auto;
+					gap: var(--space-20);
 
-.cv_item__title {
-	color: var(--color-foreground-primary);
-	font-size: 1.25rem;
-	line-height: 1.2; // 24px line + 4px padding = 32px = logo height → first line centers on the logo
-	padding-block: 4px;
-	letter-spacing: -0.2px;
-	font-weight: 500;
-}
+					.cv_item__logo {
+						grid-column: 1 / 2;
+						grid-row: 1 / span 1;
+						width: 32px;
+						aspect-ratio: 1/1;
+						border-radius: 4px;
+						justify-self: start;
+						background-color: var(--color-component-default);
+						box-shadow: var(--shadow-border);
+					}
 
-.cv_item__link {
-	margin-top: 4px; // sm button is 24px: centers it on the 32px logo row
-	margin-left: auto;
-}
+					.cv_item__title {
+						grid-column: 2 / 3;
+						grid-row: 1 / span 1;
+						color: var(--color-foreground-primary);
+						font-size: var(--font-size-20);
+						line-height: 1.2;
+						letter-spacing: -0.2px;
+						font-weight: 500;
+						justify-self: start;
+					}
 
-.cv_item__description {
-	grid-column: 1 / -1;
-	color: var(--color-foreground-secondary);
-	font-size: 15px;
-	line-height: 1.5;
-	letter-spacing: -0.2px;
-}
+					.cv_item__link {
+						grid-column: 3 / 4;
+						grid-row: 1 / span 1;
+						align-self: center;
+						justify-self: end;
+					}
 
-.cv_item__roles_container {
-	grid-column: 2;
-	height: 100%;
-	padding: 24px;
-	display: flex;
-	flex-direction: column;
-	// justify-content: center;
-	background-color: var(--color-component-strong);
-	border-radius: 8px;
-	box-shadow: var(--shadow-border);
-}
+					@media (width <= bp.$breakpoint-xl) {
+						grid-template-columns: minmax(0, 1fr) auto;
 
-.cv_item_roles {
-	max-width: 100%;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
+						.cv_item__logo {
+							position: absolute;
+							top: -52px;
+							left: 0px;
+							width: 56px;
+							border-radius: 8px;
+							box-shadow: var(--shadow-border) var(--shadow-large);
+						}
 
-	&:not(:first-of-type) {
-		margin-top: 24px;
-		padding-top: 24px;
-		border-top: 1px dashed var(--color-gray-a6);
+						.cv_item__title {
+							grid-column: 1 / 2;
+							grid-row: 2 / span 1;
+						}
+
+						.cv_item__link {
+							grid-column: 2 / 3;
+							grid-row: 2 / span 1;
+						}
+					}
+				}
+
+				.cv_item__description {
+					color: var(--color-foreground-secondary);
+					font-size: var(--font-size-16);
+					line-height: 1.5;
+					letter-spacing: -0.2px;
+				}
+			}
+
+			.cv_item__roles_container {
+				grid-column: 2;
+				height: 100%;
+				padding: var(--space-24);
+				display: flex;
+				flex-direction: column;
+				background-color: var(--color-component-strong);
+				border-radius: 8px;
+				box-shadow: var(--shadow-border);
+
+				// @media (width <= bp.$breakpoint-lg) {
+				// 	grid-column: 1;
+				// }
+
+				.cv_item_roles {
+					max-width: 100%;
+					display: flex;
+					flex-direction: column;
+					gap: var(--space-24);
+
+					&:not(:first-of-type) {
+						margin-top: var(--space-24);
+						padding-top: var(--space-24);
+						border-top: 1px dashed var(--color-gray-a6);
+					}
+					.cv_item_role {
+						display: flex;
+						flex-direction: column;
+						gap: var(--space-6);
+						.cv_item_role_title {
+							color: var(--color-foreground-primary);
+							font-size: var(--font-size-16);
+							font-weight: 500;
+							line-height: 1.3rem;
+							letter-spacing: -0.2px;
+						}
+
+						.cv_item_role_date {
+							color: var(--color-foreground-tertiary);
+							font-size: var(--font-size-13);
+							font-family: var(--font-mono);
+							line-height: 1;
+							white-space: nowrap;
+							letter-spacing: -1px;
+						}
+					}
+				}
+			}
+		}
 	}
-}
-
-.cv_item_role {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
-
-.cv_item_role_title {
-	color: var(--color-foreground-primary);
-	font-size: 1rem;
-	font-weight: 500;
-	line-height: 1.3rem;
-	letter-spacing: -0.2px;
-}
-
-.cv_item_role_date {
-	color: var(--color-foreground-tertiary);
-	font-size: 0.85rem;
-	font-family: var(--font-mono);
-	line-height: 1;
-	white-space: nowrap;
-	letter-spacing: -1px;
 }
 
 .buttonTest {
 	display: flex;
 	flex-direction: column;
-	gap: 40px;
+	gap: var(--space-40);
 
 	.buttonTestGroup {
 		display: flex;
 		flex-direction: column;
-		gap: 12px;
+		gap: var(--space-12);
 	}
 
 	.buttonTestRow {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 12px;
+		gap: var(--space-12);
 	}
 }

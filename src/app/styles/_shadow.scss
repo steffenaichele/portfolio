@@ -1,7 +1,3 @@
-// Elevation (design.interfere.com/shadows): border → default → large → extra-large.
-// Values depend on the mode, so they are mixins that _tokens.scss includes
-// in its light and dark mixins. Colors are the nearest black-a / white-a steps
-// of the source values (5–7% → a1, 10% → a2, 15% → a3).
 
 @mixin light {
 	--shadow-border: 0 0 0 1px var(--color-black-a1);
