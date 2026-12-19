@@ -76,6 +76,9 @@ export default async function RootLayout({
 			</head>
 			<body className={styles.body}>
 				<NextIntlClientProvider locale={locale} messages={messages}>
+					<a href="#main-content" className={styles.skipLink}>
+						{t("skip_to_main")}
+					</a>
 					<Header />
 					<SectionNav />
 					<main id="main-content" className={styles.main}>
@@ -85,13 +88,6 @@ export default async function RootLayout({
 				</NextIntlClientProvider>
 				<Analytics />
 				<SpeedInsights />
-				{process.env.NODE_ENV === "development" && (
-					<script
-						type="module"
-						async
-						src="http://localhost:7331/inject.js"
-					/>
-				)}
 			</body>
 		</html>
 	);
