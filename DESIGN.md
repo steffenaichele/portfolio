@@ -253,6 +253,11 @@ Use `--radius-*`: `sm` 4px, `md` 6px, `lg` 8px, `2xl` 16px, `3xl` 24px (pill).
 
 Reusable components live in `src/app/components/`. Check there before creating a new one.
 
+### CV entries (decided with a prototype)
+
+- Cards (`CvItem`). Below 768px the logo sits inline and the padding is tighter.
+- Not chosen: plain timeline, card and timeline mix, collapsible rows, role-first index, git graph.
+
 ## Open gaps in the code
 
 - Off-scale spacing: `gap: 56px` (CV list), `gap: 320px` (page sections), `--button-padding: 10px` (md button).
