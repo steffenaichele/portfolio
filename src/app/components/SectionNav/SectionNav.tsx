@@ -66,7 +66,9 @@ const SectionNav = () => {
 		nav.style.setProperty("--indicator-y", `${link.offsetTop + link.offsetHeight / 2 - 2}px`);
 		const hovered = nav.querySelector<HTMLElement>("a:hover");
 		if (hovered) movePill(nav, hovered);
-		setReady(true);
+		// Next frame, so the indicator does not animate in from the top on first paint.
+		const frame = requestAnimationFrame(() => setReady(true));
+		return () => cancelAnimationFrame(frame);
 	}, [active]);
 
 	return (
