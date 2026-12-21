@@ -1,38 +1,38 @@
-:root {
-	--shadow-ring: 0px 0px 0px 1px var(--color-black-a1);
 
-	--shadow-controls:
-		0px 8px 40px 0px var(--color-black-a4);
+@mixin light {
+	--shadow-border: 0 0 0 1px var(--color-black-a1);
+	--shadow-default:
+		0 0 0 0.5px var(--color-black-transparent) inset,
+		0 0 0 0.5px var(--color-black-a1),
+		0 1px 1px -1px var(--color-black-a2),
+		0 1px 2px 0 var(--color-black-a1);
+	--shadow-large:
+		0 0 0 0.5px color-mix(in oklab, var(--color-gray-a3), var(--color-gray-3) 25%),
+		0 2px 3px -2px var(--color-gray-a3),
+		0 3px 12px -4px var(--color-black-a2),
+		0 4px 16px -8px var(--color-black-a1);
+	--shadow-extra-large:
+		0 0 0 0.5px var(--color-black-transparent) inset,
+		0 0 0 0.5px var(--color-black-a1),
+		0 8px 40px 0 var(--color-black-a1),
+		0 12px 32px -16px var(--color-black-a3);
+}
 
-	--shadow:
-		0px 0px 0px 1px var(--color-black-a1),
-		0px 1px 1px 0px var(--color-black-a1),
-		0px 2px 2px 0px var(--color-black-a1),
-		0px 4px 4px 0px var(--color-black-a1),
-		0px 8px 8px 0px var(--color-black-a1),
-		0px 16px 16px 0px var(--color-black-a1);
-
-	// filter: drop-shadow() takes one shadow per function, no spread, no list
-	--shadow-drop:
-		drop-shadow(0 1px 1px var(--color-black-a1))
-		drop-shadow(0 2px 2px var(--color-black-a1))
-		drop-shadow(0 4px 4px var(--color-black-a1))
-		drop-shadow(0 8px 8px var(--color-black-a1))
-		drop-shadow(0 16px 16px var(--color-black-a1));
-
-	--shadow-soft:
-		0px 0px 0px 1px var(--color-black-a1),
-		0px 1px 1px -0.5px var(--color-black-a1),
-		0px 3px 3px -1.5px var(--color-black-a1),
-		0px 6px 6px -3px var(--color-black-a1),
-		0px 12px 12px -6px var(--color-black-a1),
-		0px 24px 24px -12px var(--color-black-a1);
-
-	--shadow-soft-inset:
-		inset 0px 0px 0px 1px var(--color-black-a1),
-		inset 0px 1px 1px -0.5px var(--color-black-a1),
-		inset 0px 3px 3px -1.5px var(--color-black-a1),
-		inset 0px 6px 6px -3px var(--color-black-a1),
-		inset 0px 12px 12px -6px var(--color-black-a1),
-		inset 0px 24px 24px -12px var(--color-black-a1);
+@mixin dark {
+	--shadow-border: 0 0 0 1px var(--color-white-a1);
+	--shadow-default:
+		0 0 0 0.5px var(--color-white-a1) inset,
+		0 0 0 0.5px var(--color-black-transparent),
+		0 1px 1px -1px var(--color-black-transparent),
+		0 1px 2px 0 var(--color-black-transparent);
+	--shadow-large:
+		0 0 0 1px color-mix(in oklab, var(--color-gray-a3), var(--color-gray-6) 25%),
+		0 2px 3px -2px var(--color-black-a3),
+		0 3px 8px -2px var(--color-black-a6),
+		0 4px 12px -4px var(--color-black-a7);
+	--shadow-extra-large:
+		0 0 0 0.5px var(--color-white-a1) inset,
+		0 0 0 0.5px var(--color-black-transparent),
+		0 8px 40px 0 var(--color-black-a1),
+		0 12px 32px -16px var(--color-black-a3);
 }

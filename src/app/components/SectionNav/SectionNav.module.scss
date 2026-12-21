@@ -5,7 +5,7 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start; // links hug their text, so the pill can match each link's width
-	gap: 8px;
+	gap: var(--space-8);
 }
 
 .link {
@@ -20,13 +20,13 @@
 		transform var(--duration-state) var(--easing-ui);
 
 	.label {
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-16);
 		line-height: 1;
 	}
 
 	&[aria-current="location"] {
 		color: var(--color-foreground-primary);
-		padding-left: 12px;
+		padding-left: var(--space-12);
 	}
 
 	&:hover {

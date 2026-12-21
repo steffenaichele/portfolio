@@ -1,12 +1,12 @@
 .tabs {
-	--gap: 16px;
+	--gap: var(--space-16);
 
 	.list {
 		position: relative;
 		isolation: isolate; // keeps the pill (z-index -1) inside the list
 		display: flex;
 		gap: var(--gap);
-		margin-bottom: 32px;
+		margin-bottom: var(--space-32);
 
 		&:has(.tab:hover) .pill {
 			opacity: 1;
@@ -54,7 +54,7 @@
 			transform var(--duration-state) var(--easing-ui);
 
 		.label {
-			font-size: 32px;
+			font-size: var(--font-size-32);
 			line-height: 1;
 		}
 

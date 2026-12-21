@@ -2,6 +2,8 @@
 // mode can pick different scale steps. Keep both mixins in sync: every token
 // must exist in both.
 
+@use "shadow";
+
 :root {
 	--max-width: 768px;
 }
@@ -35,7 +37,6 @@
 	--color-component-inverted-hover: var(--color-black-a10);
 	--color-component-inverted-active: var(--color-black-a9);
 	--color-component-sunken: var(--color-white);
-	--color-component-inverted: var(--color-white-a2);
 	--color-component-subtle: var(--color-white);
 	--color-component-subtle-hover: var(--color-white);
 	--color-component-strong: var(--color-white);
@@ -56,6 +57,8 @@
 	--color-surface-bg-hover: var(--color-gray-4);
 
 	--color-modal-backdrop: var(--color-black-a8);
+
+	@include shadow.light;
 }
 
 @mixin dark {
@@ -87,7 +90,6 @@
 	--color-component-inverted-hover: var(--color-white-a10);
 	--color-component-inverted-active: var(--color-white-a9);
 	--color-component-sunken: var(--color-gray-4);
-	--color-component-inverted: var(--color-black-a2);
 	--color-component-subtle: var(--color-gray-a2);
 	--color-component-subtle-hover: var(--color-gray-a3);
 	--color-component-strong: var(--color-gray-a3);
@@ -108,6 +110,8 @@
 	--color-surface-bg-hover: var(--color-gray-4);
 
 	--color-modal-backdrop: var(--color-black-a8);
+
+	@include shadow.dark;
 }
 
 :root {
