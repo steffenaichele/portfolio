@@ -4,23 +4,15 @@
 @use "motion";
 @use "typography";
 @use "tokens";
-@use "modal";
 
 :root {
 	color-scheme: light dark;
-	// Der Body-Scroll-Lock der Modals löst sich mit dem nativen close-Event,
-	// also zu BEGINN der Exit-Transition. Ohne reservierte Rinne käme die
-	// Scrollbar zurück, während der Backdrop noch ausblendet — sichtbarer Sprung.
 	scrollbar-gutter: stable;
 
 	body {
 		font-variation-settings:
 			"MONO" var(--font-axis-mono),
 			"DRKM" var(--font-axis-darkmode);
-		padding: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
 	}
 }
 
@@ -41,4 +33,14 @@
 
 :root[data-theme="dark"] {
 	color-scheme: dark;
+}
+
+// Visually hidden, still read by screen readers.
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }

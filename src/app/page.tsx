@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getTranslations } from "next-intl/server";
 import { RiAddLine, RiArrowRightLine } from "@remixicon/react";
 import Button from "./components/Button/Button";
 import Icon from "./components/Icon";
@@ -16,17 +15,13 @@ import styles from "./page.module.scss";
 const variants = ["primary", "secondary", "transparent"] as const;
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
-export async function generateMetadata(): Promise<Metadata> {
-	const t = await getTranslations("home");
-	return {
-		title: t("meta_title"),
-		description: t("meta_description"),
-	};
-}
+export const metadata: Metadata = {
+	title: "Steffen Aichele – UX/UI Designer & Web Developer",
+	description:
+		"Portfolio of Steffen Aichele – UX/UI Designer and Web Developer from Schwäbisch Gmünd.",
+};
 
-export default async function Home() {
-	const t = await getTranslations("home");
-
+export default function Home() {
 	return (
 		<>
 			<section id="work" className={`${styles.section} ${styles.work}`}>
@@ -47,17 +42,17 @@ export default async function Home() {
 				id="about-me"
 				className={`${styles.section} ${styles.aboutme}`}>
 				<p className={`text-body ${styles.greeting}`}>
-					{t("greeting")}
+					Hello there :)
 				</p>
-				<h1 className={`text-body ${styles.heading}`}>
-					{t("hero_text_1")}
+				<h1 className="text-body">
+					I’m Steffen, a product designer and design engineer currently based in Schwäbisch Gmünd.
 					<br />
 					<br />
-					{t("hero_text_2")}
+					Pushing pixels for 8 years with an engineering mindset, obsessing over the details and the why behind great products.
 				</h1>
 				<Image
 					src="/me.jpg"
-					alt={t("img_alt")}
+					alt="That's me!"
 					width={76}
 					height={76}
 					className={styles.heroImage}
@@ -65,7 +60,7 @@ export default async function Home() {
 			</section>
 
 			<section id="cv" className={`${styles.section} ${styles.cv}`}>
-				<h2 className={styles.srOnly}>{t("cv_heading")}</h2>
+				<h2 className="sr-only">CV</h2>
 				<CvTabs
 					experience={
 						<div className={styles.cv_list}>

@@ -5,8 +5,8 @@
 //   gray    — solid, changes per mode
 //   gray-a  — alpha, changes per mode
 //   black-a / white-a — alpha, identical in both modes
-// Plus single values: --color-black, --color-white, --color-black-transparent,
-// --color-white-transparent (also identical in both modes).
+// Plus single values: --color-black, --color-white, --color-black-transparent
+// (also identical in both modes).
 //
 // TODO: placeholder values — paste the real ones into the lists below.
 
@@ -53,7 +53,6 @@ $white-a:
 	--color-black: #000;
 	--color-white: #fff;
 	--color-black-transparent: rgb(0 0 0 / 0%);
-	--color-white-transparent: rgb(255 255 255 / 0%);
 }
 
 @mixin dark {

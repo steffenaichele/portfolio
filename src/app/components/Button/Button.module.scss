@@ -2,10 +2,8 @@
 // Höhe/Padding/Gap, content die Form (Text mit Padding, Icon-only quadratisch).
 // Schriftgröße ist vorerst für alle Größen 13px.
 .base {
-	--button-padding: var(--space-8);
 	--button-gap: var(--space-4);
 	--button-icon-size: 16px;
-	border-radius: var(--radius-3xl);
 	flex: none;
 	display: inline-flex;
 	flex-direction: row;
@@ -135,15 +133,3 @@
 	}
 }
 
-// Tailwind's sr-only utility, inlined (visually hidden but accessible).
-.srOnly {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border-width: 0;
-}

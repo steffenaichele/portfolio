@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { useTranslations } from "next-intl";
 import { RiArrowRightUpLine } from "@remixicon/react";
 
 import type { CvEntry } from "../../data/cv";
@@ -8,8 +7,6 @@ import Icon from "../Icon";
 import styles from "./CvItem.module.scss";
 
 const CvItem = ({ organization, description, roles }: Omit<CvEntry, "id">) => {
-	const t = useTranslations("cv");
-
 	return (
 		<div className={styles.item}>
 			<div className={styles.content}>
@@ -24,7 +21,7 @@ const CvItem = ({ organization, description, roles }: Omit<CvEntry, "id">) => {
 							href={organization.href}
 							external
 							className={styles.link}
-							aria-label={t("visit_organization_label", { organization: organization.name })}>
+							aria-label={`Visit ${organization.name} (opens in new window)`}>
 							<Icon icon={RiArrowRightUpLine} />
 						</Button>
 					</div>

@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { useTranslations } from "next-intl";
 import styles from "./CvTabs.module.scss";
 
 type Tab = "experience" | "education";
@@ -16,7 +15,6 @@ const movePill = (list: HTMLElement, tab: HTMLElement) => {
 };
 
 const CvTabs = ({ experience, education }: Props) => {
-	const t = useTranslations("cv");
 	const listRef = useRef<HTMLDivElement>(null);
 	const [active, setActive] = useState<Tab>("experience");
 
@@ -49,7 +47,7 @@ const CvTabs = ({ experience, education }: Props) => {
 					tabIndex={active === "experience" ? 0 : -1}
 					className={`text-body ${styles.tab}`}
 					onClick={() => setActive("experience")}>
-					<span className={styles.label}>{t("experience_heading")}</span>
+					<span className={styles.label}>Experience</span>
 				</button>
 				<button
 					id="tab-education"
@@ -60,7 +58,7 @@ const CvTabs = ({ experience, education }: Props) => {
 					tabIndex={active === "education" ? 0 : -1}
 					className={`text-body ${styles.tab}`}
 					onClick={() => setActive("education")}>
-					<span className={styles.label}>{t("education_heading")}</span>
+					<span className={styles.label}>Education</span>
 				</button>
 				<span className={styles.pill} aria-hidden="true" />
 			</div>

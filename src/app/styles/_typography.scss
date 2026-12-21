@@ -8,17 +8,9 @@
 	--font-size-16: 1rem;
 	--font-size-20: 1.25rem;
 	--font-size-32: 2rem;
-	--font-size-48: 3rem;
 
 	// Custom axes of Areal (wght + slnt run through font-weight / font-style)
 	--font-axis-mono: 0; // MONO 0–100
-}
-
-.text-heading {
-	font-size: var(--font-size-48);
-	line-height: 115%;
-	letter-spacing: -2%;
-	font-weight: 600;
 }
 
 .text-body {

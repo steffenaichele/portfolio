@@ -8,7 +8,6 @@
 	--col: calc((var(--max-content-width) - (var(--column-count) - 1) * var(--gutter)) / var(--column-count));
 
 	scroll-behavior: smooth;
-	 // = top of the fixed SectionNav / first content row
 
 	@media (prefers-reduced-motion: reduce) {
 		scroll-behavior: auto;
@@ -33,10 +32,7 @@
 		grid-template-rows: 160px 1fr 32px;
 		gap: var(--space-16);
 		color: var(--color-foreground-primary);
-		font-family: var(--font-sans);
 		text-wrap: balance;
-		-webkit-font-smoothing: antialiased;
-		-moz-osx-font-smoothing: grayscale;
 
 		@media (width <= bp.$breakpoint-lg) {
 			grid-template-columns: 

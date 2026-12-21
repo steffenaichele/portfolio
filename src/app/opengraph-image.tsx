@@ -2,9 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// Generiertes OG-Image (ersetzt das fehlende statische /og-image.png).
-// Next.js registriert diese Datei automatisch als og:image der Seite.
-export const alt = "Steffen Aichele – UX/UI Designer und Full Stack Developer";
+export const alt = "Steffen Aichele – UX/UI Designer & Web Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +29,7 @@ export default async function OgImage() {
 					Steffen Aichele
 				</div>
 				<div style={{ fontSize: 40, color: "#737373", marginTop: 24 }}>
-					UX/UI Designer &amp; Full Stack Developer
+					UX/UI Designer &amp; Web Developer
 				</div>
 			</div>
 		),

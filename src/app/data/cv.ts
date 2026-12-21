@@ -73,16 +73,16 @@ export const education: CvEntry[] = [
 	{
 		id: "hfg",
 		organization: organization("Hochschule für Gestaltung Schwäbisch Gmünd"),
-		roles: [[{ title: "Interaktionsgestaltung (BA)", date: "Mär 21 → Jul 24" }]],
+		roles: [[{ title: "Interaction Design (BA)", date: "03/21 → 07/24" }]],
 	},
 	{
 		id: "jgs",
 		organization: organization("Johannes-Gutenberg-Schule Stuttgart"),
-		roles: [[{ title: "Mediengestalter Digital & Print", date: "Aug 18 → Jan 20" }]],
+		roles: [[{ title: "Media Designer Digital & Print", date: "08/18 → 01/20" }]],
 	},
 	{
 		id: "gs-gmuend",
 		organization: organization("Gewerbliche Schule Schwäbisch Gmünd"),
-		roles: [[{ title: "Allgemeine Hochschulreife Gestaltungs- und Medientechnik", date: "Sep 12 → Jul 16" }]],
+		roles: [[{ title: "General Higher Education Entrance Qualification (Design and Media Technology)", date: "09/12 → 07/16" }]],
 	},
 ];

@@ -1,7 +1,4 @@
-@use "./styles/breakpoints" as bp;
-
 .section {
-	scroll-snap-align: start;
 	min-height: calc(80dvh - 200px);
 }
 
@@ -10,15 +7,12 @@
 }
 
 .aboutme {
+	display: flex;
 	flex-direction: column;
 	gap: var(--space-24);
 
 	.greeting {
 		color: var(--color-foreground-tertiary);
-	}
-
-	.heading {
-		color: var(--color-foreground-primary);
 	}
 
 	.heroImage {
@@ -30,16 +24,6 @@
 
 .cv {
 	width: 100%;
-
-	// Visually hidden, still read by screen readers.
-	.srOnly {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
-	}
 
 	.cv_list {
 		display: flex;

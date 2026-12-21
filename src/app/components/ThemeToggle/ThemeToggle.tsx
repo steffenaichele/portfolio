@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { useTranslations } from "next-intl";
 import { RiMoonLine, RiSunLine } from "@remixicon/react";
 import Button from "../Button/Button";
 import Icon from "../Icon";
@@ -28,7 +27,6 @@ const getTheme = (): Theme =>
 	(matchMedia(DARK).matches ? "dark" : "light");
 
 const ThemeToggle = () => {
-	const t = useTranslations("layout");
 	const theme = useSyncExternalStore(subscribe, getTheme, () => null);
 
 	const toggle = () => {
@@ -43,7 +41,7 @@ const ThemeToggle = () => {
 			variant="transparent"
 			size="md"
 			onClick={toggle}
-			aria-label={t("header.theme_toggle")}
+			aria-label="Dark mode"
 			aria-pressed={theme === "dark"}>
 			<Icon icon={theme === "dark" ? RiMoonLine : RiSunLine} />
 		</Button>

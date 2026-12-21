@@ -79,85 +79,36 @@ colors:
 modes:
   light:
     bg: "{colors.gray-4}"
-    transparent: "{colors.black-transparent}"
-    transparent-hover: "{colors.gray-a3}"
-    transparent-active: "{colors.gray-a4}"
     foreground-primary: "{colors.gray-a12}"
-    foreground-paragraph: "{colors.gray-a9}"
     foreground-secondary: "{colors.gray-a11}"
     foreground-tertiary: "{colors.gray-a9}"
     foreground-on-inverted: "{colors.white}"
-    surface-container: "{colors.gray-1}"
     surface-card: "{colors.gray-1}"
-    surface-sunken: "{colors.black-a1}"
-    surface-modal: "{colors.white}"
-    surface-overlay: "{colors.black-a6}"
-    surface-standout: "{colors.gray-12}"
     component-default: "{colors.gray-a3}"
     component-hover: "{colors.gray-a4}"
     component-active: "{colors.gray-a5}"
     component-inverted-default: "{colors.black-a12}"
     component-inverted-hover: "{colors.black-a10}"
     component-inverted-active: "{colors.black-a9}"
-    component-sunken: "{colors.white}"
-    component-subtle: "{colors.white}"
-    component-subtle-hover: "{colors.white}"
     component-strong: "{colors.white}"
-    component-strong-hover: "{colors.gray-2}"
-    button-primary-label: "{colors.gray-a12}"
-    button-primary-icon: "{colors.gray-a11}"
-    button-primary-bg: "{colors.gray-6}"
-    button-primary-bg-hover: "{colors.gray-7}"
-    section-devider: "{colors.gray-6}"
-    case-tag-bg: "{colors.gray-6}"
-    case-shot-bg: "{colors.gray-5}"
-    case-shot-stroke: "{colors.gray-6}"
-    surface-bg: "{colors.gray-1}"
-    surface-bg-hover: "{colors.gray-4}"
-    modal-backdrop: "{colors.black-a8}"
   dark:
     bg: "{colors.black}"
-    transparent: "{colors.black-transparent}"
-    transparent-hover: "{colors.gray-dark-a4}"
-    transparent-active: "{colors.gray-dark-a5}"
     foreground-primary: "{colors.gray-dark-12}"
-    foreground-paragraph: "{colors.white-a10}"
     foreground-secondary: "{colors.gray-dark-a11}"
     foreground-tertiary: "{colors.gray-dark-a9}"
     foreground-on-inverted: "{colors.black}"
-    surface-container: "{colors.gray-dark-1}"
     surface-card: "{colors.gray-dark-a2}"
-    surface-sunken: "{colors.black-a6}"
-    surface-modal: "{colors.gray-dark-3}"
-    surface-overlay: "{colors.black-a8}"
-    surface-standout: "{colors.gray-dark-3}"
     component-default: "{colors.gray-dark-a3}"
     component-hover: "{colors.gray-dark-a4}"
     component-active: "{colors.gray-dark-a5}"
     component-inverted-default: "{colors.white-a12}"
     component-inverted-hover: "{colors.white-a10}"
     component-inverted-active: "{colors.white-a9}"
-    component-sunken: "{colors.gray-dark-4}"
-    component-subtle: "{colors.gray-dark-a2}"
-    component-subtle-hover: "{colors.gray-dark-a3}"
     component-strong: "{colors.gray-dark-a3}"
-    component-strong-hover: "{colors.gray-dark-a4}"
-    button-primary-label: "{colors.gray-dark-12}"
-    button-primary-icon: "{colors.gray-dark-a11}"
-    button-primary-bg: "{colors.gray-dark-6}"
-    button-primary-bg-hover: "{colors.gray-dark-7}"
-    section-devider: "{colors.gray-dark-6}"
-    case-tag-bg: "{colors.gray-dark-6}"
-    case-shot-bg: "{colors.gray-dark-5}"
-    case-shot-stroke: "{colors.gray-dark-6}"
-    surface-bg: "{colors.gray-dark-1}"
-    surface-bg-hover: "{colors.gray-dark-4}"
-    modal-backdrop: "{colors.black-a8}"
 typography:
-  heading: { fontSize: 3rem, fontWeight: 600, lineHeight: 1.15, letterSpacing: -0.02em }
   body: { fontSize: 16px, fontWeight: 400, lineHeight: 1.6, letterSpacing: -0.1px }
-fontSizes: { "12": 0.75rem, "13": 0.8125rem, "16": 1rem, "20": 1.25rem, "32": 2rem, "48": 3rem }
-rounded: { xs: 2px, sm: 4px, md: 6px, lg: 8px, xl: 12px, 2xl: 16px, 3xl: 24px, 4xl: 32px, full: 9999px }
+fontSizes: { "12": 0.75rem, "13": 0.8125rem, "16": 1rem, "20": 1.25rem, "32": 2rem }
+rounded: { sm: 4px, md: 6px, lg: 8px, 2xl: 16px }
 spacing: { "4": 4px, "6": 6px, "8": 8px, "12": 12px, "16": 16px, "20": 20px, "24": 24px, "32": 32px, "40": 40px }
 ---
 
@@ -189,25 +140,12 @@ Front-matter keys `gray-dark-*` and `gray-dark-a*` are the dark values of `--col
 - **foreground-tertiary**: De-emphasised large text (24px and up).
   - Avoid: small text. It measures 3.24:1 (light) and 3.52:1 (dark) on `bg`, below the 4.5:1 of WCAG AA. Use `foreground-secondary`.
 - **foreground-on-inverted**: Text and icons on a `component-inverted-*` fill.
-- **modal-backdrop**: Backdrop behind a `<dialog>`.
-
-### Deprecated
-
-- **foreground-paragraph**: Do not use. Use `foreground-secondary` for running text.
-
-### Reserved (defined, unused)
-
-Ask before using any of these:
-`surface-container`, `surface-sunken`, `surface-modal`, `surface-overlay`, `surface-standout`, `surface-bg`, `surface-bg-hover`,
-`component-sunken`, `component-subtle`, `component-subtle-hover`, `component-strong-hover`,
-`button-primary-label`, `button-primary-icon`, `button-primary-bg`, `button-primary-bg-hover`,
-`case-tag-bg`, `case-shot-bg`, `case-shot-stroke`, `section-devider`,
-`transparent`, `transparent-hover`, `transparent-active`.
 
 ## Typography
 
 - Fonts: `--font-sans` (ABC Areal), `--font-mono` (Departure Mono, used for dates).
-- Text styles: `.text-heading` and `.text-body`, applied as classes in JSX.
+- Text style: `.text-body`, applied as a class in JSX. Add a new style when a second one is needed.
+- Visually hidden text: global `.sr-only` class.
 
 Use `--font-size-*`, named by pixel size (values are in rem).
 
@@ -218,7 +156,6 @@ Use `--font-size-*`, named by pixel size (values are in rem).
 | `--font-size-16` | Body, card titles |
 | `--font-size-20` | Item titles |
 | `--font-size-32` | Tabs |
-| `--font-size-48` | Page heading |
 
 ## Spacing
 
@@ -227,26 +164,24 @@ Sizes (width, height, icons) and page layout offsets (nav position, section gaps
 
 ## Breakpoints
 
-`@use` `styles/breakpoints` and use `bp.$breakpoint-*`: `xs` 420, `sm` 540, `md` 768, `lg` 1024, `xl` 1280, `xxl` 1536px.
+`@use` `styles/breakpoints` and use `bp.$breakpoint-*`: `sm` 540, `md` 768, `lg` 1024, `xl` 1280px.
 Every layout must work on mobile, tablet and desktop.
 
 ## Radius
 
-Use `--radius-*`: `sm` 4px, `md` 6px, `lg` 8px, `2xl` 16px, `3xl` 24px (pill).
+Use `--radius-*`: `sm` 4px, `md` 6px, `lg` 8px, `2xl` 16px.
 
 ## Elevation
 
 - `--shadow-border`: 1px outline instead of a border.
 - `--shadow-default`: Resting cards.
 - `--shadow-large`: Raised images and logos.
-- `--shadow-extra-large`: Reserved, unused.
 
 ## Motion
 
-- `--duration-state` 150ms: hover, color, press, modal close.
-- `--duration-move` 300ms: sliding pills, modal open.
-- `--easing-ui`: standard interface motion. `--easing-modal`: dialogs.
-- Reserved, unused: `--duration-panel`, `--duration-reveal`, `--easing-emphasized`.
+- `--duration-state` 150ms: hover, color, press.
+- `--duration-move` 300ms: sliding pills.
+- `--easing-ui`: standard interface motion.
 - Animate `transform` and `opacity`. Respect `prefers-reduced-motion`.
 
 ## Components
@@ -262,7 +197,7 @@ Reusable components live in `src/app/components/`. Check there before creating a
 
 - Off-scale spacing: `gap: 56px` (CV list), `gap: 320px` (page sections), `--button-padding: 10px` (md button).
 - `foreground-tertiary` is used for small text: greeting, footer meta, nav links.
-- `CvItem.module.scss` uses the primitive `--color-gray-a6` for a divider, and raw radii (4, 8, 16px).
+- `CvItem.module.scss` uses the primitive `--color-gray-a6` for a divider.
 - `Button.module.scss` writes radii as raw values or `calc()`.
 - `Logo.module.scss` uses a raw `rgba()` shadow.
 - The hero image radius (10px) matches no token.

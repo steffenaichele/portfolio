@@ -2,24 +2,9 @@
 
 # dependencies
 /node_modules
-.pnpm-store
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
 
 # next.js
 /.next/
-/out/
-
-# production
-/build
 
 # misc
 .DS_Store
@@ -40,11 +25,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.env*.local
-.DS_Store
 .fallow/
 
-# compiled from .scss sources (Live Sass Compiler output)
-/.sass-output
-
-# claude code worktr
+# claude code worktrees
+.claude/worktrees/
