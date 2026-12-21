@@ -1,6 +1,6 @@
 "use client";
 
-import { AriaAttributes, ReactNode, Ref } from "react";
+import { AriaAttributes, ReactNode } from "react";
 import Link from "next/link";
 import { getExternalLinkProps, injectExternalSrOnly, Size, ContentType } from "../../lib/clickable";
 import styles from "./Button.module.scss";
@@ -13,14 +13,14 @@ import styles from "./Button.module.scss";
  * content: "text" | "leadingIcon" | "trailingIcon" | "icon" (nur Icon, quadratisch)
  *
  * Kinder: ein textrahmendes Element (z.B. <span>) und/oder <Icon>; die Reihenfolge
- * der Kinder bestimmt die Position des Icons, content nur Padding/Quadratform.
+ * der Kinder bestimmt die Position des Icons. Nur content="icon" hat eigene Styles (quadratisch).
  *
  * Props:
  *   children  (required)  — <span>Text</span> und/oder <Icon>
  *   variant   (optional)  — default "primary"
  *   size      (optional)  — default "md"
  *   content   (optional)  — default "text"
- *   onClick, external, disabled, type, ref, role, aria-* — wie gehabt
+ *   onClick, external, disabled, aria-* — wie gehabt
  *
  * Examples:
  *   <Button variant="secondary" content="leadingIcon"><Icon icon={RiAddLine} /><span>Neu</span></Button>
@@ -36,10 +36,7 @@ interface ButtonProps extends AriaAttributes {
 	href?: string;
 	onClick?: () => void;
 	disabled?: boolean;
-	type?: "button" | "submit" | "reset";
 	className?: string;
-	ref?: Ref<HTMLAnchorElement | HTMLButtonElement>;
-	role?: string;
 }
 
 const Button = ({
@@ -52,22 +49,17 @@ const Button = ({
 	onClick,
 	className: classNameProp,
 	disabled,
-	type = "button",
-	ref,
-	role,
 	...ariaProps
 }: ButtonProps) => {
 	const className = [styles.base, styles[variant], styles[size], styles[content], classNameProp].filter(Boolean).join(" ");
 
-	const body = external ? injectExternalSrOnly(children, styles.srOnly) : children;
+	const body = external ? injectExternalSrOnly(children) : children;
 
 	if (href) {
 		return (
 			<Link
-				ref={ref as Ref<HTMLAnchorElement>}
 				href={href}
 				onClick={onClick}
-				role={role}
 				{...ariaProps}
 				{...getExternalLinkProps(external)}
 				className={className}>
@@ -78,11 +70,9 @@ const Button = ({
 
 	return (
 		<button
-			ref={ref as Ref<HTMLButtonElement>}
-			type={type}
+			type="button"
 			onClick={onClick}
 			disabled={disabled}
-			role={role}
 			{...ariaProps}
 			className={className}>
 			{body}

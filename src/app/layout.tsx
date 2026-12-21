@@ -4,8 +4,6 @@ import "./styles/globals.scss";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
 import Header from "./components/Header/Header";
 import SectionNav from "./components/SectionNav/SectionNav";
@@ -36,34 +34,26 @@ export const metadata: Metadata = {
 		default: "Steffen Aichele",
 		template: "%s · Steffen Aichele",
 	},
-	description:
-		"Portfolio of Steffen Aichele – UX/UI Designer and Web Developer from Schwäbisch Gmünd.",
 	openGraph: {
 		type: "website",
 		locale: "en_US",
 		url: "https://steffenaichele.xyz",
 		siteName: "Steffen Aichele",
 		title: "Steffen Aichele",
-		description:
-			"Portfolio of Steffen Aichele – UX/UI Designer and Web Developer from Schwäbisch Gmünd.",
 	},
 	twitter: {
 		card: "summary_large_image",
 	},
 };
 
-export default async function RootLayout({
+export default function RootLayout({
 	children,
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const locale = await getLocale();
-	const messages = await getMessages();
-	const t = await getTranslations("layout");
-
 	return (
 		<html
-			lang={locale}
+			lang="en"
 			data-scroll-behavior="smooth"
 			suppressHydrationWarning
 			className={`${styles.html} ${Areal.variable} ${DepartureMono.variable}`}>
@@ -75,17 +65,15 @@ export default async function RootLayout({
 				/>
 			</head>
 			<body className={styles.body}>
-				<NextIntlClientProvider locale={locale} messages={messages}>
-					<a href="#main-content" className={styles.skipLink}>
-						{t("skip_to_main")}
-					</a>
-					<Header />
-					<SectionNav />
-					<main id="main-content" className={styles.main}>
-						{children}
-					</main>
-					<Footer />
-				</NextIntlClientProvider>
+				<a href="#main-content" className={styles.skipLink}>
+					Skip to main content
+				</a>
+				<Header />
+				<SectionNav />
+				<main id="main-content" className={styles.main}>
+					{children}
+				</main>
+				<Footer />
 				<Analytics />
 				<SpeedInsights />
 			</body>

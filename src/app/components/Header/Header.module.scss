@@ -10,11 +10,10 @@
 	align-self: start;
 	display: flex;
 	justify-content: space-between;
-	align-items: sta;
+	align-items: center;
 
 	@media (width <= bp.$breakpoint-sm) {
-		padding-top: max(8rem, env(safe-area-inset-top));
+		padding-top: env(safe-area-inset-top);
 	}
-
 }
 

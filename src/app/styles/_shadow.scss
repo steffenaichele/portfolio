@@ -1,4 +1,3 @@
-
 @mixin light {
 	--shadow-border: 0 0 0 1px var(--color-black-a1);
 	--shadow-default:
@@ -11,11 +10,6 @@
 		0 2px 3px -2px var(--color-gray-a3),
 		0 3px 12px -4px var(--color-black-a2),
 		0 4px 16px -8px var(--color-black-a1);
-	--shadow-extra-large:
-		0 0 0 0.5px var(--color-black-transparent) inset,
-		0 0 0 0.5px var(--color-black-a1),
-		0 8px 40px 0 var(--color-black-a1),
-		0 12px 32px -16px var(--color-black-a3);
 }
 
 @mixin dark {
@@ -30,9 +24,4 @@
 		0 2px 3px -2px var(--color-black-a3),
 		0 3px 8px -2px var(--color-black-a6),
 		0 4px 12px -4px var(--color-black-a7);
-	--shadow-extra-large:
-		0 0 0 0.5px var(--color-white-a1) inset,
-		0 0 0 0.5px var(--color-black-transparent),
-		0 8px 40px 0 var(--color-black-a1),
-		0 12px 32px -16px var(--color-black-a3);
 }

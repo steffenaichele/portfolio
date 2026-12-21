@@ -11,7 +11,7 @@ interface WorkCardProps {
 
 const WorkCard = ({ title, context, children }: WorkCardProps) => (
 	<article className={styles.workCard}>
-		<div className={styles.image}>{children}</div>
+		{children}
 		<div className={styles.text}>
 			<h2 className={styles.title}>{title}</h2>
 			{context && <p className={styles.context}>{context}</p>}

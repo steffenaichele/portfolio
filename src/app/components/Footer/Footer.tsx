@@ -1,19 +1,13 @@
-"use client";
-
-import { useTranslations } from "next-intl";
 import styles from "./Footer.module.scss";
 
-// Footer: Meta + Impressum. Ein Sprachumschalter kommt post-launch mit DE zurück.
 const Footer = () => {
-	const t = useTranslations("layout.footer");
-
 	return (
 		<footer aria-label="Footer" className={styles.footer}>
 			<div className={styles.row}>
 				<div className={styles.meta}>
-					<p>{t("copyright")}</p>
+					<p>© 2026 Steffen Aichele – All rights reserved.</p>
 					<p>
-						{t("built_with")} <span aria-hidden="true">✨</span>
+						Built with Next.js & SCSS <span aria-hidden="true">✨</span>
 					</p>
 				</div>
 			</div>

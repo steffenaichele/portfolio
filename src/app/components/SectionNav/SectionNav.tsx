@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
 import styles from "./SectionNav.module.scss";
 
 const SECTIONS = ["work", "about-me", "cv"] as const;
@@ -17,15 +16,13 @@ const movePill = (nav: HTMLElement, link: HTMLElement) => {
 };
 
 const SectionNav = () => {
-	const t = useTranslations("layout.nav");
 	const navRef = useRef<HTMLElement>(null);
 	const [active, setActive] = useState<(typeof SECTIONS)[number]>(SECTIONS[0]);
 	const [ready, setReady] = useState(false);
 	const lockedRef = useRef(false); // true while a link-click scroll is running
 	const scrollingRef = useRef(false); // true once that scroll actually started
 
-	// Active = last section whose top reached the nav's top edge, which is also where scroll-snap
-	// parks a section (scroll-padding-top). A midline would flip too early and fight the snap.
+	// Active = last section whose top reached the nav's top edge. A midline would flip too early.
 	// At the page bottom the last section wins (it may be too short to reach the line).
 	useEffect(() => {
 		const update = () => {
@@ -94,27 +91,27 @@ const SectionNav = () => {
 				if (!link) return;
 				if (navRef.current) movePill(navRef.current, link);
 			}}
-			aria-label={t("nav_label")}>
+			aria-label="Navigation">
 			<a
 				href="#work"
 				data-section="work"
 				aria-current={active === "work" ? "location" : undefined}
 				className={`text-body ${styles.link}`}>
-				<span className={styles.label}>{t("work")}</span>
+				<span className={styles.label}>Work</span>
 			</a>
 			<a
 				href="#about-me"
 				data-section="about-me"
 				aria-current={active === "about-me" ? "location" : undefined}
 				className={`text-body ${styles.link}`}>
-				<span className={styles.label}>{t("about")}</span>
+				<span className={styles.label}>About</span>
 			</a>
 			<a
 				href="#cv"
 				data-section="cv"
 				aria-current={active === "cv" ? "location" : undefined}
 				className={`text-body ${styles.link}`}>
-				<span className={styles.label}>{t("cv")}</span>
+				<span className={styles.label}>CV</span>
 			</a>
 			<span className={styles.indicator} aria-hidden="true" />
 			<span className={styles.pill} aria-hidden="true" />

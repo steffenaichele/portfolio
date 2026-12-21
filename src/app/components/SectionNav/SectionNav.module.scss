@@ -31,10 +31,6 @@
 
 	&:hover {
 		color: var(--color-foreground-on-inverted);
-
-		.indicator {
-			background: var(--color-foreground-on-inverted);
-		}
 	}
 
 	&:active {
@@ -97,7 +93,6 @@
 	// `translate` (not `transform`): the CSS order is translate → rotate → scale → transform,
 	// so a translateY in `transform` would be scaled too and the press feedback would drift upward.
 	translate: 0 calc(var(--pill-y, 0px) - 4px);
-	// border-radius: 8px;
 	background: var(--color-component-inverted-default);
 	opacity: 0;
 	pointer-events: none;
