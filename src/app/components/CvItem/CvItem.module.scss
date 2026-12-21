@@ -150,7 +150,7 @@
 			padding: var(--space-8);
 
 			.header {
-				grid-template-columns: 40px minmax(0, 1fr) 24px;
+				grid-template-columns: 40px minmax(0, 1fr) auto;
 				gap: var(--space-12);
 				align-items: center;
 
@@ -163,7 +163,6 @@
 
 				.title {
 					grid-area: 1 / 2;
-					min-width: 0;
 					overflow-wrap: anywhere;
 					font-size: var(--font-size-16);
 				}
