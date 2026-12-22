@@ -15,7 +15,7 @@
 }
 
 .html {
-	background-color: var(--color-bg);
+	background-color: var(--color-shell);
 	overflow-x: hidden;
 	width: 100%;
 
@@ -31,7 +31,7 @@
 			minmax(0, 1fr);
 		grid-template-rows: 160px 1fr 32px;
 		gap: var(--space-16);
-		color: var(--color-foreground-primary);
+		color: var(--color-primary-foreground);
 		text-wrap: balance;
 
 		@media (width <= bp.$breakpoint-lg) {
@@ -61,8 +61,8 @@
 	z-index: 100; // above the fixed header
 	padding: var(--space-8) var(--space-16);
 	border-radius: var(--radius-md);
-	background-color: var(--color-component-inverted-default);
-	color: var(--color-foreground-on-inverted);
+	background-color: var(--color-inverted-solid);
+	color: var(--color-on-inverted-foreground);
 
 	// Off screen until a keyboard user tabs to it.
 	&:not(:focus) {

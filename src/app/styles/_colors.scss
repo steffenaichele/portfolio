@@ -1,14 +1,11 @@
-// Primitive color palette. Do not use directly in components; reference
-// semantic tokens in _tokens.scss instead.
+// Primitive color palette, values from https://design.interfere.com/colors.
+// Do not use directly in components; reference semantic tokens in _tokens.scss instead.
 //
-// Four 12-step scales, named --color-gray-<step>, --color-gray-a<step>, --color-black-a<step>, --color-white-a<step>:
-//   gray    — solid, changes per mode
-//   gray-a  — alpha, changes per mode
-//   black-a / white-a — alpha, identical in both modes
-// Plus single values: --color-black, --color-white, --color-black-transparent
+// 12-step scales, named --color-<scale>-<step> (solid) and --color-<scale>-a<step> (alpha):
+//   gray, blue, green, orange, tomato — change per mode
+//   black-a / white-a — alpha only, identical in both modes
+// Plus single values: --color-{black,white}-fill and -transparent
 // (also identical in both modes).
-//
-// TODO: placeholder values — paste the real ones into the lists below.
 
 @use "sass:list";
 
@@ -20,13 +17,63 @@ $gray-dark:
 	#6e6e6e, #7b7b7b, #b4b4b4, #eeeeee;
 
 $gray-a-light:
-	rgb(0 0 0 / 1%), rgb(0 0 0 / 2%), rgb(0 0 0 / 6%), rgb(0 0 0 / 9%),
-	rgb(0 0 0 / 12%), rgb(0 0 0 / 15%), rgb(0 0 0 / 19%), rgb(0 0 0 / 27%),
-	rgb(0 0 0 / 45%), rgb(0 0 0 / 49%), rgb(0 0 0 / 61%), rgb(0 0 0 / 88%);
+	#00000003, #00000006, #0000000f, #00000017, #0000001f, #00000026,
+	#00000031, #00000044, #00000072, #0000007c, #0000009b, #000000df;
 $gray-a-dark:
-	rgb(255 255 255 / 0%), rgb(255 255 255 / 4%), rgb(255 255 255 / 7%), rgb(255 255 255 / 11%),
-	rgb(255 255 255 / 13%), rgb(255 255 255 / 17%), rgb(255 255 255 / 23%), rgb(255 255 255/ 33%),
-	rgb(255 255 255/ 39%), rgb(255 255 255 / 44%), rgb(255 255 255 / 69%), rgb(255 255 255 / 93%);
+	#00000000, #ffffff09, #ffffff12, #ffffff1b, #ffffff22, #ffffff2c,
+	#ffffff3b, #ffffff55, #ffffff64, #ffffff72, #ffffffaf, #ffffffed;
+
+$blue-light:
+	#fbfdff, #f4faff, #e6f4fe, #d5efff, #c2e5ff, #acd8fc,
+	#8ec8f6, #5eb1ef, #0090ff, #0588f0, #0d74ce, #113264;
+$blue-dark:
+	#0d1520, #111927, #0d2847, #003362, #004074, #104d87,
+	#205d9e, #2870bd, #0090ff, #3b9eff, #70b8ff, #c2e6ff;
+$blue-a-light:
+	#0080ff04, #008cff0b, #008ff519, #009eff2a, #0093ff3d, #0088f653,
+	#0083eb71, #0084e6a1, #0090ff, #0086f0fa, #006dcbf2, #002359ee;
+$blue-a-dark:
+	#004df211, #1166fb18, #0077ff3a, #0075ff57, #0081fd6b, #0f89fd7f,
+	#2a91fe98, #3094feb9, #0090ff, #3b9eff, #70b8ff, #c2e6ff;
+
+$green-light:
+	#fbfefc, #f4fbf6, #e6f6eb, #d6f1df, #c4e8d1, #adddc0,
+	#8eceaa, #5bb98b, #30a46c, #2b9a66, #218358, #193b2d;
+$green-dark:
+	#0e1512, #121b17, #132d21, #113b29, #174933, #20573e,
+	#28684a, #2f7c57, #30a46c, #33b074, #3dd68c, #b1f1cb;
+$green-a-light:
+	#00c04004, #00a32f0b, #00a43319, #00a83829, #019c393b, #00963c52,
+	#00914071, #00924ba4, #008f4acf, #008647d4, #00713fde, #002616e6;
+$green-a-dark:
+	#00de4505, #29f99d0b, #22ff991e, #11ff992d, #2bffa23c, #44ffaa4b,
+	#50fdac5e, #54ffad73, #44ffa49e, #43fea4ab, #46fea5d4, #bbffd7f0;
+
+$orange-light:
+	#fefcfb, #fff7ed, #ffefd6, #ffdfb5, #ffd19a, #ffc182,
+	#f5ae73, #ec9455, #f76b15, #ef5f00, #cc4e00, #582d1d;
+$orange-dark:
+	#17120e, #1e160f, #331e0b, #462100, #562800, #66350c,
+	#7e451d, #a35829, #f76b15, #ff801f, #ffa057, #ffe0c2;
+$orange-a-light:
+	#c0400004, #ff8e0012, #ff9c0029, #ff91014a, #ff8b0065, #ff81007d,
+	#ed6c008c, #e35f00aa, #f65e00ea, #ef5f00, #cc4e00, #431200e2;
+$orange-a-dark:
+	#ec360007, #fe6d000e, #fb6a0025, #ff590039, #ff61004a, #fd75045c,
+	#ff832c75, #fe84389d, #fe6d15f7, #ff801f, #ffa057, #ffe0c2;
+
+$tomato-light:
+	#fffcfc, #fff8f7, #feebe7, #ffdcd3, #ffcdc2, #fdbdaf,
+	#f5a898, #ec8e7b, #e54d2e, #dd4425, #d13415, #5c271f;
+$tomato-dark:
+	#181111, #1f1513, #391714, #4e1511, #5e1c16, #6e2920,
+	#853a2d, #ac4d39, #e54d2e, #ec6142, #ff977d, #fbd3cb;
+$tomato-a-light:
+	#ff000003, #ff200008, #f52b0018, #ff35002c, #ff2e003d, #f92d0050,
+	#e7280067, #db250084, #df2600d1, #d72400da, #cd2200ea, #460900e0;
+$tomato-a-dark:
+	#f1121208, #ff55330f, #ff35232b, #fd201142, #fe332153, #ff4f3864,
+	#fd644a7d, #fe6d4ea7, #fe5431e4, #ff6847eb, #ff977d, #ffd6cefb;
 
 $black-a:
 	rgb(0 0 0 / 5%), rgb(0 0 0 / 10%), rgb(0 0 0 / 15%), rgb(0 0 0 / 20%),
@@ -47,17 +94,34 @@ $white-a:
 :root {
 	@include scale("gray-", $gray-light);
 	@include scale("gray-a", $gray-a-light);
+	@include scale("blue-", $blue-light);
+	@include scale("blue-a", $blue-a-light);
+	@include scale("green-", $green-light);
+	@include scale("green-a", $green-a-light);
+	@include scale("orange-", $orange-light);
+	@include scale("orange-a", $orange-a-light);
+	@include scale("tomato-", $tomato-light);
+	@include scale("tomato-a", $tomato-a-light);
 	@include scale("black-a", $black-a);
 	@include scale("white-a", $white-a);
 
-	--color-black: #000;
-	--color-white: #fff;
+	--color-white-fill: #fff;
+	--color-white-transparent: rgb(255 255 255 / 0%);
+	--color-black-fill: #000;
 	--color-black-transparent: rgb(0 0 0 / 0%);
 }
 
 @mixin dark {
 	@include scale("gray-", $gray-dark);
 	@include scale("gray-a", $gray-a-dark);
+	@include scale("blue-", $blue-dark);
+	@include scale("blue-a", $blue-a-dark);
+	@include scale("green-", $green-dark);
+	@include scale("green-a", $green-a-dark);
+	@include scale("orange-", $orange-dark);
+	@include scale("orange-a", $orange-a-dark);
+	@include scale("tomato-", $tomato-dark);
+	@include scale("tomato-a", $tomato-a-dark);
 }
 
 :root[data-theme="dark"] {

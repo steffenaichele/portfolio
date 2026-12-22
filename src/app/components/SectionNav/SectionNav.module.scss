@@ -13,24 +13,24 @@
 	height: 24px;
 	display: flex;
 	align-items: center;
-	color: var(--color-foreground-tertiary);
+	color: var(--color-tertiary-foreground);
 	transition:
 		color var(--duration-move) var(--easing-ui),
 		padding-left var(--duration-move) var(--easing-ui),
 		transform var(--duration-state) var(--easing-ui);
 
 	.label {
-		font-size: var(--font-size-16);
+		font-size: var(--font-size-15);
 		line-height: 1;
 	}
 
 	&[aria-current="location"] {
-		color: var(--color-foreground-primary);
+		color: var(--color-primary-foreground);
 		padding-left: var(--space-12);
 	}
 
 	&:hover {
-		color: var(--color-foreground-on-inverted);
+		color: var(--color-on-inverted-foreground);
 	}
 
 	&:active {
@@ -47,7 +47,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid currentColor;
+		outline: 2px solid var(--color-brand-border-focus);
 		outline-offset: 2px;
 	}
 }
@@ -59,7 +59,7 @@
 	top: 0;
 	width: 4px;
 	height: 4px;
-	background: var(--color-foreground-primary);
+	background: var(--color-primary-foreground);
 	transform: translateY(var(--indicator-y, 0px));
 	opacity: 0;
 
@@ -72,7 +72,7 @@
 
 	// Same color change as the active link's label on hover.
 	.nav:has(.link[aria-current="location"]:hover) & {
-		background: var(--color-foreground-on-inverted);
+		background: var(--color-on-inverted-foreground);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -93,7 +93,7 @@
 	// `translate` (not `transform`): the CSS order is translate → rotate → scale → transform,
 	// so a translateY in `transform` would be scaled too and the press feedback would drift upward.
 	translate: 0 calc(var(--pill-y, 0px) - 4px);
-	background: var(--color-component-inverted-default);
+	background: var(--color-inverted-solid);
 	opacity: 0;
 	pointer-events: none;
 	transition:

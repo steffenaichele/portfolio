@@ -1,28 +1,119 @@
 // Semantic tokens. Light and dark are defined separately and in full, so each
 // mode can pick different scale steps. Keep both mixins in sync: every token
 // must exist in both.
+// Color roles and values follow https://design.interfere.com/colors, except the light-mode
+// changes listed in DESIGN.md. Purposes: DESIGN.md.
 
 @use "shadow";
 
 @mixin light {
 	--font-axis-darkmode: 0;
 
-	--color-bg: var(--color-gray-4);
+	// Surfaces
+	--color-page: var(--color-white-fill);
+	--color-shell: var(--color-white-fill);
+	--color-container: oklch(97.3% 0 0);
+	--color-container-recessed: var(--color-gray-1);
+	--color-card: var(--color-gray-a1);
+	--color-sunken: var(--color-black-a1);
+	--color-modal: var(--color-white-fill);
+	--color-overlay: var(--color-black-a6);
+	--color-standout: var(--color-gray-12);
 
-	--color-foreground-primary: var(--color-gray-a12);
-	--color-foreground-secondary: var(--color-gray-a11);
-	--color-foreground-tertiary: var(--color-gray-a9);
-	--color-foreground-on-inverted: var(--color-white);
-
-	--color-surface-card: var(--color-gray-1);
-
-	--color-component-default: var(--color-gray-a3);
+	// Component fills
+	--color-component: var(--color-gray-a3);
 	--color-component-hover: var(--color-gray-a4);
 	--color-component-active: var(--color-gray-a5);
-	--color-component-inverted-default: var(--color-black-a12);
-	--color-component-inverted-hover: var(--color-black-a10);
-	--color-component-inverted-active: var(--color-black-a9);
-	--color-component-strong: var(--color-white);
+	--color-component-on-sunken: var(--color-white-fill);
+	--color-component-on-inverted: var(--color-white-a2);
+	--color-component-on-container-subtle: var(--color-white-fill);
+	--color-component-on-container-subtle-hover: var(--color-white-fill);
+	--color-component-on-container-strong: var(--color-white-fill);
+	--color-component-on-container-strong-hover: var(--color-gray-2);
+	--color-transparent: var(--color-black-transparent);
+	--color-transparent-hover: var(--color-gray-a3);
+	--color-transparent-active: var(--color-gray-a4);
+
+	// Text and icons
+	--color-primary-foreground: var(--color-black-fill);
+	--color-paragraph-foreground: var(--color-gray-a11);
+	--color-secondary-foreground: var(--color-gray-a11);
+	--color-secondary-foreground-solid: var(--color-gray-11);
+	--color-tertiary-foreground: var(--color-gray-a9);
+
+	// Brand
+	--color-brand-solid: var(--color-blue-9);
+	--color-brand-solid-hover: var(--color-blue-10);
+	--color-brand-solid-active: var(--color-blue-11);
+	--color-brand-solid-disabled: var(--color-blue-a8);
+	--color-brand-subtle: var(--color-blue-a3);
+	--color-brand-subtle-hover: var(--color-blue-a4);
+	--color-brand-subtle-active: var(--color-blue-a5);
+	--color-brand-foreground: var(--color-blue-a11);
+	--color-on-brand-solid-foreground: var(--color-white-fill);
+	--color-on-brand-subtle-foreground: var(--color-blue-a11);
+
+	// Positive
+	--color-positive-solid: var(--color-green-9);
+	--color-positive-solid-hover: var(--color-green-10);
+	--color-positive-solid-active: var(--color-green-11);
+	--color-positive-subtle: var(--color-green-a3);
+	--color-positive-subtle-hover: var(--color-green-a4);
+	--color-positive-subtle-active: var(--color-green-a5);
+	--color-positive-foreground: var(--color-green-a11);
+	--color-on-positive-solid-foreground: var(--color-green-1);
+	--color-on-positive-subtle-foreground: var(--color-green-a11);
+
+	// Warning
+	--color-warning-solid: var(--color-orange-9);
+	--color-warning-solid-hover: var(--color-orange-10);
+	--color-warning-solid-active: var(--color-orange-11);
+	--color-warning-subtle: var(--color-orange-a3);
+	--color-warning-subtle-hover: var(--color-orange-a4);
+	--color-warning-subtle-active: var(--color-orange-a5);
+	--color-warning-foreground: var(--color-orange-a11);
+	--color-on-warning-solid-foreground: var(--color-orange-1);
+	--color-on-warning-subtle-foreground: var(--color-orange-a11);
+
+	// Danger
+	--color-danger-solid: var(--color-tomato-9);
+	--color-danger-solid-hover: var(--color-tomato-10);
+	--color-danger-solid-active: var(--color-tomato-11);
+	--color-danger-subtle: var(--color-tomato-a2);
+	--color-danger-subtle-hover: var(--color-tomato-a3);
+	--color-danger-subtle-active: var(--color-tomato-a5);
+	--color-danger-foreground: var(--color-tomato-a11);
+	--color-on-danger-solid-foreground: var(--color-tomato-1);
+	--color-on-danger-subtle-foreground: var(--color-tomato-a11);
+
+	// Inverted and standout
+	--color-inverted-solid: var(--color-black-fill);
+	--color-inverted-solid-hover: var(--color-black-a10);
+	--color-inverted-solid-active: var(--color-black-a9);
+	--color-on-inverted-foreground: var(--color-white-fill);
+	--color-on-standout-primary-foreground: var(--color-white-fill);
+	--color-on-standout-secondary-foreground: var(--color-white-a7);
+
+	// Borders
+	--color-border-default: var(--color-gray-a3);
+	--color-border-subtle: var(--color-gray-a2);
+	--color-border-strong: var(--color-gray-a6);
+	--color-border-strong-solid: var(--color-gray-6);
+	--color-border-inverted: var(--color-black-fill);
+	--color-border-on-standout: var(--color-white-a2);
+	--color-brand-border-default: var(--color-blue-a6);
+	--color-brand-border-subtle: var(--color-blue-a5);
+	--color-brand-border-focus: var(--color-blue-a9);
+	--color-positive-border-default: var(--color-green-a6);
+	--color-positive-border-subtle: var(--color-green-a5);
+	--color-warning-border-default: var(--color-orange-a6);
+	--color-warning-border-subtle: var(--color-orange-a5);
+	--color-danger-border-default: var(--color-tomato-a6);
+	--color-danger-border-subtle: var(--color-tomato-a4);
+
+	// Disabled
+	--color-disabled: var(--color-gray-a3);
+	--color-disabled-foreground: var(--color-gray-a8);
 
 	@include shadow.light;
 }
@@ -30,22 +121,111 @@
 @mixin dark {
 	--font-axis-darkmode: 1;
 
-	--color-bg: var(--color-black);
+	// Surfaces
+	--color-page: oklch(15% 0 0);
+	--color-shell: var(--color-black-fill);
+	--color-container: var(--color-gray-1);
+	--color-container-recessed: var(--color-gray-1);
+	--color-card: var(--color-gray-a2);
+	--color-sunken: var(--color-black-a6);
+	--color-modal: oklch(25.2% 0 0);
+	--color-overlay: var(--color-black-a8);
+	--color-standout: var(--color-gray-3);
 
-	--color-foreground-primary: var(--color-gray-12);
-	--color-foreground-secondary: var(--color-gray-a11);
-	--color-foreground-tertiary: var(--color-gray-a9);
-	--color-foreground-on-inverted: var(--color-black);
-
-	--color-surface-card: var(--color-gray-a2);
-
-	--color-component-default: var(--color-gray-a3);
+	// Component fills
+	--color-component: var(--color-gray-a3);
 	--color-component-hover: var(--color-gray-a4);
 	--color-component-active: var(--color-gray-a5);
-	--color-component-inverted-default: var(--color-white-a12);
-	--color-component-inverted-hover: var(--color-white-a10);
-	--color-component-inverted-active: var(--color-white-a9);
-	--color-component-strong: var(--color-gray-a3);
+	--color-component-on-sunken: var(--color-gray-4);
+	--color-component-on-inverted: var(--color-black-a2);
+	--color-component-on-container-subtle: var(--color-gray-a2);
+	--color-component-on-container-subtle-hover: var(--color-gray-a3);
+	--color-component-on-container-strong: var(--color-gray-a3);
+	--color-component-on-container-strong-hover: var(--color-gray-a4);
+	--color-transparent: var(--color-black-transparent);
+	--color-transparent-hover: var(--color-gray-a4);
+	--color-transparent-active: var(--color-gray-a5);
+
+	// Text and icons
+	--color-primary-foreground: var(--color-gray-a12);
+	--color-paragraph-foreground: var(--color-white-a10);
+	--color-secondary-foreground: var(--color-gray-a11);
+	--color-secondary-foreground-solid: var(--color-gray-11);
+	--color-tertiary-foreground: var(--color-gray-a9);
+
+	// Brand
+	--color-brand-solid: var(--color-blue-9);
+	--color-brand-solid-hover: var(--color-blue-10);
+	--color-brand-solid-active: var(--color-blue-11);
+	--color-brand-solid-disabled: var(--color-blue-a8);
+	--color-brand-subtle: var(--color-blue-a3);
+	--color-brand-subtle-hover: var(--color-blue-a4);
+	--color-brand-subtle-active: var(--color-blue-a5);
+	--color-brand-foreground: var(--color-blue-a10);
+	--color-on-brand-solid-foreground: var(--color-white-fill);
+	--color-on-brand-subtle-foreground: var(--color-blue-a11);
+
+	// Positive
+	--color-positive-solid: var(--color-green-9);
+	--color-positive-solid-hover: var(--color-green-10);
+	--color-positive-solid-active: var(--color-green-11);
+	--color-positive-subtle: var(--color-green-a3);
+	--color-positive-subtle-hover: var(--color-green-a4);
+	--color-positive-subtle-active: var(--color-green-a5);
+	--color-positive-foreground: var(--color-green-a10);
+	--color-on-positive-solid-foreground: var(--color-white-fill);
+	--color-on-positive-subtle-foreground: var(--color-green-a11);
+
+	// Warning
+	--color-warning-solid: var(--color-orange-9);
+	--color-warning-solid-hover: var(--color-orange-10);
+	--color-warning-solid-active: var(--color-orange-11);
+	--color-warning-subtle: var(--color-orange-a3);
+	--color-warning-subtle-hover: var(--color-orange-a4);
+	--color-warning-subtle-active: var(--color-orange-a5);
+	--color-warning-foreground: var(--color-orange-a10);
+	--color-on-warning-solid-foreground: var(--color-white-fill);
+	--color-on-warning-subtle-foreground: var(--color-orange-a11);
+
+	// Danger
+	--color-danger-solid: var(--color-tomato-9);
+	--color-danger-solid-hover: var(--color-tomato-10);
+	--color-danger-solid-active: var(--color-tomato-11);
+	--color-danger-subtle: var(--color-tomato-a2);
+	--color-danger-subtle-hover: var(--color-tomato-a3);
+	--color-danger-subtle-active: var(--color-tomato-a5);
+	--color-danger-foreground: var(--color-tomato-a10);
+	--color-on-danger-solid-foreground: var(--color-white-fill);
+	--color-on-danger-subtle-foreground: var(--color-tomato-a11);
+
+	// Inverted and standout
+	--color-inverted-solid: var(--color-white-a12);
+	--color-inverted-solid-hover: var(--color-white-a10);
+	--color-inverted-solid-active: var(--color-white-a9);
+	--color-on-inverted-foreground: var(--color-black-fill);
+	--color-on-standout-primary-foreground: var(--color-gray-a12);
+	--color-on-standout-secondary-foreground: var(--color-white-a7);
+
+	// Borders
+	--color-border-default: var(--color-gray-a3);
+	--color-border-subtle: var(--color-gray-a2);
+	--color-border-strong: var(--color-gray-a6);
+	--color-border-strong-solid: var(--color-gray-6);
+	--color-border-inverted: var(--color-white-fill);
+	--color-border-on-standout: var(--color-white-a1);
+	--color-brand-border-default: var(--color-blue-a6);
+	--color-brand-border-subtle: var(--color-blue-a5);
+	--color-brand-border-focus: var(--color-blue-a9);
+	--color-positive-border-default: var(--color-green-a6);
+	--color-positive-border-subtle: var(--color-green-a5);
+	--color-warning-border-default: var(--color-orange-a6);
+	--color-warning-border-subtle: var(--color-orange-a5);
+	--color-danger-border-default: var(--color-tomato-a6);
+	--color-danger-border-subtle: var(--color-tomato-a4);
+
+	// Disabled
+	--color-disabled: var(--color-gray-a2);
+	--color-disabled-foreground: var(--color-gray-a8);
 
 	@include shadow.dark;
 }

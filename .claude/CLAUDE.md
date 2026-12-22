@@ -55,8 +55,8 @@ Work cards: `WorkCard` renders a title, an optional context line and its image c
 
 - `_space.scss` — spacing scale `--space-*`
 
-- `_colors.scss` — raw palette: `--color-gray-1…12` and `--color-gray-a1…12` (switch per mode via `data-theme` / `prefers-color-scheme`), `--color-black-a1…12`, `--color-white-a1…12` (mode-independent). Values are placeholders until replaced
-- `_tokens.scss` — semantic tokens (`--color-bg`, `--color-foreground-*`, `--color-surface-card`, `--color-component-*`)
+- `_colors.scss` — raw palette: `--color-{gray,blue,green,orange,tomato}-1…12` and `-a1…12` (switch per mode via `data-theme` / `prefers-color-scheme`), `--color-black-a1…12`, `--color-white-a1…12` (mode-independent). Values from design.interfere.com
+- `_tokens.scss` — semantic tokens, named after the Interfere design system (`--color-shell`, `--color-container`, `--color-*-foreground`, `--color-component-*`, `--color-border-*`); purposes in `DESIGN.md`
 - `_typography.scss` — `--font-sans`, Areal axis vars, and the `.text-body` text style (sizes from the `--font-size-*` scale)
 - `_motion.scss` — durations and easings, named by purpose
 - `_radius.scss`, `_shadow.scss` (elevation tokens `--shadow-border|default|large`, as light/dark mixins included by `_tokens.scss`), `_breakpoints.scss`

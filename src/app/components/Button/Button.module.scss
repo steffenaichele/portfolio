@@ -12,7 +12,7 @@
 	gap: var(--button-gap);
 	padding: 0 var(--button-padding);
 	font-size: var(--font-size-13);
-	font-weight: 400;
+	letter-spacing: -0.01em;
 	line-height: 1;
 	white-space: nowrap;
 	transition:
@@ -23,7 +23,7 @@
 	user-select: none;
 
 	&:focus-visible {
-		outline: 1px solid var(--color-foreground-primary);
+		outline: 1px solid var(--color-brand-border-focus);
 		outline-offset: 2px;
 	}
 
@@ -32,7 +32,8 @@
 	}
 
 	&:disabled {
-		opacity: 0.5;
+		background-color: var(--color-disabled);
+		color: var(--color-disabled-foreground);
 		cursor: not-allowed;
 		transform: none;
 	}
@@ -89,23 +90,23 @@
 }
 
 .primary {
-	background-color: var(--color-component-inverted-default);
-	color: var(--color-foreground-on-inverted);
+	background-color: var(--color-inverted-solid);
+	color: var(--color-on-inverted-foreground);
 
 	&:active:not(:disabled) {
-		background-color: var(--color-component-inverted-active);
+		background-color: var(--color-inverted-solid-active);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		&:hover:not(:disabled) {
-			background-color: var(--color-component-inverted-hover);
+			background-color: var(--color-inverted-solid-hover);
 		}
 	}
 }
 
 .secondary {
-	background-color: var(--color-component-default);
-	color: var(--color-foreground-primary);
+	background-color: var(--color-component);
+	color: var(--color-primary-foreground);
 
 	&:active:not(:disabled) {
 		background-color: var(--color-component-active);
@@ -119,16 +120,21 @@
 }
 
 .transparent {
-	background-color: transparent;
-	color: var(--color-foreground-secondary);
+	background-color: var(--color-transparent);
+	color: var(--color-secondary-foreground);
+
+	&:disabled {
+		background-color: var(--color-transparent);
+	}
 
 	&:active:not(:disabled) {
-		background-color: var(--color-component-active);
+		background-color: var(--color-transparent-active);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		&:hover:not(:disabled) {
-			background-color: var(--color-component-default);
+			background-color: var(--color-transparent-hover);
+			color: var(--color-primary-foreground);
 		}
 	}
 }

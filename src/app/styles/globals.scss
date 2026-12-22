@@ -10,6 +10,7 @@
 	scrollbar-gutter: stable;
 
 	body {
+		font-weight: 450; // Areal at 500 fills in at small sizes and looks soft
 		font-variation-settings:
 			"MONO" var(--font-axis-mono),
 			"DRKM" var(--font-axis-darkmode);
