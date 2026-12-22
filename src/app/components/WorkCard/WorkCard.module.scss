@@ -4,6 +4,18 @@
 	margin-bottom: var(--space-40);
 	break-inside: avoid;
 
+	// Covers the image and the text line below it.
+	.trigger {
+		position: absolute;
+		inset: 0 0 -24px;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid var(--color-brand-border-focus);
+			outline-offset: 4px;
+		}
+	}
+
 	.text {
 		position: absolute;
 		bottom: -24px;

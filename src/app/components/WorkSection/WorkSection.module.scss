@@ -1,0 +1,77 @@
+@use "../../styles/breakpoints" as bp;
+
+// The card's flight and the section's zoom are one movement, so they share their timing. The curve
+// starts softer than --easing-ui, so the eye can follow the card. Leaving is faster than entering.
+.section,
+.dialog {
+	--duration-fly: 350ms; // also read by flight.ts
+	--easing-fly: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.section:has(+ .dialog[open]),
+.dialog[open] {
+	--duration-fly: 500ms;
+}
+
+// Full-viewport and transparent. The modal animates its own surfaces inside it.
+.dialog {
+	--peek: 48px; // how much of the previous and next item shows, also read by loop.ts
+	--duration-leave: 200ms; // everything that only fades out
+	--stagger: 150ms; // opening: text container, then the peeking items, then the rest
+
+	position: fixed;
+	inset: 0;
+	z-index: 60; // above the fixed header while closing, in browsers that don't animate `overlay`
+	width: 100%;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	background-color: transparent;
+	color: var(--color-primary-foreground);
+	overflow: visible;
+	outline: none;
+	transition:
+		// Stays rendered a little longer than the card flies back.
+		overlay calc(var(--duration-fly) + 50ms) allow-discrete,
+		display calc(var(--duration-fly) + 50ms) allow-discrete;
+
+	&::backdrop {
+		background-color: transparent;
+	}
+
+	// Closing: clicks go to the page again at once.
+	&:not([open]) {
+		pointer-events: none;
+	}
+
+	// Same condition as `portrait` in ProjectModal.module.scss.
+	@media (width < bp.$breakpoint-xl) and (orientation: portrait) {
+		--peek: 24px;
+	}
+
+	// Nothing flies, so don't stay around (and block scrolling) for longer than the fade.
+	@media (prefers-reduced-motion: reduce) {
+		--duration-fly: 150ms;
+	}
+}
+
+.copy {
+	position: fixed;
+	z-index: 3; // above the text container and the close button
+	max-width: none;
+	transform-origin: 0 0;
+	pointer-events: none;
+}
+
+// Subtle zoom out while the modal is open.
+.section {
+	transition: scale var(--duration-fly) var(--easing-fly);
+
+	@media (prefers-reduced-motion: no-preference) {
+		&:has(+ .dialog[open]) {
+			scale: 0.95;
+		}
+	}
+}

@@ -43,7 +43,7 @@ Package manager is **pnpm** (`pnpm build` also runs the TypeScript check).
 
 - All text is **hardcoded in the components** for now (no i18n library). CV data lives in `src/app/data/cv.ts`.
 
-Work cards: `WorkCard` renders a title, an optional context line and its image child (props `title`, `context`, `children`), passed from `page.tsx`. No modal, no data model.
+Work cards: projects live in `src/app/data/projects.ts` (placeholder content for now). `WorkSection` renders a `WorkCard` per project and owns the `<dialog>`; `ProjectModal` is its content (text, looping `Carousel`, previews). A project's first `media` item is also its card image: `flight.ts` flies it into the carousel and back. The "Read case study" links (`/work/<slug>`) 404 until those pages exist.
 
 ### i18n
 - **Not set up yet.** Once the page content is final, the German version gets added: then introduce an i18n library (the earlier next-intl setup with `messages/en.json`, `src/i18n/` and `useLocale` is in git history), move the hardcoded texts into `messages/en.json`, and add `messages/de.json` plus a language toggle.
@@ -70,7 +70,7 @@ There is **no animation library** (no Framer Motion / `motion` package). Animati
 - Components that need a duration in JS **read the CSS custom property** via `getComputedStyle` instead of duplicating the value as a constant.
 - JS-driven motion must check `prefers-reduced-motion` itself — CSS `@media (prefers-reduced-motion)` cannot reach inline styles.
 - Animate only compositor properties (`transform`, `opacity`, `background-color`); set geometry instantly and apply an inverse transform (FLIP).
-- Modals (none yet) should animate purely in CSS: `<dialog>` toggles `[open]`, and `@starting-style` + `transition-behavior: allow-discrete` carry the enter/exit transitions.
+- Modals animate in CSS (`WorkSection`, `ProjectModal`; only the card flight and the carousel are JS): `<dialog>` toggles `[open]`, and `@starting-style` + `transition-behavior: allow-discrete` carry the enter/exit transitions.
 
 ### Typography
 - **ABC Areal** (self-hosted variable font, `src/fonts/ABCArealSuperfamilyVariable.woff2`): axes `wght` 400–700, `slnt`, `MONO`, `DRKM`. Loaded in `layout.tsx` as `--areal`; the custom axes are driven by `--font-axis-mono` / `--font-axis-darkmode`.

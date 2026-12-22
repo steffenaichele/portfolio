@@ -1,3 +1,5 @@
+@use "../../styles/breakpoints" as bp;
+
 .tabs {
 	--gap: var(--space-16);
 
@@ -57,6 +59,11 @@
 			font-size: var(--font-size-32);
 			letter-spacing: -0.02em; // em again: the inherited value is fixed to 15px text
 			line-height: 1;
+
+			// Both tabs have to fit next to SectionNav, or they widen the whole page.
+			@media (width <= bp.$breakpoint-sm) {
+				font-size: var(--font-size-20);
+			}
 		}
 
 		&[aria-selected="true"] {
