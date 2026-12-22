@@ -1,0 +1,199 @@
+// Mini prototypes. A white panel so they read as "a piece of the product".
+.post,
+.event,
+.habit {
+	width: 100%;
+	max-width: 340px;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-16);
+	padding: var(--space-16);
+	border-radius: var(--radius-2xl);
+	background-color: var(--color-component-on-container-strong);
+	box-shadow: var(--shadow-default);
+	font-size: var(--font-size-13);
+	line-height: 1.4;
+}
+
+.strong {
+	color: var(--color-primary-foreground);
+	font-weight: 500;
+}
+
+.muted {
+	color: var(--color-secondary-foreground);
+}
+
+.body {
+	color: var(--color-primary-foreground);
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+.postHead {
+	display: flex;
+	align-items: center;
+	gap: var(--space-12);
+}
+
+.avatar {
+	flex: none;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	background-color: var(--color-component-active);
+}
+
+.actions {
+	display: flex;
+	gap: var(--space-8);
+}
+
+.iconBtn,
+.iconBtnStatic {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-6);
+	height: 28px;
+	padding: 0 var(--space-8);
+	border-radius: var(--radius-md);
+	color: var(--color-secondary-foreground);
+}
+
+.iconBtn {
+	cursor: pointer;
+	transition:
+		background-color var(--duration-state) var(--easing-ui),
+		color var(--duration-state) var(--easing-ui),
+		transform var(--duration-state) var(--easing-ui);
+
+	&:hover {
+		background-color: var(--color-component);
+	}
+
+	&:active {
+		transform: scale(0.97);
+	}
+
+	&[aria-pressed="true"] {
+		color: var(--color-primary-foreground);
+	}
+}
+
+.bar {
+	height: 6px;
+	border-radius: var(--radius-sm);
+	background-color: var(--color-component);
+	overflow: hidden;
+}
+
+.barFill {
+	display: block;
+	height: 100%;
+	background-color: var(--color-inverted-solid);
+	transform-origin: left;
+	transition: transform var(--duration-move) var(--easing-ui);
+}
+
+.eventRow {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-12);
+}
+
+.stepper {
+	display: flex;
+	align-items: center;
+	gap: var(--space-8);
+}
+
+.stepBtn,
+.primary,
+.day,
+.iconBtn {
+	&:focus-visible {
+		outline: 1px solid var(--color-brand-border-focus);
+		outline-offset: 2px;
+	}
+}
+
+.stepBtn {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border-radius: var(--radius-md);
+	background-color: var(--color-component);
+	cursor: pointer;
+	transition:
+		background-color var(--duration-state) var(--easing-ui),
+		transform var(--duration-state) var(--easing-ui);
+
+	&:hover:not(:disabled) {
+		background-color: var(--color-component-hover);
+	}
+
+	&:active:not(:disabled) {
+		transform: scale(0.97);
+	}
+
+	&:disabled {
+		color: var(--color-tertiary-foreground);
+		cursor: not-allowed;
+	}
+}
+
+.primary {
+	height: 28px;
+	padding: 0 var(--space-12);
+	border-radius: var(--radius-md);
+	background-color: var(--color-inverted-solid);
+	color: var(--color-on-inverted-foreground);
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color var(--duration-state) var(--easing-ui),
+		transform var(--duration-state) var(--easing-ui);
+
+	&:hover {
+		background-color: var(--color-inverted-solid-hover);
+	}
+
+	&:active {
+		transform: scale(0.97);
+	}
+}
+
+.days {
+	display: grid;
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	gap: var(--space-6);
+}
+
+.day {
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background-color: var(--color-component);
+	color: var(--color-secondary-foreground);
+	cursor: pointer;
+	transition:
+		background-color var(--duration-state) var(--easing-ui),
+		color var(--duration-state) var(--easing-ui),
+		transform var(--duration-state) var(--easing-ui);
+
+	&:hover {
+		background-color: var(--color-component-hover);
+	}
+
+	&:active {
+		transform: scale(0.95);
+	}
+
+	&[aria-pressed="true"] {
+		background-color: var(--color-inverted-solid);
+		color: var(--color-on-inverted-foreground);
+	}
+}

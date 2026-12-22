@@ -1,0 +1,100 @@
+// ---------- Media ----------
+.image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	user-select: none;
+}
+
+.clip {
+	position: relative;
+	display: block;
+
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+}
+
+.playBtn {
+	position: absolute;
+	top: var(--space-12);
+	right: var(--space-12);
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: var(--radius-lg);
+	background-color: var(--color-standout);
+	color: var(--color-on-standout-primary-foreground);
+	cursor: pointer;
+	transition: transform var(--duration-state) var(--easing-ui);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -6px;
+	}
+
+	&:active {
+		transform: scale(0.97);
+	}
+
+	&:focus-visible {
+		outline: 1px solid var(--color-brand-border-focus);
+		outline-offset: 2px;
+	}
+}
+
+// The demo cards use translucent fills in dark mode, so give them an opaque back.
+.demo {
+	width: 100%;
+	max-width: 340px;
+	border-radius: var(--radius-2xl);
+	background-color: var(--color-container);
+	box-shadow: var(--shadow-border); // an edge on the white shell in light mode
+	text-align: left;
+	text-wrap: wrap;
+}
+
+// ---------- Text ----------
+.facts {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space-8) var(--space-20);
+	font-size: var(--font-size-13);
+	line-height: 1.4;
+
+	dt {
+		color: var(--color-secondary-foreground);
+	}
+
+	dd {
+		color: var(--color-primary-foreground);
+	}
+}
+
+.cta {
+	display: flex;
+	align-items: center;
+	gap: var(--space-16);
+}
+
+.minutes {
+	color: var(--color-secondary-foreground);
+	font-size: var(--font-size-13);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.hit {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -6px;
+	}
+}
