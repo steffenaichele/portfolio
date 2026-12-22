@@ -3,6 +3,7 @@
 	position: relative;
 	overflow: hidden;
 	user-select: none;
+	touch-action: pinch-zoom; // swipes belong to the carousel
 
 	// Only while dragging: at rest, a click on the empty area closes the modal.
 	&[data-dragging] {
@@ -20,7 +21,7 @@
 	top: 50%;
 	left: 50%;
 	translate: -50% -50%;
-	width: min(520px, 100cqw - 160px, (100cqh - 2 * (var(--peek) + var(--space-24))) * var(--ratio));
+	width: min(520px, 100cqw - var(--slack), (100cqh - 2 * (var(--peek) + var(--space-24))) * var(--ratio));
 }
 
 .media {
@@ -63,6 +64,7 @@
 		place-items: center;
 		aspect-ratio: 4 / 3;
 		background-color: var(--color-container);
+		overflow: clip; // unlike hidden, lets the tile grow when a demo needs more height
 	}
 
 	// Phone shots bring their own shape.

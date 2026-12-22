@@ -1,11 +1,18 @@
 "use client";
 
 // Vertical looping carousel. Drag, wheel, arrow keys, or click a neighbour.
-import { useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties, type Ref } from "react";
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties, type Ref } from "react";
 import { createLoop } from "./loop";
-import { ratio, type Media } from "./media";
-import { MediaView, useKeys } from "./parts";
+import type { Media } from "../../data/projects";
+import MediaView from "./MediaView";
 import s from "./Carousel.module.scss";
+
+/** Width / height. */
+const ratio = (m: Media) => {
+	if (m.kind === "demo") return 4 / 3; // its tile, see Carousel.module.scss
+	const { width, height } = m.kind === "video" ? m.poster : m.src;
+	return width / height;
+};
 
 export interface CarouselHandle {
 	go: (dir: 1 | -1) => void;
@@ -39,9 +46,17 @@ export default function Carousel({ ref, media, onIndex, className }: Props) {
 		return loop.destroy;
 	}, [n, onIndex]);
 
-	const go = (dir: 1 | -1) => loopRef.current?.go(dir);
-	useImperativeHandle(ref, () => ({ go, to: (i) => loopRef.current?.to(i) }));
-	useKeys({ ArrowDown: () => go(1), ArrowUp: () => go(-1) });
+	useImperativeHandle(ref, () => ({ go: (dir) => loopRef.current?.go(dir), to: (i) => loopRef.current?.to(i) }));
+
+	useEffect(() => {
+		const onKey = (e: KeyboardEvent) => {
+			if (e.metaKey || e.ctrlKey || e.altKey || (e.key !== "ArrowDown" && e.key !== "ArrowUp")) return;
+			e.preventDefault();
+			loopRef.current?.go(e.key === "ArrowDown" ? 1 : -1);
+		};
+		document.addEventListener("keydown", onKey);
+		return () => document.removeEventListener("keydown", onKey);
+	}, []);
 
 	return (
 		<div
@@ -65,7 +80,7 @@ export default function Carousel({ ref, media, onIndex, className }: Props) {
 						aria-hidden={i !== slot}>
 						{/* Only the active item is live. A click on any other one brings it in. */}
 						<div className={s.media} inert={i !== slot}>
-							<MediaView media={m} active={i === slot} sizes="520px" />
+							<MediaView media={m} active={i === slot} />
 						</div>
 					</div>
 				);

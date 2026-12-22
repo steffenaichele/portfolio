@@ -1,7 +1,7 @@
 // The looping carousel's motion. The position counts items, not pixels, and is unbounded in both
 // directions. Every slide is drawn at its nearest repeat, so there is no first or last item.
 // No React in here, moves never re-render.
-import { prefersReduced } from "./parts";
+import { prefersReduced } from "../../lib/prefersReduced";
 
 const SPRING = 14; // 1/s, critically damped: settles in about 450 ms and never bounces
 const mod = (a: number, b: number) => ((a % b) + b) % b;
@@ -13,7 +13,6 @@ export function createLoop(stage: HTMLElement, n: number, onSlot: (slide: number
 	const slides = [...stage.querySelectorAll<HTMLElement>("[data-slide]")];
 	const count = slides.length;
 	const loops = n > 1;
-	const peek = parseFloat(getComputedStyle(stage).getPropertyValue("--peek"));
 	let heights: number[] = [];
 	let half = 0; // from the middle of the stage to where a neighbour starts
 	let k = 0; // active slot, unbounded
@@ -31,6 +30,7 @@ export function createLoop(stage: HTMLElement, n: number, onSlot: (slide: number
 		});
 	};
 	const measure = () => {
+		const peek = parseFloat(getComputedStyle(stage).getPropertyValue("--peek"));
 		half = stage.clientHeight / 2 - peek;
 		heights = slides.map((el) => el.offsetHeight);
 		paint();

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RiHeart3Fill, RiHeart3Line, RiChat3Line, RiAddLine, RiSubtractLine } from "@remixicon/react";
-import type { Demo } from "./data";
+import type { Demo } from "../../data/projects";
 import s from "./demos.module.scss";
 
 function CommunityDemo() {

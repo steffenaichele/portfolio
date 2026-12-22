@@ -1,5 +1,20 @@
-$info-width: 464px;
-$titles: 216px; // room between the media and the right edge for the previews and their titles
+@use "../../styles/breakpoints" as bp;
+
+// Below $breakpoint-xl the previews lose their titles to leave the media more room.
+$info-width: clamp(280px, 36.25vw, 464px);
+$sheet: 45%; // portrait: the text's share of the height
+
+@mixin portrait {
+	@media (width < bp.$breakpoint-xl) and (orientation: portrait) {
+		@content;
+	}
+}
+
+@mixin hover {
+	@media (hover: hover) and (pointer: fine) {
+		@content;
+	}
+}
 
 @mixin fade($from: none, $delay: 0ms) {
 	transition:
@@ -28,7 +43,7 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	}
 }
 
-// Blurs, washes out and darkens the page. The zoom is in harness.module.scss.
+// Blurs, washes out and darkens the page. The zoom is in WorkSection.module.scss.
 .scrim {
 	position: absolute;
 	inset: 0;
@@ -51,8 +66,9 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	border-radius: var(--radius-lg);
 	background-color: color-mix(in oklab, var(--color-container) 85%, transparent);
 	overflow-y: auto;
-	// In from beyond the left edge, in step with the flying card.
-	@include fade(translateX(calc(-100% - var(--space-24))));
+	overscroll-behavior: contain;
+	--away: translateX(calc(-100% - var(--space-24))); // beyond the left edge, in step with the flying card
+	@include fade(var(--away));
 	transition-duration: var(--duration-fly);
 	transition-timing-function: var(--easing-fly);
 
@@ -61,6 +77,18 @@ $titles: 216px; // room between the media and the right edge for the previews an
 		margin-top: auto;
 		padding-top: var(--space-40);
 	}
+
+	@media (width < bp.$breakpoint-xl) {
+		padding: var(--space-24);
+	}
+
+	@include portrait {
+		--away: translateY(calc(100% + var(--space-12)));
+
+		inset: auto var(--space-12) var(--space-12);
+		width: auto;
+		height: calc(#{$sheet} - var(--space-12));
+	}
 }
 
 .title {
@@ -68,6 +96,10 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	line-height: 1.05;
 	letter-spacing: -0.02em;
 	text-wrap: balance;
+
+	@media (width <= bp.$breakpoint-sm), (width < bp.$breakpoint-lg) and (orientation: landscape) {
+		font-size: var(--font-size-20);
+	}
 }
 
 .summary {
@@ -78,6 +110,43 @@ $titles: 216px; // room between the media and the right edge for the previews an
 
 .facts {
 	margin-top: var(--space-40);
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space-8) var(--space-20);
+	font-size: var(--font-size-13);
+	line-height: 1.4;
+
+	dt {
+		color: var(--color-secondary-foreground);
+	}
+
+	dd {
+		color: var(--color-primary-foreground);
+	}
+}
+
+.cta {
+	display: flex;
+	align-items: center;
+	gap: var(--space-16);
+}
+
+.minutes {
+	color: var(--color-secondary-foreground);
+	font-size: var(--font-size-13);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+// Enlarges an icon button's hit area without changing how it looks.
+.hit {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -6px;
+	}
 }
 
 .close {
@@ -86,17 +155,34 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	right: var(--space-40);
 	z-index: 2;
 	@include fade(none, calc(2 * var(--stagger)));
+
+	@include portrait {
+		top: var(--space-12);
+		right: var(--space-12);
+	}
 }
 
 // ---------- Media ----------
 .stage {
 	position: absolute;
-	inset: 0 $titles 0 calc(#{$info-width} + var(--space-24));
+	inset: 0 var(--rail) 0 calc(#{$info-width} + var(--space-24));
+	--rail: 216px; // the previews and their titles
+	--slack: 160px; // around the widest item
 	transition: opacity var(--duration-leave) var(--easing-ui);
 
 	// Only leaves as a whole. The items enter one by one, see Carousel.module.scss.
 	dialog:not([open]) & {
 		opacity: 0;
+	}
+
+	@media (width < bp.$breakpoint-xl) {
+		--rail: 96px;
+		--slack: var(--space-32);
+	}
+
+	@include portrait {
+		inset: 0 0 $sheet;
+		--slack: 112px; // room for the arrows
 	}
 }
 
@@ -114,6 +200,10 @@ $titles: 216px; // room between the media and the right edge for the previews an
 		--toward: to bottom;
 
 		inset: auto 0 0;
+
+		@include portrait {
+			bottom: $sheet;
+		}
 	}
 
 	// The fade is on the layers: opacity on the parent would cut them off from what they blur.
@@ -141,6 +231,11 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	align-items: center;
 	gap: var(--space-16);
 	@include fade(translateX(16px), calc(2 * var(--stagger)));
+
+	@include portrait {
+		top: calc((100% - #{$sheet}) / 2);
+		right: var(--space-12);
+	}
 }
 
 // ---------- Previews ----------
@@ -150,6 +245,15 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	display: flex;
 	flex-direction: column;
 	gap: var(--space-12);
+
+	// The arrows stay.
+	@include portrait {
+		display: none;
+	}
+
+	@media (height <= bp.$breakpoint-sm) {
+		display: none;
+	}
 }
 
 .preview {
@@ -172,10 +276,16 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	}
 
 	&[aria-current],
-	&:hover,
 	&:focus-visible {
 		> img,
 		> .demo {
+			opacity: 1;
+		}
+	}
+
+	@include hover {
+		&:hover > img,
+		&:hover > .demo {
 			opacity: 1;
 		}
 	}
@@ -226,9 +336,17 @@ $titles: 216px; // room between the media and the right edge for the previews an
 	pointer-events: none;
 	transition: opacity var(--duration-state) var(--easing-ui);
 
-	.preview:hover > &,
-	.preview:focus-visible > & {
-		opacity: 1;
+	// Never display: none, it is also the preview's accessible name.
+	@media (width >= bp.$breakpoint-xl) {
+		.preview:focus-visible > & {
+			opacity: 1;
+		}
+
+		@include hover {
+			.preview:hover > & {
+				opacity: 1;
+			}
+		}
 	}
 }
 
@@ -255,8 +373,14 @@ $titles: 216px; // room between the media and the right edge for the previews an
 		translate var(--duration-move) var(--easing-ui),
 		scale var(--duration-state) var(--easing-ui);
 
-	.previews:has(.preview:hover, .preview:focus-visible) & {
+	.previews:has(.preview:focus-visible) & {
 		background: var(--color-inverted-solid);
+	}
+
+	@include hover {
+		.previews:has(.preview:hover) & {
+			background: var(--color-inverted-solid);
+		}
 	}
 
 	.previews:has(.preview:active) & {

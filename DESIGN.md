@@ -482,12 +482,12 @@ Text on a colored fill always uses the matching `on-*` role.
 |---|---|---|
 | `page` | Main content surface, one level above the shell. Also toasts and full-screen modals. | – |
 | `shell` | The very back of the app: the html background behind everything. | Page background |
-| `container` | Opaque box on the shell or page: cards, tables, drawers. | CV cards |
+| `container` | Opaque box on the shell or page: cards, tables, drawers. | CV cards, project modal text (85%) |
 | `container-recessed` | Large frame that holds the page, slightly set back from container. | – |
 | `card` | Barely visible tint for a block inside a container: table footers, dialog header and footer, inline code. | – |
 | `sunken` | Well that sits lower than its surroundings, such as a track or inset area. | – |
-| `modal` | Dialog surface. Opaque and lighter in dark mode so it lifts off the page. | Project modal (prototype) |
-| `overlay` | Dimming layer behind a modal or drawer. | Behind the project modal (prototype) |
+| `modal` | Dialog surface. Opaque and lighter in dark mode so it lifts off the page. | – |
+| `overlay` | Dimming layer behind a modal or drawer. | Behind the project modal |
 | `standout` | Dark in both modes. For small things that must pop: tooltips, floating bars. | – |
 
 ### Component fills
@@ -676,6 +676,13 @@ Reusable components live in `src/app/components/`. Check there before creating a
 
 - Cards (`CvItem`). Below 768px the logo sits inline and the padding is tighter.
 - Not chosen: plain timeline, card and timeline mix, collapsible rows, role-first index, git graph.
+
+### Project modal (decided with a prototype)
+
+- Text container left, looping vertical carousel in the middle, previews with one moving pill right. The previous and next items peek in by 48px.
+- The card's image flies into the first carousel item: 500ms in, 350ms back, `cubic-bezier(0.32, 0.72, 0, 1)`. The rest enters in steps of 150ms: text container, peeking items, controls. Everything leaves together in 200ms.
+- Below 1280px the previews lose their titles. In portrait the media is on top (24px peek, arrows only) and the text is a sheet below.
+- Not chosen: bottom drawer, horizontal carousel, numbered index.
 
 ## Open gaps in the code
 
