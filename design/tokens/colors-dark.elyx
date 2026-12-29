@@ -1,0 +1,6 @@
+@context(appearance="dark")
+file {}
+
+placeholder = tokens {
+  background: .black
+}

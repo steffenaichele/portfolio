@@ -1,0 +1,12 @@
+// Spacing steps from DESIGN.md, named by pixels like --space-16 in theme.css.
+export spacing = tokens {
+  space-4: 4,
+  space-6: 6,
+  space-8: 8,
+  space-12: 12,
+  space-16: 16,
+  space-20: 20,
+  space-24: 24,
+  space-32: 32,
+  space-40: 40
+}
