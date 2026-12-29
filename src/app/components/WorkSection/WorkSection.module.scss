@@ -1,11 +1,11 @@
 @use "../../styles/breakpoints" as bp;
 
 // The card's flight and the section's zoom are one movement, so they share their timing. The curve
-// starts softer than --easing-ui, so the eye can follow the card. Leaving is faster than entering.
+// starts softer than --ease-ui, so the eye can follow the card. Leaving is faster than entering.
 .section,
 .dialog {
 	--duration-fly: 350ms; // also read by flight.ts
-	--easing-fly: cubic-bezier(0.32, 0.72, 0, 1);
+	--ease-fly: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .section:has(+ .dialog[open]),
@@ -29,7 +29,7 @@
 	margin: 0;
 	padding: 0;
 	background-color: transparent;
-	color: var(--color-primary-foreground);
+	color: var(--color-foreground);
 	overflow: visible;
 	outline: none;
 
@@ -69,7 +69,7 @@
 
 // Subtle zoom out while the modal is open.
 .section {
-	transition: scale var(--duration-fly) var(--easing-fly);
+	transition: scale var(--duration-fly) var(--ease-fly);
 
 	@media (prefers-reduced-motion: no-preference) {
 		&:has(+ .dialog[open]) {

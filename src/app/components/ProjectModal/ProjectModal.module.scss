@@ -18,8 +18,8 @@ $sheet: 45%; // portrait: the text's share of the height
 
 @mixin fade($from: none, $delay: 0ms) {
 	transition:
-		opacity var(--duration-move) var(--easing-ui),
-		transform var(--duration-move) var(--easing-ui);
+		opacity var(--duration-move) var(--ease-ui),
+		transform var(--duration-move) var(--ease-ui);
 	transition-delay: $delay;
 
 	@starting-style {
@@ -30,7 +30,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	dialog:not([open]) & {
 		transition-delay: 0ms;
 		transition-duration: var(--duration-leave);
-		transition-timing-function: ease; // --easing-ui is so steep that a fade out looks like a cut
+		transition-timing-function: ease; // --ease-ui is so steep that a fade out looks like a cut
 		opacity: 0;
 		transform: $from;
 	}
@@ -49,7 +49,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	@media (prefers-reduced-motion: no-preference) {
 		dialog:not([open]) & {
 			transition-duration: var(--duration-fly);
-			transition-timing-function: var(--easing-fly);
+			transition-timing-function: var(--ease-fly);
 		}
 	}
 }
@@ -58,9 +58,7 @@ $sheet: 45%; // portrait: the text's share of the height
 .scrim {
 	position: absolute;
 	inset: 0;
-	--dim: color-mix(in oklab, var(--color-overlay) 50%, transparent);
-
-	background: linear-gradient(var(--dim), var(--dim)) color-mix(in oklab, var(--color-shell) 50%, transparent);
+	background-color: var(--color-overlay);
 	backdrop-filter: blur(12px);
 	@include fade;
 	@include leave-with-card;
@@ -76,13 +74,13 @@ $sheet: 45%; // portrait: the text's share of the height
 	flex-direction: column;
 	padding: var(--space-40);
 	border-radius: var(--radius-lg);
-	background-color: color-mix(in oklab, var(--color-container) 85%, transparent);
+	background-color: var(--color-card);
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	--away: translateX(calc(-100% - var(--space-24))); // beyond the left edge, in step with the flying card
 	@include fade(var(--away));
 	transition-duration: var(--duration-fly);
-	transition-timing-function: var(--easing-fly);
+	transition-timing-function: var(--ease-fly);
 	@include leave-with-card;
 
 	// Pins the CTA to the bottom edge.
@@ -105,13 +103,13 @@ $sheet: 45%; // portrait: the text's share of the height
 }
 
 .title {
-	font-size: var(--font-size-32);
+	font-size: var(--text-3xl);
 	line-height: 1.05;
 	letter-spacing: -0.02em;
 	text-wrap: balance;
 
 	@media (width <= bp.$breakpoint-sm), (width < bp.$breakpoint-lg) and (orientation: landscape) {
-		font-size: var(--font-size-20);
+		font-size: var(--text-xl);
 	}
 }
 
@@ -126,15 +124,15 @@ $sheet: 45%; // portrait: the text's share of the height
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	gap: var(--space-8) var(--space-20);
-	font-size: var(--font-size-13);
+	font-size: var(--text-sm);
 	line-height: 1.4;
 
 	dt {
-		color: var(--color-secondary-foreground);
+		color: var(--color-muted-foreground);
 	}
 
 	dd {
-		color: var(--color-primary-foreground);
+		color: var(--color-foreground);
 	}
 }
 
@@ -145,8 +143,8 @@ $sheet: 45%; // portrait: the text's share of the height
 }
 
 .minutes {
-	color: var(--color-secondary-foreground);
-	font-size: var(--font-size-13);
+	color: var(--color-muted-foreground);
+	font-size: var(--text-sm);
 	font-variant-numeric: tabular-nums;
 	white-space: nowrap;
 }
@@ -275,7 +273,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	height: 40px;
 	border-radius: var(--radius-lg);
 	cursor: pointer;
-	transition: transform var(--duration-state) var(--easing-ui);
+	transition: transform var(--duration-state) var(--ease-ui);
 
 	> img,
 	> .demo {
@@ -285,7 +283,7 @@ $sheet: 45%; // portrait: the text's share of the height
 		object-fit: cover;
 		border-radius: inherit;
 		opacity: 0.5;
-		transition: opacity var(--duration-move) var(--easing-ui);
+		transition: opacity var(--duration-move) var(--ease-ui);
 	}
 
 	&[aria-current],
@@ -315,7 +313,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--color-brand-border-focus);
+		outline: 2px solid var(--color-ring);
 		outline-offset: 4px;
 	}
 }
@@ -323,8 +321,8 @@ $sheet: 45%; // portrait: the text's share of the height
 // A live demo has no picture to show.
 .demo {
 	place-items: center;
-	background-color: var(--color-container); // opaque, or it disappears into the pill
-	color: var(--color-primary-foreground);
+	background-color: var(--color-card);
+	color: var(--color-foreground);
 
 	.preview > & {
 		display: grid;
@@ -341,13 +339,13 @@ $sheet: 45%; // portrait: the text's share of the height
 	gap: var(--space-12);
 	width: max-content;
 	max-width: 208px;
-	color: var(--color-primary-foreground);
-	font-size: var(--font-size-13);
+	color: var(--color-foreground);
+	font-size: var(--text-sm);
 	line-height: 1.3;
 	text-align: left;
 	opacity: 0;
 	pointer-events: none;
-	transition: opacity var(--duration-state) var(--easing-ui);
+	transition: opacity var(--duration-state) var(--ease-ui);
 
 	// Never display: none, it is also the preview's accessible name.
 	@media (width >= bp.$breakpoint-xl) {
@@ -364,7 +362,7 @@ $sheet: 45%; // portrait: the text's share of the height
 }
 
 .number {
-	color: var(--color-secondary-foreground);
+	color: var(--color-muted-foreground);
 	font-variant-numeric: tabular-nums;
 }
 
@@ -379,20 +377,20 @@ $sheet: 45%; // portrait: the text's share of the height
 	border-radius: calc(var(--radius-lg) + 4px); // concentric: the preview's radius plus the gap
 	// `translate`, not `transform`: the press scale must not scale the offset too.
 	translate: 0 calc(var(--index) * (40px + var(--space-12)) - 4px);
-	background: var(--color-inverted-solid-active);
+	background: var(--color-primary-active);
 	pointer-events: none;
 	transition:
-		background-color var(--duration-state) var(--easing-ui),
-		translate var(--duration-move) var(--easing-ui),
-		scale var(--duration-state) var(--easing-ui);
+		background-color var(--duration-state) var(--ease-ui),
+		translate var(--duration-move) var(--ease-ui),
+		scale var(--duration-state) var(--ease-ui);
 
 	.previews:has(.preview:focus-visible) & {
-		background: var(--color-inverted-solid);
+		background: var(--color-primary);
 	}
 
 	@include hover {
 		.previews:has(.preview:hover) & {
-			background: var(--color-inverted-solid);
+			background: var(--color-primary);
 		}
 	}
 
@@ -401,6 +399,6 @@ $sheet: 45%; // portrait: the text's share of the height
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		transition: background-color var(--duration-state) var(--easing-ui);
+		transition: background-color var(--duration-state) var(--ease-ui);
 	}
 }

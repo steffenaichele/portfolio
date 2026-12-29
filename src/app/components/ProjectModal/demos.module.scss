@@ -9,23 +9,23 @@
 	gap: var(--space-16);
 	padding: var(--space-16);
 	border-radius: var(--radius-2xl);
-	background-color: var(--color-component-on-container-strong);
-	box-shadow: var(--shadow-default);
-	font-size: var(--font-size-13);
+	background-color: var(--color-card-panel);
+	box-shadow: var(--shadow-sm);
+	font-size: var(--text-sm);
 	line-height: 1.4;
 }
 
 .strong {
-	color: var(--color-primary-foreground);
+	color: var(--color-foreground);
 	font-weight: 500;
 }
 
 .muted {
-	color: var(--color-secondary-foreground);
+	color: var(--color-muted-foreground);
 }
 
 .body {
-	color: var(--color-primary-foreground);
+	color: var(--color-foreground);
 }
 
 .num {
@@ -43,7 +43,7 @@
 	width: 32px;
 	height: 32px;
 	border-radius: 50%;
-	background-color: var(--color-component-active);
+	background-color: var(--color-secondary-active);
 }
 
 .actions {
@@ -59,18 +59,18 @@
 	height: 28px;
 	padding: 0 var(--space-8);
 	border-radius: var(--radius-md);
-	color: var(--color-secondary-foreground);
+	color: var(--color-muted-foreground);
 }
 
 .iconBtn {
 	cursor: pointer;
 	transition:
-		background-color var(--duration-state) var(--easing-ui),
-		color var(--duration-state) var(--easing-ui),
-		transform var(--duration-state) var(--easing-ui);
+		background-color var(--duration-state) var(--ease-ui),
+		color var(--duration-state) var(--ease-ui),
+		transform var(--duration-state) var(--ease-ui);
 
 	&:hover {
-		background-color: var(--color-component);
+		background-color: var(--color-secondary);
 	}
 
 	&:active {
@@ -78,23 +78,23 @@
 	}
 
 	&[aria-pressed="true"] {
-		color: var(--color-primary-foreground);
+		color: var(--color-foreground);
 	}
 }
 
 .bar {
 	height: 6px;
 	border-radius: var(--radius-sm);
-	background-color: var(--color-component);
+	background-color: var(--color-secondary);
 	overflow: hidden;
 }
 
 .barFill {
 	display: block;
 	height: 100%;
-	background-color: var(--color-inverted-solid);
+	background-color: var(--color-primary);
 	transform-origin: left;
-	transition: transform var(--duration-move) var(--easing-ui);
+	transition: transform var(--duration-move) var(--ease-ui);
 }
 
 .eventRow {
@@ -116,7 +116,7 @@
 .day,
 .iconBtn {
 	&:focus-visible {
-		outline: 1px solid var(--color-brand-border-focus);
+		outline: 1px solid var(--color-ring);
 		outline-offset: 2px;
 	}
 }
@@ -127,14 +127,14 @@
 	width: 28px;
 	height: 28px;
 	border-radius: var(--radius-md);
-	background-color: var(--color-component);
+	background-color: var(--color-secondary);
 	cursor: pointer;
 	transition:
-		background-color var(--duration-state) var(--easing-ui),
-		transform var(--duration-state) var(--easing-ui);
+		background-color var(--duration-state) var(--ease-ui),
+		transform var(--duration-state) var(--ease-ui);
 
 	&:hover:not(:disabled) {
-		background-color: var(--color-component-hover);
+		background-color: var(--color-secondary-hover);
 	}
 
 	&:active:not(:disabled) {
@@ -151,16 +151,16 @@
 	height: 28px;
 	padding: 0 var(--space-12);
 	border-radius: var(--radius-md);
-	background-color: var(--color-inverted-solid);
-	color: var(--color-on-inverted-foreground);
+	background-color: var(--color-primary);
+	color: var(--color-primary-foreground);
 	white-space: nowrap;
 	cursor: pointer;
 	transition:
-		background-color var(--duration-state) var(--easing-ui),
-		transform var(--duration-state) var(--easing-ui);
+		background-color var(--duration-state) var(--ease-ui),
+		transform var(--duration-state) var(--ease-ui);
 
 	&:hover {
-		background-color: var(--color-inverted-solid-hover);
+		background-color: var(--color-primary-hover);
 	}
 
 	&:active {
@@ -177,16 +177,16 @@
 .day {
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background-color: var(--color-component);
-	color: var(--color-secondary-foreground);
+	background-color: var(--color-secondary);
+	color: var(--color-muted-foreground);
 	cursor: pointer;
 	transition:
-		background-color var(--duration-state) var(--easing-ui),
-		color var(--duration-state) var(--easing-ui),
-		transform var(--duration-state) var(--easing-ui);
+		background-color var(--duration-state) var(--ease-ui),
+		color var(--duration-state) var(--ease-ui),
+		transform var(--duration-state) var(--ease-ui);
 
 	&:hover {
-		background-color: var(--color-component-hover);
+		background-color: var(--color-secondary-hover);
 	}
 
 	&:active {
@@ -194,7 +194,7 @@
 	}
 
 	&[aria-pressed="true"] {
-		background-color: var(--color-inverted-solid);
-		color: var(--color-on-inverted-foreground);
+		background-color: var(--color-primary);
+		color: var(--color-primary-foreground);
 	}
 }

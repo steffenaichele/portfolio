@@ -1,9 +1,0 @@
-:root {
-	// Dauern (nach Zweck benannt, nicht nach Tempo). Für neue Fälle den
-	// Zweck weiterführen: --duration-<zweck>.
-	--duration-state: 150ms; // Hover, Farbe, Background
-	--duration-move: 300ms; // Pillen-Slide
-
-	// Easing (nach Zweck): --easing-<zweck>.
-	--easing-ui: cubic-bezier(0.23, 1, 0.32, 1); // Standard-UI (Pillen, Button-Hover)
-}

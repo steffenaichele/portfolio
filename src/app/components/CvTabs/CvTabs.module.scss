@@ -29,17 +29,17 @@
 			height: 48px;
 			// `translate` (not `transform`) so the press `scale` doesn't distort the offset.
 			translate: var(--pill-x, 0px) 0;
-			background: var(--color-inverted-solid);
+			background: var(--color-primary);
 			opacity: 0;
 			pointer-events: none;
 			transition:
-				opacity var(--duration-state) var(--easing-ui),
-				translate var(--duration-move) var(--easing-ui),
-				scale var(--duration-state) var(--easing-ui),
-				width var(--duration-move) var(--easing-ui);
+				opacity var(--duration-state) var(--ease-ui),
+				translate var(--duration-move) var(--ease-ui),
+				scale var(--duration-state) var(--ease-ui),
+				width var(--duration-move) var(--ease-ui);
 
 			@media (prefers-reduced-motion: reduce) {
-				transition: opacity var(--duration-state) var(--easing-ui);
+				transition: opacity var(--duration-state) var(--ease-ui);
 			}
 		}
 	}
@@ -52,26 +52,26 @@
 		align-items: center;
 		color: var(--color-tertiary-foreground);
 		transition:
-			color var(--duration-move) var(--easing-ui),
-			transform var(--duration-state) var(--easing-ui);
+			color var(--duration-move) var(--ease-ui),
+			transform var(--duration-state) var(--ease-ui);
 
 		.label {
-			font-size: var(--font-size-32);
+			font-size: var(--text-3xl);
 			letter-spacing: -0.02em; // em again: the inherited value is fixed to 15px text
 			line-height: 1;
 
 			// Both tabs have to fit next to SectionNav, or they widen the whole page.
 			@media (width <= bp.$breakpoint-sm) {
-				font-size: var(--font-size-20);
+				font-size: var(--text-xl);
 			}
 		}
 
 		&[aria-selected="true"] {
-			color: var(--color-primary-foreground);
+			color: var(--color-foreground);
 		}
 
 		&:hover {
-			color: var(--color-on-inverted-foreground);
+			color: var(--color-primary-foreground);
 		}
 
 		&:active {
@@ -88,7 +88,7 @@
 		}
 
 		&:focus-visible {
-			outline: 2px solid var(--color-brand-border-focus);
+			outline: 2px solid var(--color-ring);
 			outline-offset: 2px;
 		}
 	}

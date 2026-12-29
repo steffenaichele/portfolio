@@ -10,12 +10,12 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 ### Tech Stack & Styling
 - **Framework:** Next.js (App Router) with TypeScript.
-- **Styling:** Strictly use **CSS Modules (`.module.scss`)**. Never use Tailwind CSS, inline styles, or CSS-in-JS.
-- **Skill Translation:** Many `/emil-*` skills contain Tailwind CSS examples. Always ignore Tailwind syntax and translate their visual rules, spacing, and motion principles directly into clean SCSS Modules using our project tokens.
+- **Styling:** **Tailwind v4** for the design system components (`src/app/components/ui/`, based on shadcn/ui, folder not there yet) and simple sections. **CSS Modules (`.module.scss`)** for parts built around their own motion: `WorkSection`, `ProjectModal`, `SectionNav` and the tab pill. Both read the same tokens. No inline styles, no CSS-in-JS.
+- **Skill Translation:** `/emil-*` skills contain Tailwind examples with Tailwind's default colors and sizes. Keep the principle, use our tokens.
 
 ### 2-Layer Design Tokens & Dark Mode
-- **Semantic Tokens Only:** Never hardcode hex colors, `rgb()`, pixel spacing, or arbitrary font sizes in `.module.scss` files. Always reference our semantic CSS custom properties (Layer 2 tokens) defined in our token stylesheets.
-- **Automatic Dark Mode:** Because we use a 2-layer token architecture (Primitives → Semantic Tokens), never write component-specific dark mode overrides unless explicitly asked. Rely on the semantic token switch.
+- **Semantic Tokens Only:** Never hardcode hex colors, `rgb()`, pixel spacing, or arbitrary font sizes, neither in `.module.scss` files nor as arbitrary Tailwind values (`p-[13px]`). Use the roles from `DESIGN.md`. All colors are solid: never add opacity (`bg-primary/80`), use the next role.
+- **Automatic Dark Mode:** Because we use a 2-layer token architecture (Primitives → Semantic Tokens), never write component-specific dark mode overrides or `dark:` unless explicitly asked. Rely on the semantic token switch.
 
 ### Figma-to-Code Workflow (Desktop Light Mode Sketches)
 When I provide a screenshot or rough layout from Figma (usually desktop-only, light mode):
@@ -24,6 +24,7 @@ When I provide a screenshot or rough layout from Figma (usually desktop-only, li
 3. **Reuse First:** Before creating a new UI primitive, check `src/app/components/` to reuse existing components.
 
 ### Design Memory (`DESIGN.md`)
+- `DESIGN.md` is the only source of tokens. After changing its front matter, run `pnpm ds:theme`; never edit `theme.css` or `_breakpoints.scss`.
 - Before writing or modifying UI components, check if `DESIGN.md` exists in the project root and follow its rules.
 - When I run `/emil-learn-taste` or ask to save design preferences, record those decisions in `DESIGN.md`.
 
@@ -31,7 +32,7 @@ When I provide a screenshot or rough layout from Figma (usually desktop-only, li
 
 ## Project Overview
 
-Personal portfolio website for Steffen Aichele (UX/UI Designer and Web Developer) built with Next.js 16, React 19 and SCSS Modules. One route: `/` (work cards, about, CV). No imprint yet.
+Personal portfolio website for Steffen Aichele (UX/UI Designer and Web Developer) built with Next.js 16, React 19, Tailwind v4 and SCSS Modules. One route: `/` (work cards, about, CV). No imprint yet.
 
 Launch scope is **English only**. All content is static — no CMS or database.
 
@@ -50,31 +51,26 @@ Work cards: projects live in `src/app/data/projects.ts` (placeholder content for
 
 ## Design System & Styling
 
-### Global SCSS partials (`src/app/styles/`)
-`globals.scss` pulls in the partials; `preflight.css` is the reset. Partials:
+### Global styles (`src/app/styles/`)
+- `globals.css` — entry: Tailwind (with its reset), the theme, base rules
+- `theme.css` and `_breakpoints.scss` — generated from `DESIGN.md` by `scripts/ds-theme.mts`. Colors are `--color-<role>`, named after shadcn/ui's roles. The palette itself is not in the CSS, so only roles can be used.
+- Tailwind's default colors, font sizes, radii, shadows and breakpoints are removed: a class outside the system (`bg-gray-100`, `rounded-xl`) does nothing.
+- Styles in a `.module.scss` are unlayered, so they win over Tailwind classes on the same element.
 
-- `_space.scss` — spacing scale `--space-*`
-
-- `_colors.scss` — raw palette: `--color-{gray,blue,green,orange,tomato}-1…12` and `-a1…12` (switch per mode via `data-theme` / `prefers-color-scheme`), `--color-black-a1…12`, `--color-white-a1…12` (mode-independent). Values from design.interfere.com
-- `_tokens.scss` — semantic tokens, named after the Interfere design system (`--color-shell`, `--color-container`, `--color-*-foreground`, `--color-component-*`, `--color-border-*`); purposes in `DESIGN.md`
-- `_typography.scss` — `--font-sans`, Areal axis vars, and the `.text-body` text style (sizes from the `--font-size-*` scale)
-- `_motion.scss` — durations and easings, named by purpose
-- `_radius.scss`, `_shadow.scss` (elevation tokens `--shadow-border|default|large`, as light/dark mixins included by `_tokens.scss`), `_breakpoints.scss`
-
-Component-specific styling goes in the component's own `.module.scss`. Only genuinely shared definitions belong in a global partial.
+Component-specific styling goes in the component. Only genuinely shared definitions belong in `DESIGN.md`.
 
 ### Motion
 There is **no animation library** (no Framer Motion / `motion` package). Animation is CSS-first:
 
-- Durations and easings are tokens named by **purpose**, not tempo: `--duration-state` (150ms), `--duration-move` (300ms); `--easing-ui`. New cases continue the pattern (`--duration-<purpose>`).
+- Durations and easings are tokens named by **purpose**, not tempo: `--duration-state` (150ms), `--duration-move` (300ms); `--ease-ui`. New cases continue the pattern (`--duration-<purpose>`).
 - Components that need a duration in JS **read the CSS custom property** via `getComputedStyle` instead of duplicating the value as a constant.
 - JS-driven motion must check `prefers-reduced-motion` itself — CSS `@media (prefers-reduced-motion)` cannot reach inline styles.
 - Animate only compositor properties (`transform`, `opacity`, `background-color`); set geometry instantly and apply an inverse transform (FLIP).
 - Modals animate in CSS (`WorkSection`, `ProjectModal`; only the card flight and the carousel are JS): `<dialog>` toggles `[open]`, `@starting-style` carries the enter and `dialog:not([open]) &` the exit. The dialog stays rendered until `WorkSection` unmounts its content; don't use a `display` transition for that, Firefox ignores it.
 
 ### Typography
-- **ABC Areal** (self-hosted variable font, `src/fonts/ABCArealSuperfamilyVariable.woff2`): axes `wght` 400–700, `slnt`, `MONO`, `DRKM`. Loaded in `layout.tsx` as `--areal`; the custom axes are driven by `--font-axis-mono` / `--font-axis-darkmode`.
-- **Text styles:** global class `.text-body` in `_typography.scss`, with sizes from the `--font-size-*` scale; line height and letter spacing are literal values. Components apply the class in JSX (`className="text-body"`); add a new style only when a second use appears.
+- **ABC Areal** (self-hosted variable font, `src/fonts/ABCArealSuperfamilyVariable.woff2`): axes `wght` 400–700, `slnt`, `MONO`, `DRKM`. Loaded in `layout.tsx` as `--areal`; the custom axes are driven by `--font-axis-mono` (`globals.css`) / `--font-axis-darkmode` (per mode, `DESIGN.md`).
+- **Text styles:** Tailwind's `text-xs|sm|base|xl|3xl`, each sets size, line height and letter spacing. In SCSS only the size exists, as `var(--text-base)`.
 - `opengraph-image.tsx` (generates the social share image) loads `src/fonts/ABCAreal-Regular.woff` on purpose — satori (`next/og`) cannot read woff2 or variable fonts. It is the variable woff2 instanced at wght 400 with fontTools (`instancer`); regenerate it if the font file changes.
 
 ## Git Workflow & Branching
@@ -96,7 +92,7 @@ WCAG 2.1 AA:
 - Modals: use native `<dialog>.showModal()` (focus trap, Escape, focus return); the earlier `useZoomModal` hook is in git history
 - `aria-selected` / `aria-controls` on tab UIs, `aria-expanded` on expandable UI
 - `aria-label` on icon-only buttons; alt text on all images
-- External links announce themselves via an sr-only suffix (`lib/clickable.tsx`, global `.sr-only` class)
+- External links announce themselves via an sr-only suffix (`lib/clickable.tsx`, Tailwind's `sr-only` class)
 - Visible focus states; skip-to-main link in layout
 
 ## Important Notes
@@ -108,7 +104,7 @@ WCAG 2.1 AA:
 
 ## Documentation References
 
-- `DESIGN.md` — design tokens and usage rules
+- `DESIGN.md` — design tokens (source of the generated theme) and usage rules
 - `.github/workflows/` — CI workflows
 
 ---

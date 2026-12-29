@@ -11,19 +11,19 @@
 	justify-content: center;
 	gap: var(--button-gap);
 	padding: 0 var(--button-padding);
-	font-size: var(--font-size-13);
+	font-size: var(--text-sm);
 	letter-spacing: -0.01em;
 	line-height: 1;
 	white-space: nowrap;
 	transition:
-		color var(--duration-state) var(--easing-ui),
-		background-color var(--duration-state) var(--easing-ui),
-		transform var(--duration-state) var(--easing-ui);
+		color var(--duration-state) var(--ease-ui),
+		background-color var(--duration-state) var(--ease-ui),
+		transform var(--duration-state) var(--ease-ui);
 	cursor: pointer;
 	user-select: none;
 
 	&:focus-visible {
-		outline: 1px solid var(--color-brand-border-focus);
+		outline: 1px solid var(--color-ring);
 		outline-offset: 2px;
 	}
 
@@ -54,14 +54,14 @@
 	--button-icon-size: 12px;
 	--button-padding: var(--space-6);
 	height: var(--button-height);
-	border-radius: 4px;
+	border-radius: var(--radius-sm);
 }
 
 .sm {
 	--button-height: 24px;
 	--button-padding: var(--space-8);
 	height: var(--button-height);
-	border-radius: calc(0.25rem * 1.5);
+	border-radius: var(--radius-md);
 }
 
 .md {
@@ -69,7 +69,7 @@
 	--button-padding: 10px;
 	--button-gap: var(--space-6);
 	height: var(--button-height);
-	border-radius: calc(0.25rem * 1.5);
+	border-radius: var(--radius-md);
 }
 
 .lg {
@@ -77,7 +77,7 @@
 	--button-padding: var(--space-12);
 	--button-gap: var(--space-6);
 	height: var(--button-height);
-	border-radius: calc(0.25rem * 2);
+	border-radius: var(--radius-lg);
 }
 
 .xl {
@@ -86,55 +86,55 @@
 	--button-padding: var(--space-16);
 	--button-gap: var(--space-8);
 	height: var(--button-height);
-	border-radius: calc(0.25rem * 2);
+	border-radius: var(--radius-lg);
 }
 
 .primary {
-	background-color: var(--color-inverted-solid);
-	color: var(--color-on-inverted-foreground);
+	background-color: var(--color-primary);
+	color: var(--color-primary-foreground);
 
 	&:active:not(:disabled) {
-		background-color: var(--color-inverted-solid-active);
+		background-color: var(--color-primary-active);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		&:hover:not(:disabled) {
-			background-color: var(--color-inverted-solid-hover);
+			background-color: var(--color-primary-hover);
 		}
 	}
 }
 
 .secondary {
-	background-color: var(--color-component);
-	color: var(--color-primary-foreground);
+	background-color: var(--color-secondary);
+	color: var(--color-foreground);
 
 	&:active:not(:disabled) {
-		background-color: var(--color-component-active);
+		background-color: var(--color-secondary-active);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		&:hover:not(:disabled) {
-			background-color: var(--color-component-hover);
+			background-color: var(--color-secondary-hover);
 		}
 	}
 }
 
 .transparent {
-	background-color: var(--color-transparent);
-	color: var(--color-secondary-foreground);
+	background-color: transparent;
+	color: var(--color-muted-foreground);
 
 	&:disabled {
-		background-color: var(--color-transparent);
+		background-color: transparent;
 	}
 
 	&:active:not(:disabled) {
-		background-color: var(--color-transparent-active);
+		background-color: var(--color-accent-active);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		&:hover:not(:disabled) {
-			background-color: var(--color-transparent-hover);
-			color: var(--color-primary-foreground);
+			background-color: var(--color-accent);
+			color: var(--color-foreground);
 		}
 	}
 }

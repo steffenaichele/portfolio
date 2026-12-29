@@ -5,9 +5,9 @@
 	grid-template-columns: 1fr 1fr;
 	gap: var(--space-16);
 	padding: var(--space-12);
-	background-color: var(--color-container);
+	background-color: var(--color-card);
 	border-radius: var(--radius-2xl);
-	box-shadow: var(--shadow-default);
+	box-shadow: var(--shadow-sm);
 	align-items: start;
 
 	@media (width <= bp.$breakpoint-lg) {
@@ -35,15 +35,15 @@
 				aspect-ratio: 1/1;
 				border-radius: var(--radius-sm);
 				justify-self: start;
-				background-color: var(--color-component);
-				box-shadow: var(--shadow-border);
+				background-color: var(--color-secondary);
+				box-shadow: var(--shadow-outline);
 			}
 
 			.title {
 				grid-column: 2 / 3;
 				grid-row: 1 / span 1;
-				color: var(--color-primary-foreground);
-				font-size: var(--font-size-20);
+				color: var(--color-foreground);
+				font-size: var(--text-xl);
 				line-height: 1.2;
 				letter-spacing: -0.02em;
 				justify-self: start;
@@ -65,7 +65,7 @@
 					left: 0px;
 					width: 56px;
 					border-radius: var(--radius-lg);
-					box-shadow: var(--shadow-border) var(--shadow-large);
+					box-shadow: var(--shadow-outline) var(--shadow-lg);
 				}
 
 				.title {
@@ -82,7 +82,7 @@
 
 		.description {
 			color: var(--color-paragraph-foreground);
-			font-size: var(--font-size-15);
+			font-size: var(--text-base);
 			line-height: 1.47;
 			letter-spacing: -0.02em;
 		}
@@ -94,9 +94,9 @@
 		padding: var(--space-24);
 		display: flex;
 		flex-direction: column;
-		background-color: var(--color-component-on-container-strong);
+		background-color: var(--color-card-panel);
 		border-radius: var(--radius-lg);
-		box-shadow: var(--shadow-border);
+		box-shadow: var(--shadow-outline);
 
 		@media (width <= bp.$breakpoint-lg) {
 			grid-column: 1;
@@ -118,15 +118,15 @@
 				flex-direction: column;
 				gap: var(--space-6);
 				.roleTitle {
-					color: var(--color-primary-foreground);
-					font-size: var(--font-size-15);
+					color: var(--color-foreground);
+					font-size: var(--text-base);
 					line-height: 1.47;
 					letter-spacing: -0.02em;
 				}
 
 				.date {
-					color: var(--color-secondary-foreground);
-					font-size: var(--font-size-13);
+					color: var(--color-muted-foreground);
+					font-size: var(--text-sm);
 					font-family: var(--font-mono);
 					line-height: 1;
 					white-space: nowrap;
@@ -156,13 +156,13 @@
 					position: static;
 					grid-area: 1 / 1;
 					width: 40px;
-					box-shadow: var(--shadow-border);
+					box-shadow: var(--shadow-outline);
 				}
 
 				.title {
 					grid-area: 1 / 2;
 					overflow-wrap: anywhere;
-					font-size: var(--font-size-15);
+					font-size: var(--text-base);
 				}
 
 				.link {

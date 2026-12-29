@@ -96,21 +96,21 @@ const SectionNav = () => {
 				href="#work"
 				data-section="work"
 				aria-current={active === "work" ? "location" : undefined}
-				className={`text-body ${styles.link}`}>
+				className={`text-base ${styles.link}`}>
 				<span className={styles.label}>Work</span>
 			</a>
 			<a
 				href="#about-me"
 				data-section="about-me"
 				aria-current={active === "about-me" ? "location" : undefined}
-				className={`text-body ${styles.link}`}>
+				className={`text-base ${styles.link}`}>
 				<span className={styles.label}>About</span>
 			</a>
 			<a
 				href="#cv"
 				data-section="cv"
 				aria-current={active === "cv" ? "location" : undefined}
-				className={`text-body ${styles.link}`}>
+				className={`text-base ${styles.link}`}>
 				<span className={styles.label}>CV</span>
 			</a>
 			<span className={styles.indicator} aria-hidden="true" />

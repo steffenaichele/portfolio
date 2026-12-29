@@ -45,7 +45,7 @@ const CvTabs = ({ experience, education }: Props) => {
 					aria-selected={active === "experience"}
 					aria-controls="panel-experience"
 					tabIndex={active === "experience" ? 0 : -1}
-					className={`text-body ${styles.tab}`}
+					className={`text-base ${styles.tab}`}
 					onClick={() => setActive("experience")}>
 					<span className={styles.label}>Experience</span>
 				</button>
@@ -56,7 +56,7 @@ const CvTabs = ({ experience, education }: Props) => {
 					aria-selected={active === "education"}
 					aria-controls="panel-education"
 					tabIndex={active === "education" ? 0 : -1}
-					className={`text-body ${styles.tab}`}
+					className={`text-base ${styles.tab}`}
 					onClick={() => setActive("education")}>
 					<span className={styles.label}>Education</span>
 				</button>

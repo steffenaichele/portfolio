@@ -27,9 +27,9 @@
 	height: 32px;
 	border-radius: var(--radius-lg);
 	background-color: var(--color-standout);
-	color: var(--color-on-standout-primary-foreground);
+	color: var(--color-standout-foreground);
 	cursor: pointer;
-	transition: transform var(--duration-state) var(--easing-ui);
+	transition: transform var(--duration-state) var(--ease-ui);
 
 	&::before {
 		content: "";
@@ -42,18 +42,16 @@
 	}
 
 	&:focus-visible {
-		outline: 1px solid var(--color-brand-border-focus);
+		outline: 1px solid var(--color-ring);
 		outline-offset: 2px;
 	}
 }
 
-// The demo cards use translucent fills in dark mode, so give them an opaque back.
 .demo {
 	width: 100%;
 	max-width: 340px;
 	border-radius: var(--radius-2xl);
-	background-color: var(--color-container);
-	box-shadow: var(--shadow-border); // an edge on the white shell in light mode
+	box-shadow: var(--shadow-outline); // an edge on the white shell in light mode
 	text-align: left;
 	text-wrap: wrap;
 }

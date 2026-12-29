@@ -54,7 +54,7 @@ export function fly(dialog: HTMLDialogElement, card: HTMLElement, back = false) 
 	const time = style.getPropertyValue("--duration-fly"); // the build turns 500ms into .5s
 	const timing: KeyframeAnimationOptions = {
 		duration: parseFloat(time) * (time.endsWith("ms") ? 1 : 1000),
-		easing: style.getPropertyValue("--easing-fly"),
+		easing: style.getPropertyValue("--ease-fly"),
 		fill: "both",
 	};
 	// Two animations: with the radius in the same one, the movement would run on the main thread

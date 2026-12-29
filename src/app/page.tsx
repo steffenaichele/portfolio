@@ -26,10 +26,10 @@ export default function Home() {
 			<section
 				id="about-me"
 				className={`${styles.section} ${styles.aboutme}`}>
-				<p className={`text-body ${styles.greeting}`}>
+				<p className={`text-base ${styles.greeting}`}>
 					Hello there :)
 				</p>
-				<h1 className="text-body">
+				<h1 className="text-base">
 					I’m Steffen, a product designer and design engineer currently based in Schwäbisch Gmünd.
 					<br />
 					<br />
@@ -68,7 +68,7 @@ export default function Home() {
 			<section id="button-test" className={`${styles.section} ${styles.buttonTest}`}>
 				{variants.map((variant) => (
 					<div key={variant} className={styles.buttonTestGroup}>
-						<h2 className="text-body">{variant}</h2>
+						<h2 className="text-base">{variant}</h2>
 						{sizes.map((size) => (
 							<div key={size} className={styles.buttonTestRow}>
 								<Button variant={variant} size={size}>

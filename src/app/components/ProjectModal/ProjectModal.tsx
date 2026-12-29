@@ -22,7 +22,7 @@ export default function ProjectModal({ project, close }: { project: Project; clo
 				<h2 id="modal-title" className={s.title}>
 					{project.title}
 				</h2>
-				<p className={`text-body ${s.summary}`}>{project.summary}</p>
+				<p className={`text-base ${s.summary}`}>{project.summary}</p>
 				<dl className={s.facts}>
 					<dt>Client</dt>
 					<dd>{project.context}</dd>

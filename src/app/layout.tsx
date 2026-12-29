@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "./styles/preflight.css";
-import "./styles/globals.scss";
+import "./styles/globals.css";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
