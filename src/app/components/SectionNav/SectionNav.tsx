@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { useActiveSection } from "../../lib/useActiveSection";
 import styles from "./SectionNav.module.scss";
 
 type Section = readonly [id: string, label: string];
@@ -11,14 +12,6 @@ const PAGES: Record<string, Section[]> = {
 		["work", "Work"],
 		["about-me", "About"],
 		["cv", "CV"],
-	],
-	"/design-system": [
-		["color", "Color"],
-		["type", "Type"],
-		["shape", "Shape"],
-		["motion", "Motion"],
-		["parts", "Parts"],
-		["screen", "Screen"],
 	],
 };
 
@@ -40,43 +33,8 @@ const SectionNav = () => {
 
 const Nav = ({ sections }: { sections: Section[] }) => {
 	const navRef = useRef<HTMLElement>(null);
-	const [active, setActive] = useState(sections[0][0]);
+	const [active, jump] = useActiveSection(sections, navRef);
 	const [ready, setReady] = useState(false);
-	const lockedRef = useRef(false); // true while a link-click scroll is running
-	const scrollingRef = useRef(false); // true once that scroll actually started
-
-	// Active = last section whose top reached the nav's top edge. A midline would flip too early.
-	// At the page bottom the last section wins (it may be too short to reach the line).
-	useEffect(() => {
-		const update = () => {
-			if (lockedRef.current) {
-				scrollingRef.current = true;
-				return;
-			}
-			const atBottom =
-				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-			const line = (navRef.current?.getBoundingClientRect().top ?? 0) + 2;
-			let current = sections[0][0];
-			for (const [id] of sections) {
-				const el = document.getElementById(id);
-				if (el && el.getBoundingClientRect().top <= line) current = id;
-			}
-			setActive(atBottom ? sections[sections.length - 1][0] : current);
-		};
-		update();
-		window.addEventListener("scroll", update, { passive: true });
-		window.addEventListener("resize", update);
-		const unlock = () => {
-			lockedRef.current = false;
-			update();
-		};
-		window.addEventListener("scrollend", unlock);
-		return () => {
-			window.removeEventListener("scrollend", unlock);
-			window.removeEventListener("scroll", update);
-			window.removeEventListener("resize", update);
-		};
-	}, [sections]);
 
 	// Center the indicator on the active link (transform only, see SectionNav.module.scss).
 	useEffect(() => {
@@ -98,16 +56,7 @@ const Nav = ({ sections }: { sections: Section[] }) => {
 			data-ready={ready || undefined}
 			onClick={(e) => {
 				const id = (e.target as HTMLElement).closest("a")?.dataset.section;
-				if (!id) return;
-				// Jump the indicator now; scroll updates are paused until the scroll ends
-				// (scrollend). No scroll event within 150ms means nothing will scroll (already at
-				// the target), so unlock. A fixed timeout would end mid-scroll on long jumps.
-				setActive(id);
-				lockedRef.current = true;
-				scrollingRef.current = false;
-				setTimeout(() => {
-					if (!scrollingRef.current) lockedRef.current = false;
-				}, 150);
+				if (id) jump(id);
 			}}
 			onMouseOver={(e) => {
 				const link = (e.target as HTMLElement).closest<HTMLElement>("a");

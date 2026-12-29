@@ -51,6 +51,15 @@
 				grid-column: 4 / -1;
 			}
 		}
+
+		// The design system page has its own navigation, so it gets the full width right below the header.
+		&:has([data-full-width]) {
+			grid-template-rows: 40px 1fr 32px;
+
+			.main {
+				grid-column: 1 / -1;
+			}
+		}
 	}
 }
 

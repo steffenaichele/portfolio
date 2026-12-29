@@ -15,5 +15,10 @@
 	@media (width <= bp.$breakpoint-sm) {
 		padding-top: env(safe-area-inset-top);
 	}
+
+	// Scrolls away on a page with its own navigation at the top.
+	:global(body:has([data-full-width])) & {
+		position: absolute;
+	}
 }
 

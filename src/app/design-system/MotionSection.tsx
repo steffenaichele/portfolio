@@ -1,36 +1,22 @@
-"use client";
+import { Columns, Section, Specimen } from "./layout-parts";
+import Play from "./Play";
+import { describe } from "./tokens";
 
-import { useState } from "react";
-import { Button } from "../components/ui/button";
-import { Cell, Section } from "./layout-parts";
-import Measured from "./Measured";
-
-const PAIRS = [
-	["duration-state with ease-ui: hover, color, press", "duration-(--duration-state)"],
-	["duration-move with ease-ui: sliding pills", "duration-(--duration-move)"],
+const DURATIONS = [
+	["duration-state", "duration-(--duration-state)"],
+	["duration-move", "duration-(--duration-move)"],
 ] as const;
-
-function Tile({ name, duration }: { name: string; duration: string }) {
-	const [moved, setMoved] = useState(false);
-	return (
-		<Cell name={name}>
-			{/* Also moves with reduced motion: pressing is asking for it. */}
-			<Measured read="transition">
-				<span className={`block size-10 rounded-lg bg-primary transition-transform ease-ui ${duration} ${moved ? "translate-x-40" : ""}`} />
-			</Measured>
-			<Button variant="secondary" className="self-start" onClick={() => setMoved(!moved)}>
-				Play
-			</Button>
-		</Cell>
-	);
-}
 
 export default function MotionSection() {
 	return (
-		<Section id="motion" title="Motion">
-			{PAIRS.map(([name, duration]) => (
-				<Tile key={name} name={name} duration={duration} />
-			))}
+		<Section id="motion" title="Motion" description="Two durations with one easing. Only position and opacity move, never the layout.">
+			<Columns>
+				{DURATIONS.map(([name, duration]) => (
+					<Specimen key={name} id={name} title={name} description={describe(`--${name}`)}>
+						<Play duration={duration} />
+					</Specimen>
+				))}
+			</Columns>
 		</Section>
 	);
 }

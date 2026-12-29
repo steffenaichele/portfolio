@@ -1,10 +1,8 @@
 import type { CSSProperties } from "react";
-import { Button } from "../components/ui/button";
-import { Card, CardContent, CardDescription, CardPanel } from "../components/ui/card";
 import { projects } from "../data/projects";
-import { Cell, Section } from "./layout-parts";
+import { Columns, Section, Specimen } from "./layout-parts";
 import Measured from "./Measured";
-import { tokens } from "./tokens";
+import { describe, tokens } from "./tokens";
 
 const READING = [
 	["foreground", "text-base text-foreground", "Pushing pixels for 8 years with an engineering mindset."],
@@ -26,19 +24,27 @@ const SURFACES = [
 ] as const;
 
 const FILLS = [
-	["primary", "bg-primary text-primary-foreground"],
-	["primary-hover", "bg-primary-hover text-primary-foreground"],
-	["primary-active", "bg-primary-active text-primary-foreground"],
-	["standout", "bg-standout text-standout-foreground"],
-	["standout-hover", "bg-standout-hover text-standout-foreground"],
-	["secondary", "bg-secondary text-secondary-foreground"],
-	["secondary-hover", "bg-secondary-hover text-secondary-foreground"],
-	["secondary-active", "bg-secondary-active text-secondary-foreground"],
-	["muted", "bg-muted text-muted-foreground"],
-	["accent", "bg-accent text-accent-foreground"],
-	["accent-active", "bg-accent-active text-accent-foreground"],
-	["disabled", "bg-disabled text-disabled-foreground"],
-	["overlay", "bg-overlay text-foreground"],
+	[
+		["primary", "bg-primary text-primary-foreground"],
+		["primary-hover", "bg-primary-hover text-primary-foreground"],
+		["primary-active", "bg-primary-active text-primary-foreground"],
+	],
+	[
+		["secondary", "bg-secondary text-secondary-foreground"],
+		["secondary-hover", "bg-secondary-hover text-secondary-foreground"],
+		["secondary-active", "bg-secondary-active text-secondary-foreground"],
+	],
+	[
+		["accent", "bg-accent text-accent-foreground"],
+		["accent-active", "bg-accent-active text-accent-foreground"],
+	],
+	[
+		["standout", "bg-standout text-standout-foreground"],
+		["standout-hover", "bg-standout-hover text-standout-foreground"],
+	],
+	[["muted", "bg-muted text-muted-foreground"]],
+	[["disabled", "bg-disabled text-disabled-foreground"]],
+	[["overlay", "bg-overlay text-foreground"]],
 ] as const;
 
 const LINES = [
@@ -53,56 +59,50 @@ const scales = Object.entries(tokens.colors).map(([scale, steps]) => [scale, typ
 
 export default function ColorSection() {
 	return (
-		<Section id="color" title="Color">
-			<Cell name="Text on every surface">
-				<div className="grid gap-4 lg:grid-cols-2">
-					{SURFACES.map(([surface, fill, texts]) => (
-						<div key={surface} className={`flex flex-col gap-5 rounded-lg p-4 shadow-outline ${fill}`}>
-							<h4 className="text-sm">{surface}</h4>
+		<Section id="color" title="Color" description="Pick the surface first, then the text on it, then the line around it.">
+			<Columns>
+				{SURFACES.map(([surface, fill, texts]) => (
+					<Specimen key={surface} id={`surface-${surface}`} title={`Text on ${surface}`} description={describe(surface)}>
+						<div className={`flex w-full flex-col gap-5 rounded-lg p-4 shadow-outline ${fill}`}>
 							{texts.map(([role, style, text]) => (
 								<Measured key={role} read="contrast" label={role} className="flex flex-col gap-1">
 									<p className={style}>{text}</p>
 								</Measured>
 							))}
 						</div>
-					))}
-				</div>
-			</Cell>
-			<Cell name="Surfaces, nested as in the CV">
-				<Card>
-					<CardContent>
-						<CardDescription>card, on the background of the page</CardDescription>
-					</CardContent>
-					<CardPanel>
-						<p className="mb-4 text-base">card-panel, inside the card</p>
-						<Button variant="secondary" className="self-start">
-							secondary
-						</Button>
-					</CardPanel>
-				</Card>
-			</Cell>
-			<Cell name="Fills with their text">
-				<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-					{FILLS.map(([role, style]) => (
-						<Measured key={role} read="fill">
-							<span className={`flex h-16 items-end rounded-lg p-3 text-sm ${style}`}>{role}</span>
-						</Measured>
-					))}
-				</div>
-			</Cell>
-			<Cell name="Lines on the surfaces they sit on">
-				{SURFACES.slice(0, 3).map(([surface, fill]) => (
-					<div key={surface} className={`grid gap-4 rounded-lg p-4 shadow-outline sm:grid-cols-2 xl:grid-cols-4 ${fill}`}>
-						{LINES.map(([role, style]) => (
-							<Measured key={role} read="line">
-								<span className={`flex h-10 items-center rounded-lg border px-3 text-sm ${style}`}>{role}</span>
-							</Measured>
-						))}
-					</div>
+					</Specimen>
 				))}
-			</Cell>
-			<Cell name="Scales. Only the numbered steps have a role">
-				<div className="flex flex-col gap-4">
+			</Columns>
+			<Columns>
+				{FILLS.map((fills) => (
+					<Specimen key={fills[0][0]} id={`fill-${fills[0][0]}`} title={fills[0][0]} description={describe(fills[0][0])}>
+						<div className="flex w-full flex-wrap gap-4">
+							{fills.map(([role, style]) => (
+								<Measured key={role} read="fill" className="flex min-w-28 flex-1 flex-col gap-2">
+									<span className={`flex h-20 items-end rounded-lg p-3 text-sm ${style}`}>{role}</span>
+								</Measured>
+							))}
+						</div>
+					</Specimen>
+				))}
+			</Columns>
+			<Columns>
+				{LINES.map(([role, style]) => (
+					<Specimen key={role} id={`line-${role}`} title={role} description={describe(role)}>
+						<div className="flex w-full flex-col gap-2">
+							{SURFACES.slice(0, 3).map(([surface, fill]) => (
+								<div key={surface} className={`rounded-lg p-4 shadow-outline ${fill}`}>
+									<Measured read="line">
+										<span className={`flex h-10 items-center rounded-lg border px-3 text-sm ${style}`}>on {surface}</span>
+									</Measured>
+								</div>
+							))}
+						</div>
+					</Specimen>
+				))}
+			</Columns>
+			<Specimen id="scales" title="Scales" description="Where the values come from. Only the numbered steps have a role, the others can't be used.">
+				<div className="flex w-full flex-col gap-4">
 					{scales.map(([scale, steps]) => (
 						<div key={scale} className="flex flex-col gap-1">
 							<span className="text-xs text-muted-foreground">{scale}</span>
@@ -120,7 +120,7 @@ export default function ColorSection() {
 						</div>
 					))}
 				</div>
-			</Cell>
+			</Specimen>
 		</Section>
 	);
 }
