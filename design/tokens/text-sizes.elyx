@@ -1,0 +1,8 @@
+// Font sizes from DESIGN.md in pixels (1rem = 16), named like --text-base in theme.css.
+export text-sizes = tokens {
+  text-xs: 12,
+  text-sm: 13,
+  text-base: 15,
+  text-xl: 20,
+  text-3xl: 32
+}

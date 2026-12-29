@@ -1,0 +1,946 @@
+use "src/fonts/ABCAreal-Regular.woff"
+
+import "design/tokens/colors.elyx" as colors
+import "design/tokens/spacing.elyx" as spacing
+import "design/tokens/radii.elyx" as radii
+import "design/tokens/text-sizes.elyx" as textSizes
+import "src/app/components/ui/button.tsx" as button
+import "src/app/components/ui/card.tsx" as card
+import "src/app/components/ProjectModal/Demos.tsx" as demos
+import "src/app/components/ThemeToggle/ThemeToggle.tsx" as themeToggle
+import "design/assets/play.svg" as playIcon
+import "public/logo/logo.svg" as logo
+import "src/images/placeholder1.jpg" as groupOverview
+import "src/images/placeholder2.jpg" as organizerDashboard
+import "src/images/placeholder4.png" as mobileFeed
+import "src/images/cleanup-route-poster.jpg" as routePoster
+
+// Case study page at /work/sauberle-community, desktop. The mobile version is an instance of this one, so copy changes here reach both.
+export caseStudyDesktop = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: spacing.spacing.space-40}},
+  fill: colors.colors.background,
+  overflow: .clip,
+  padding: spacing.spacing.space-24,
+  children: [body, footer, header, sectionNav],
+
+  header = frame {
+    left: 24px,
+    top: 24px,
+    right: 24px,
+    height: 32px,
+    ignore-stack: .true,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [logoMark, themeButton],
+
+    logoMark = asset {
+      width: 83px,
+      height: 38px,
+      contents: logo
+    }
+
+    themeButton = frame : themeToggle.ThemeToggle {}
+  }
+
+  sectionNav = frame {
+    left: 24px,
+    top: 200px,
+    ignore-stack: .true,
+    layout: {stack: {direction: .column, item-gap: spacing.spacing.space-8}},
+    children: [
+      navOverview,
+      navProblem,
+      navFeed,
+      navRoute,
+      navDashboard,
+      navNext
+    ],
+
+    navOverview = frame {
+      height: 24px,
+      layout: {stack: {align-items: .center, item-gap: spacing.spacing.space-8}},
+      children: [indicator, navOverviewLabel],
+
+      indicator = shape {
+        width: 4px,
+        height: 4px,
+        fill: colors.colors.foreground,
+        type: .rect
+      }
+
+      navOverviewLabel = text {
+        fill: colors.colors.foreground,
+        contents: "Overview",
+        font-size: textSizes.text-sizes.text-base,
+        font-family: "ABC Areal Superfamily Variable",
+        font-style: "Regular",
+        letter-spacing: -2%
+      }
+    }
+
+    navProblem = text {
+      height: 24px,
+      fill: colors.colors.muted-foreground,
+      contents: "Problem",
+      font-size: textSizes.text-sizes.text-base,
+      font-family: "ABC Areal Superfamily Variable",
+      font-style: "Regular",
+      letter-spacing: -2%,
+      vertical-align: .center
+    }
+
+    navFeed = text {
+      height: 24px,
+      fill: colors.colors.muted-foreground,
+      contents: "Group feed",
+      font-size: textSizes.text-sizes.text-base,
+      font-family: "ABC Areal Superfamily Variable",
+      font-style: "Regular",
+      letter-spacing: -2%,
+      vertical-align: .center
+    }
+
+    navRoute = text {
+      height: 24px,
+      fill: colors.colors.muted-foreground,
+      contents: "Route",
+      font-size: textSizes.text-sizes.text-base,
+      font-family: "ABC Areal Superfamily Variable",
+      font-style: "Regular",
+      letter-spacing: -2%,
+      vertical-align: .center
+    }
+
+    navDashboard = text {
+      height: 24px,
+      fill: colors.colors.muted-foreground,
+      contents: "Dashboard",
+      font-size: textSizes.text-sizes.text-base,
+      font-family: "ABC Areal Superfamily Variable",
+      font-style: "Regular",
+      letter-spacing: -2%,
+      vertical-align: .center
+    }
+
+    navNext = text {
+      height: 24px,
+      fill: colors.colors.muted-foreground,
+      contents: "Next project",
+      font-size: textSizes.text-sizes.text-base,
+      font-family: "ABC Areal Superfamily Variable",
+      font-style: "Regular",
+      letter-spacing: -2%,
+      vertical-align: .center
+    }
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 80px}},
+    padding: [176px, 246px, 40px],
+    children: [
+      overview,
+      problemSection,
+      groupFeed,
+      route,
+      dashboard,
+      nextProject
+    ],
+
+    overview = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: spacing.spacing.space-40}},
+      children: [allWork, intro, hero],
+
+      allWork = frame : button.Button {
+        props: {variant: "secondary", children: "All work"}
+      }
+
+      intro = frame {
+        width: 100%,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: spacing.spacing.space-40,
+            row-gap: spacing.spacing.space-24,
+            justify-items: .stretch
+          }
+        },
+        children: [title, introText],
+
+        title = text {
+          width: 100%,
+          fill: colors.colors.foreground,
+          contents: "Strengthen a community by revamping the platform",
+          font-size: textSizes.text-sizes.text-3xl,
+          font-family: "ABC Areal Superfamily Variable",
+          font-style: "Regular",
+          line-height: 1.05,
+          letter-spacing: -2%
+        }
+
+        introText = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, item-gap: spacing.spacing.space-40}
+          },
+          children: [summary, facts],
+
+          summary = text {
+            width: 100%,
+            fill: colors.colors.paragraph-foreground,
+            contents: "Volunteers kept dropping off after their first clean-up. We rebuilt the platform around local groups, so people see who else shows up and come back.",
+            font-size: textSizes.text-sizes.text-base,
+            font-family: "ABC Areal Superfamily Variable",
+            font-style: "Regular",
+            line-height: 1.47,
+            letter-spacing: -2%
+          }
+
+          facts = frame {
+            width: 100%,
+            layout: {
+              grid: {
+                columns: [.auto, 1fr],
+                column-gap: spacing.spacing.space-20,
+                row-gap: spacing.spacing.space-8
+              }
+            },
+            children: [
+              clientLabel,
+              client,
+              yearLabel,
+              year,
+              roleLabel,
+              role,
+              teamLabel,
+              team,
+              readingLabel,
+              reading
+            ],
+
+            clientLabel = text {
+              fill: colors.colors.muted-foreground,
+              contents: "Client",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            client = text {
+              fill: colors.colors.foreground,
+              contents: "sauberle",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            yearLabel = text {
+              fill: colors.colors.muted-foreground,
+              contents: "Year",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            year = text {
+              fill: colors.colors.foreground,
+              contents: "2025",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            roleLabel = text {
+              fill: colors.colors.muted-foreground,
+              contents: "Role",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            role = text {
+              fill: colors.colors.foreground,
+              contents: "Product design, front-end",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            teamLabel = text {
+              fill: colors.colors.muted-foreground,
+              contents: "Team",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            team = text {
+              fill: colors.colors.foreground,
+              contents: "2 designers, 3 engineers",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            readingLabel = text {
+              fill: colors.colors.muted-foreground,
+              contents: "Reading time",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+
+            reading = text {
+              fill: colors.colors.foreground,
+              contents: "~ 9 min",
+              font-size: textSizes.text-sizes.text-sm,
+              font-family: "ABC Areal Superfamily Variable",
+              font-style: "Regular",
+              line-height: 1.4,
+              letter-spacing: -1%
+            }
+          }
+        }
+      }
+
+      hero = frame {
+        width: 100%,
+        layout: {
+          stack: {direction: .column, item-gap: spacing.spacing.space-12}
+        },
+        children: [heroImage, heroCaption],
+
+        heroImage = frame {
+          width: 100%,
+          height: 600px,
+          fill: {
+            image: {
+              ref: groupOverview,
+              sizing: {scale: 1.223, offset: [0px, 60px]}
+            }
+          },
+          border: {color: colors.colors.border, position: .outside},
+          corner-radius: radii.radii.radius-lg
+        }
+
+        heroCaption = text {
+          width: 100%,
+          fill: colors.colors.muted-foreground,
+          contents: "Group overview with upcoming clean-ups",
+          font-size: textSizes.text-sizes.text-sm,
+          font-family: "ABC Areal Superfamily Variable",
+          font-style: "Regular",
+          line-height: 1.4,
+          letter-spacing: -1%
+        }
+      }
+    }
+
+    problem = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: spacing.spacing.space-40,
+          row-gap: spacing.spacing.space-12,
+          justify-items: .stretch
+        }
+      },
+      children: [problemTitle, problemText],
+
+      problemTitle = text {
+        width: 100%,
+        fill: colors.colors.foreground,
+        contents: "One clean-up, then gone",
+        font-size: textSizes.text-sizes.text-xl,
+        font-family: "ABC Areal Superfamily Variable",
+        font-style: "Regular",
+        line-height: 1.2,
+        letter-spacing: -2%
+      }
+
+      problemText = text {
+        width: 100%,
+        fill: colors.colors.paragraph-foreground,
+        contents: "The old platform was a list of dates. You signed up, collected litter next to strangers and went home. Nothing showed who else had been there, so there was little reason to join the next one.",
+        font-size: textSizes.text-sizes.text-base,
+        font-family: "ABC Areal Superfamily Variable",
+        font-style: "Regular",
+        line-height: 1.47,
+        letter-spacing: -2%
+      }
+    }
+
+    // Drawn with the values of the code Card (fill, corner, padding, gap), because Elyx can't put layers inside a code component. In code this is <Card> with CardContent.
+    groupFeed = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: spacing.spacing.space-16,
+          row-gap: spacing.spacing.space-8,
+          justify-items: .stretch,
+          align-items: .center
+        }
+      },
+      fill: colors.colors.card,
+      corner-radius: radii.radii.radius-2xl,
+      padding: spacing.spacing.space-12,
+      children: [feedContent, feedDemo],
+
+      feedContent = frame {
+        width: 100%,
+        layout: {
+          stack: {direction: .column, item-gap: spacing.spacing.space-20}
+        },
+        padding: spacing.spacing.space-16,
+        children: [feedTitle, feedText],
+
+        feedTitle = frame : card.CardTitle {
+          props: {as: "h2", children: "A feed for every local group"},
+          width: 100%
+        }
+
+        feedText = frame : card.CardDescription {
+          props: {
+            children: "After a clean-up, the group sees the result and who helped. Likes and replies keep the conversation going until the next date."
+          },
+          width: 100%
+        }
+      }
+
+      feedDemo = frame {
+        width: 100%,
+        layout: {stack: {justify-content: .center}},
+        padding: [40px, 24px],
+        children: feedPrototype,
+
+        feedPrototype = frame : demos.DemoFor {
+          props: {demo: "community"},
+          width: 340px
+        }
+      }
+    }
+
+    route = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: spacing.spacing.space-40}},
+      children: [routeIntro, clip],
+
+      routeIntro = frame {
+        width: 100%,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: spacing.spacing.space-40,
+            row-gap: spacing.spacing.space-12,
+            justify-items: .stretch
+          }
+        },
+        children: [routeTitle, routeText],
+
+        routeTitle = text {
+          width: 100%,
+          fill: colors.colors.foreground,
+          contents: "A route everyone can follow",
+          font-size: textSizes.text-sizes.text-xl,
+          font-family: "ABC Areal Superfamily Variable",
+          font-style: "Regular",
+          line-height: 1.2,
+          letter-spacing: -2%
+        }
+
+        routeText = text {
+          width: 100%,
+          fill: colors.colors.paragraph-foreground,
+          contents: "Organizers set the stops on a map before the day. Everyone sees where the group meets, where it goes next and how many bags it has collected.",
+          font-size: textSizes.text-sizes.text-base,
+          font-family: "ABC Areal Superfamily Variable",
+          font-style: "Regular",
+          line-height: 1.47,
+          letter-spacing: -2%
+        }
+      }
+
+      clip = frame {
+        width: 100%,
+        layout: {
+          stack: {direction: .column, item-gap: spacing.spacing.space-12}
+        },
+        children: [clipPoster, clipCaption],
+
+        clipPoster = frame {
+          width: 100%,
+          height: 675px,
+          fill: {image: {ref: routePoster}},
+          border: {color: colors.colors.border, position: .outside},
+          corner-radius: radii.radii.radius-lg,
+          children: [playButton, playGlyph],
+
+          playButton = frame : button.Button {
+            props: {size: "icon-lg", variant: "standout", children: ""},
+            top: 12px,
+            right: 12px
+          }
+
+          playGlyph = asset {
+            top: 20px,
+            right: 20px,
+            width: 16px,
+            height: 16px,
+            fill: colors.colors.standout-foreground,
+            contents: playIcon
+          }
+        }
+
+        clipCaption = text {
+          width: 100%,
+          fill: colors.colors.muted-foreground,
+          contents: "Planning a clean-up route",
+          font-size: textSizes.text-sizes.text-sm,
+          font-family: "ABC Areal Superfamily Variable",
+          font-style: "Regular",
+          line-height: 1.4,
+          letter-spacing: -1%
+        }
+      }
+    }
+
+    dashboard = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: spacing.spacing.space-40,
+          row-gap: spacing.spacing.space-40,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [dashboardColumn, phone],
+
+      dashboardColumn = frame {
+        width: 100%,
+        layout: {
+          stack: {
+            direction: .column,
+            justify-content: .space-between,
+            item-gap: spacing.spacing.space-40
+          }
+        },
+        children: [dashboardIntro, desk],
+
+        dashboardIntro = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, item-gap: spacing.spacing.space-12}
+          },
+          children: [dashboardTitle, dashboardText],
+
+          dashboardTitle = text {
+            width: 100%,
+            fill: colors.colors.foreground,
+            contents: "One group, two views",
+            font-size: textSizes.text-sizes.text-xl,
+            font-family: "ABC Areal Superfamily Variable",
+            font-style: "Regular",
+            line-height: 1.2,
+            letter-spacing: -2%
+          }
+
+          dashboardText = text {
+            width: 100%,
+            fill: colors.colors.paragraph-foreground,
+            contents: "Volunteers follow their local group on the phone. Organizers get a dashboard with the upcoming clean-ups and the people who signed up.",
+            font-size: textSizes.text-sizes.text-base,
+            font-family: "ABC Areal Superfamily Variable",
+            font-style: "Regular",
+            line-height: 1.47,
+            letter-spacing: -2%
+          }
+        }
+
+        desk = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, item-gap: spacing.spacing.space-12}
+          },
+          children: [deskImage, deskCaption],
+
+          deskImage = frame {
+            width: 100%,
+            height: 328px,
+            fill: {image: {ref: organizerDashboard}},
+            border: {color: colors.colors.border, position: .outside},
+            corner-radius: radii.radii.radius-lg
+          }
+
+          deskCaption = text {
+            width: 100%,
+            fill: colors.colors.muted-foreground,
+            contents: "Organizer dashboard",
+            font-size: textSizes.text-sizes.text-sm,
+            font-family: "ABC Areal Superfamily Variable",
+            font-style: "Regular",
+            line-height: 1.4,
+            letter-spacing: -1%
+          }
+        }
+      }
+
+      phone = frame {
+        width: 100%,
+        layout: {
+          stack: {direction: .column, item-gap: spacing.spacing.space-12}
+        },
+        children: [phoneImage, phoneCaption],
+
+        phoneImage = frame {
+          width: 100%,
+          height: 764px,
+          fill: {image: {ref: mobileFeed}},
+          corner-radius: radii.radii.radius-lg,
+          overflow: .clip
+        }
+
+        phoneCaption = text {
+          width: 100%,
+          fill: colors.colors.muted-foreground,
+          contents: "Mobile feed of a local group",
+          font-size: textSizes.text-sizes.text-sm,
+          font-family: "ABC Areal Superfamily Variable",
+          font-style: "Regular",
+          line-height: 1.4,
+          letter-spacing: -1%
+        }
+      }
+    }
+
+    // Drawn with the values of the code Card, like groupFeed. In code this is <Card> with CardContent.
+    nextProject = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      fill: colors.colors.card,
+      corner-radius: radii.radii.radius-2xl,
+      padding: spacing.spacing.space-12,
+      children: nextContent,
+
+      nextContent = frame {
+        width: 100%,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: spacing.spacing.space-40,
+            row-gap: spacing.spacing.space-12,
+            justify-items: .stretch
+          }
+        },
+        padding: spacing.spacing.space-16,
+        children: [nextHeading, nextAside],
+
+        nextHeading = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, item-gap: spacing.spacing.space-8}
+          },
+          children: [nextLabel, nextTitle],
+
+          nextLabel = text {
+            fill: colors.colors.muted-foreground,
+            contents: "Next project",
+            font-size: textSizes.text-sizes.text-sm,
+            font-family: "ABC Areal Superfamily Variable",
+            font-style: "Regular",
+            line-height: 1.4,
+            letter-spacing: -1%
+          }
+
+          nextTitle = frame : card.CardTitle {
+            props: {as: "h2", children: "Eventmanagement, oida"},
+            width: 100%
+          }
+        }
+
+        nextAside = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, item-gap: spacing.spacing.space-24}
+          },
+          children: [nextText, nextButton],
+
+          nextText = frame : card.CardDescription {
+            props: {
+              children: "Organizers managed sign-ups in three spreadsheets. One flow for creating events, capping seats and checking people in replaced all of them."
+            },
+            width: 100%
+          }
+
+          nextButton = frame : button.Button {
+            props: {size: "lg", children: "Read case study"}
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        justify-content: .space-between,
+        align-items: .center,
+        item-gap: spacing.spacing.space-8
+      }
+    },
+    children: [footerText, designSystem],
+
+    footerText = frame {
+      layout: {stack: {direction: .column, item-gap: spacing.spacing.space-4}},
+      children: [copyright, builtWith],
+
+      copyright = text {
+        fill: colors.colors.muted-foreground,
+        contents: "© 2026 Steffen Aichele – All rights reserved.",
+        font-size: textSizes.text-sizes.text-xs,
+        font-family: "ABC Areal Superfamily Variable",
+        font-style: "Regular",
+        line-height: 1.3
+      }
+
+      builtWith = text {
+        fill: colors.colors.muted-foreground,
+        contents: "Built with Next.js & SCSS ✨",
+        font-size: textSizes.text-sizes.text-xs,
+        font-family: "ABC Areal Superfamily Variable",
+        font-style: "Regular",
+        line-height: 1.3
+      }
+    }
+
+    designSystem = frame : button.Button {
+      props: {size: "sm", variant: "ghost", children: "Design system"}
+    }
+  }
+
+  changes = frame {
+    width: 100%,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr, 1fr],
+        column-gap: spacing.spacing.space-16,
+        row-gap: spacing.spacing.space-8,
+        justify-items: .stretch
+      }
+    },
+    children: [changeGroups, changePeople, changeResults],
+
+    changeGroups = frame : card.Card {
+      props: {
+        children: "Every clean-up now belongs to a local group, not to a list of dates."
+      },
+      width: 100%
+    }
+
+    changePeople = frame : card.Card {
+      props: {
+        children: "You see who else is coming before you sign up yourself."
+      },
+      width: 100%
+    }
+
+    changeResults = frame : card.Card {
+      props: {
+        children: "The result stays in the group feed, so there is a reason to return."
+      },
+      width: 100%
+    }
+  }
+
+  problemSection = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: spacing.spacing.space-40}},
+    children: [body.problem, changes]
+  }
+}
+
+// Mobile version. An instance of the desktop page: one column, full width, no section navigation.
+export caseStudyMobile = frame : caseStudyDesktop {
+  left: 1740px,
+  top: 0px,
+  width: 375px,
+
+  body {
+    overview {
+      hero {
+        heroImage {
+          fill[0].image.sizing: .fill,
+          height: 327px
+        }
+      }
+
+      intro {
+        layout.grid.columns: 1fr,
+
+        introText {
+          layout.stack.item-gap: spacing.spacing.space-24
+        }
+
+        title {
+          font-size: textSizes.text-sizes.text-xl,
+          line-height: 1.2
+        }
+      }
+    }
+
+    groupFeed {
+      feedDemo {
+        feedPrototype {
+          width: 100%
+        }
+
+        padding-top: spacing.spacing.space-8,
+        padding-left: spacing.spacing.space-8,
+        padding-bottom: spacing.spacing.space-8,
+        padding-right: spacing.spacing.space-8
+      }
+
+      layout.grid.columns: 1fr,
+
+      feedContent {
+        layout.stack.item-gap: spacing.spacing.space-12,
+        padding-top: spacing.spacing.space-8,
+        padding-left: spacing.spacing.space-8,
+        padding-bottom: spacing.spacing.space-8,
+        padding-right: spacing.spacing.space-8
+      }
+
+      padding-top: spacing.spacing.space-8,
+      padding-left: spacing.spacing.space-8,
+      padding-bottom: spacing.spacing.space-8,
+      padding-right: spacing.spacing.space-8
+    }
+
+    dashboard {
+      phone {
+        phoneImage {
+          height: 581px
+        }
+      }
+
+      dashboardColumn {
+        desk {
+          deskImage {
+            height: 249px
+          }
+        }
+
+        layout.stack.item-gap: spacing.spacing.space-24,
+
+        dashboardIntro {
+          layout.stack.item-gap: spacing.spacing.space-8,
+
+          dashboardTitle {
+            font-size: textSizes.text-sizes.text-base
+          }
+        }
+
+        layout.stack.justify-content: .start
+      }
+
+      layout.grid.columns: 1fr,
+      layout.grid.row-gap: spacing.spacing.space-24
+    }
+
+    route {
+      clip {
+        clipPoster {
+          height: 245px
+        }
+      }
+
+      routeIntro {
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: spacing.spacing.space-8,
+
+        routeTitle {
+          font-size: textSizes.text-sizes.text-base
+        }
+      }
+
+      layout.stack.item-gap: spacing.spacing.space-24
+    }
+
+    nextProject {
+      nextContent {
+        layout.grid.columns: 1fr,
+        padding-top: spacing.spacing.space-8,
+        padding-left: spacing.spacing.space-8,
+        padding-bottom: spacing.spacing.space-8,
+        padding-right: spacing.spacing.space-8
+      }
+
+      padding-top: spacing.spacing.space-8,
+      padding-left: spacing.spacing.space-8,
+      padding-bottom: spacing.spacing.space-8,
+      padding-right: spacing.spacing.space-8
+    }
+
+    problemSection {
+      changes {
+        layout.grid.columns: 1fr
+      }
+
+      problem {
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: spacing.spacing.space-8,
+
+        problemTitle {
+          font-size: textSizes.text-sizes.text-base
+        }
+      }
+
+      layout.stack.item-gap: spacing.spacing.space-24
+    }
+
+    layout.stack.item-gap: 64px,
+    padding-top: 72px,
+    padding-left: 0px,
+    padding-bottom: 24px,
+    padding-right: 0px
+  }
+
+  footer {
+    footerText {
+      width: 211px,
+
+      copyright {
+        width: 100%
+      }
+    }
+  }
+
+  sectionNav {
+    display: .none
+  }
+}

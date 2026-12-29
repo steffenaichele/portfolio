@@ -1,0 +1,36 @@
+{
+  "name": "Portfolio",
+  "files": {
+    "include": [
+      ".",
+      "src/elyx/tailwind.css"
+    ]
+  },
+  "assets": {
+    "include": [
+      "design/assets",
+      "public",
+      "src/images"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "src/fonts"
+    ]
+  },
+  "code": {
+    "include": [
+      "src/app/components/ui",
+      "src/app/components/CvItem",
+      "src/app/components/ProjectModal",
+      "src/app/components/ThemeToggle"
+    ]
+  },
+  "canvasColor": {
+    "file": "design/tokens/colors.elyx",
+    "token": "colors.background"
+  },
+  "git": {
+    "flow": "relaxed"
+  }
+}

@@ -258,6 +258,13 @@ SCSS Modules stay for what is built around its own motion: `WorkSection`, `Proje
 - Below 768px the logo sits inline and the padding is tighter.
 - Not chosen: plain timeline, card and timeline mix, collapsible rows, role-first index, git graph.
 
+### Work card (decided with a prototype)
+
+- The image without a box, title and client on one line below it.
+- On hover a tray grows out from behind the card, 8px past it on every side: `muted`, `accent` on press, `rounded-lg`. It stops halfway to the next card and moves nothing.
+- The image never moves, because it flies into the modal from where it is.
+- Not chosen: more project images fanned out behind the cover (got in the way of the flight), a tray that is always there, text only on hover, flipping through the images with the pointer, a text index.
+
 ### Project modal (decided with a prototype)
 
 - Text container left, looping vertical carousel in the middle, previews with one moving pill right. The previous and next items peek in by 48px.

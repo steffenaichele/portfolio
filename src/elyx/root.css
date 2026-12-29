@@ -1,0 +1,22 @@
+/* What layout.tsx and layout.module.scss set up for every page, for components rendered in Elyx. */
+
+/* The static file opengraph-image.tsx uses too. Elyx can't set the variable font's MONO axis, so that one draws monospaced. */
+@font-face {
+	font-family: "Areal";
+	src: url("../fonts/ABCAreal-Regular.woff") format("woff");
+}
+
+@font-face {
+	font-family: "DepartureMono";
+	src: url("../fonts/DepartureMono-Regular.woff2") format("woff2");
+}
+
+:root {
+	--areal: "Areal";
+	--departure-mono: "DepartureMono";
+}
+
+body {
+	color: var(--color-foreground);
+	text-wrap: balance;
+}
