@@ -7,6 +7,8 @@ export type ComponentMeta = {
 		maxLabelChars: number;
 		/** The part that holds the label, if it isn't the component itself. */
 		labelIn?: string;
+		/** How often one look may appear in a file. A component without the prop counts as "default". */
+		maxPerView?: { prop: string; value: string; max: number; why: string; instead: string };
 	};
 	/** Classes allowed next to `<name>Variants()`, which puts the look on another element. `*` is anything. */
 	allowedClasses?: string[];

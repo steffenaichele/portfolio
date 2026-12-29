@@ -21,7 +21,6 @@
 	},
 	"src/app/page.module.scss": {
 		"raw-size": {
-			"border-radius: 10px": 1,
 			"gap: 56px": 1
 		}
 	}

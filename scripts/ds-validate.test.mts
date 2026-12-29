@@ -5,6 +5,7 @@ import { compare, validate } from "./ds-validate.mts";
 const PAGE = "src/app/page.tsx";
 const UI = "src/app/components/ui/x.tsx";
 const SCSS = "src/app/x.module.scss";
+const IMPORTS = 'import s from "./x.module.scss"; import { Button } from "./components/ui/button"; ';
 /** The rules a piece of code breaks. */
 const rules = (file: string, code: string) =>
 	validate({ [file]: code, [UI.replace(".tsx", ".meta.ts")]: "" }).map(({ rule, text }) => `${rule} ${text}`);
@@ -24,6 +25,11 @@ const mistakes: [string, string, string][] = [
 	[PAGE, '<Link className={buttonVariants({ size: "lg", className: "p-4" })} />', "restyle p-4"],
 	[PAGE, '<Link className={buttonVariants() + " p-4"} />', "restyle p-4"],
 	[PAGE, "<p style={{ padding: 4 }} />", "inline-style padding"],
+	[PAGE, "<><Button>Save</Button><Button>Send</Button></>", 'max-per-view <Button variant="default">'],
+	[PAGE, '<><Button variant="default">Save</Button><Link className={buttonVariants({ size: "lg" })} /></>', 'max-per-view <Button variant="default">'],
+	[PAGE, `${IMPORTS}<Button className={s.wide}>Save</Button>`, "stylesheet-class s.wide"],
+	[PAGE, `${IMPORTS}<Button className={cn("mt-4", open && s["wide"])}>Save</Button>`, 'stylesheet-class s["wide"]'],
+	[PAGE, `${IMPORTS}<Link className={\`\${buttonVariants()} \${s.wide}\`} />`, "stylesheet-class s.wide"],
 	[PAGE, 'const color = "#123456";', "raw-color #123456"],
 	[UI, '<p className="text-[#ff0000]" />', "raw-color #ff0000"],
 	[UI, 'cva("", { variants: { size: { a: "rounded-xl" } } })', "unknown-class rounded-xl"],
@@ -43,9 +49,10 @@ test("accepts correct code", () => {
 		rules(
 			PAGE,
 			`<Button size="lg" className="mt-4 w-1/2 md:w-full">Save</Button>;
-			<Link href="#cafe" className={buttonVariants({ size: "lg", className: "m-4 self-center" })} />;
+			<Link href="#cafe" className={buttonVariants({ variant: "secondary", className: "m-4 self-center" })} />;
 			<p className="group -mt-2 rounded-full border-dashed bg-card p-4 text-sm/6 duration-(--duration-move)" style={{ "--ratio": 2 } as CSSProperties} />;
-			<TabsTrigger value="a">Experience</TabsTrigger>;`,
+			<TabsTrigger value="a">Experience</TabsTrigger>;
+			${IMPORTS}<div className={s.wide}><Button variant="secondary">Skip</Button><Button variant={look}>Next</Button></div>;`,
 		),
 		[],
 	);

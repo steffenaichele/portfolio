@@ -78,7 +78,7 @@ function EventsDemo() {
 						<RiAddLine />
 					</Button>
 				</div>
-				<Button onClick={() => setReserved(!reserved)}>
+				<Button variant="secondary" onClick={() => setReserved(!reserved)}>
 					{reserved ? "Cancel reservation" : `Reserve ${qty} ${qty === 1 ? "seat" : "seats"}`}
 				</Button>
 			</div>

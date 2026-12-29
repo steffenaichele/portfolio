@@ -38,12 +38,13 @@
 	--color-tertiary-foreground: #8d8d8d;
 	--color-border: #e8e8e8;
 	--color-border-strong: #d9d9d9;
-	--color-input: #d9d9d9;
+	--color-input: #8d8d8d;
 	--color-ring: #0090ff;
 	--color-destructive: #d13415;
 	--color-disabled: #f0f0f0;
 	--color-disabled-foreground: #bbbbbb;
 	--color-standout: #202020;
+	--color-standout-hover: #333333;
 	--color-standout-foreground: #ffffff;
 	--color-overlay: rgb(170 170 170 / 60%);
 
@@ -129,12 +130,13 @@
 	--color-tertiary-foreground: #6e6e6e;
 	--color-border: #222222;
 	--color-border-strong: #3a3a3a;
-	--color-input: #3a3a3a;
+	--color-input: #6e6e6e;
 	--color-ring: #0090ff;
 	--color-destructive: #ec6142;
-	--color-disabled: #191919;
+	--color-disabled: #222222;
 	--color-disabled-foreground: #606060;
 	--color-standout: #222222;
+	--color-standout-hover: #2a2a2a;
 	--color-standout-foreground: #eeeeee;
 	--color-overlay: rgb(0 0 0 / 65%);
 	--mode-shadow-sm: inset 0 0 0 0.5px var(--color-border);
@@ -168,12 +170,13 @@
 		--color-tertiary-foreground: #6e6e6e;
 		--color-border: #222222;
 		--color-border-strong: #3a3a3a;
-		--color-input: #3a3a3a;
+		--color-input: #6e6e6e;
 		--color-ring: #0090ff;
 		--color-destructive: #ec6142;
-		--color-disabled: #191919;
+		--color-disabled: #222222;
 		--color-disabled-foreground: #606060;
 		--color-standout: #222222;
+		--color-standout-hover: #2a2a2a;
 		--color-standout-foreground: #eeeeee;
 		--color-overlay: rgb(0 0 0 / 65%);
 		--mode-shadow-sm: inset 0 0 0 0.5px var(--color-border);

@@ -13,6 +13,11 @@ export const cardMeta = {
 			why: "Card has no click area and its padding would frame the image.",
 			instead: "<WorkCard>",
 		},
+		{
+			when: "Leaving CardTitle an h3 directly below the page's h1",
+			why: "Screen reader users move by headings, and a skipped level sounds like something is missing.",
+			instead: '<CardTitle as="h2">',
+		},
 	],
 	aliases: ["box", "tile", "container"],
 	replaces: [],

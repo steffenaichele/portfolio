@@ -45,12 +45,13 @@ modes:
       tertiary-foreground: "{colors.gray.9}"
       border: "{colors.gray.4}"
       border-strong: "{colors.gray.6}"
-      input: "{colors.gray.6}"
+      input: "{colors.gray.9}"
       ring: "{colors.blue.9}"
       destructive: "{colors.tomato.11}"
       disabled: "{colors.gray.3}"
       disabled-foreground: "{colors.gray.8}"
       standout: "{colors.gray.12}"
+      standout-hover: "{colors.neutral.800}"
       standout-foreground: "{colors.white}"
       overlay: "rgb(170 170 170 / 60%)"
     shadows:
@@ -83,12 +84,13 @@ modes:
       tertiary-foreground: "{colors.gray-dark.9}"
       border: "{colors.gray-dark.3}"
       border-strong: "{colors.gray-dark.6}"
-      input: "{colors.gray-dark.6}"
+      input: "{colors.gray-dark.9}"
       ring: "{colors.blue-dark.9}"
       destructive: "{colors.tomato-dark.10}"
-      disabled: "{colors.gray-dark.2}"
+      disabled: "{colors.gray-dark.3}"
       disabled-foreground: "{colors.gray-dark.8}"
       standout: "{colors.gray-dark.3}"
+      standout-hover: "{colors.gray-dark.4}"
       standout-foreground: "{colors.gray-dark.12}"
       overlay: "rgb(0 0 0 / 65%)"
     shadows:
@@ -135,7 +137,7 @@ Pick the surface first, then the text on it, then the line around it. Text on a 
 All roles are solid except `overlay`. Never add opacity to a color (`bg-primary/80`): the result depends on what is behind it. Use the next role instead.
 Dark mode comes from the roles. Never write `dark:` or a dark override in a component.
 
-Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces, 3–5 fills, 6–7 strong lines, 8–9 faint text, 11–12 text.
+Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces, 3–5 fills, 6–7 strong lines, 8–9 faint text and field borders, 11–12 text.
 
 ### Surfaces
 
@@ -149,6 +151,8 @@ Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces,
   - Use: Menus, popovers, small dialogs.
 - **standout**, **standout-foreground**: Dark in both modes, for small things that must stay visible on an image.
   - Use: Play button on a video, tooltips.
+- **standout-hover**: Hover state of `standout`.
+  - Use: The play button under the pointer.
 - **overlay**: Dims the page behind the project modal. The only transparent color, because the page has to stay visible.
   - Use: Behind a modal, nothing else.
 
@@ -157,35 +161,44 @@ Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces,
 - **primary**, **primary-foreground**: The strongest fill, black in light and white in dark.
   - Use: The main action, the hover pill in navigation and tabs, a selected day.
 - **primary-hover**, **primary-active**: Hover and pressed state of `primary`. `primary-active` is also the resting pill in the previews.
+  - Use: Primary button, a toggle that is on.
 - **secondary**, **secondary-foreground**: Resting fill of a quiet control.
   - Use: Secondary button, stepper, avatar and logo placeholder.
 - **secondary-hover**, **secondary-active**: Hover and pressed state of `secondary`.
+  - Use: Secondary button, a toggle that is off.
 - **accent**, **accent-foreground**: Hover fill of something that has no fill at rest.
   - Use: Transparent button, menu items.
 - **accent-active**: Pressed state of `accent`.
+  - Use: Transparent button.
 - **muted**: Fill that is not a control.
   - Use: Progress track, tab list, skeleton.
 - **disabled**, **disabled-foreground**: Fill and text of any disabled control. Replaces shadcn's `opacity-50`.
+  - Use: Buttons and toggles that can't be used right now.
 
 ### Text
 
-- **foreground**: Titles, body text, icons, the active nav link.
+- **foreground**: The strongest text.
+  - Use: Titles, body text, icons, the active nav link.
 - **paragraph-foreground**: Longer running text. Same as `muted-foreground` in light mode, brighter in dark.
   - Use: CV descriptions, the project summary.
 - **muted-foreground**: Supporting text that still has to be read.
   - Use: Dates, client names, fact labels, the label of a transparent button.
 - **tertiary-foreground**: Faint text at 24px and larger, and decoration.
-  - Use: Inactive tabs.
+  - Use: Inactive tabs from 540px up. Below that they are 20px and use `muted-foreground`.
   - Avoid: Small text. It has 3.3:1 on the page and needs 4.5:1, use `muted-foreground`.
-- **destructive**: Error text and icons.
+- **destructive**: Something went wrong.
+  - Use: Error text and icons.
 
 ### Lines
 
-- **border**: Standard hairline around cards, images and panels.
+- **border**: Standard hairline.
+  - Use: Around cards, images and panels.
 - **border-strong**: Line that has to be noticed.
   - Use: Dashed divider between CV roles.
-- **input**: Border of a form field.
-- **ring**: Keyboard focus outline. Every control shows it on `:focus-visible`.
+- **input**: Border of a form field. Reaches 3:1 on `background`, `card` and `card-panel`, because it is all that shows where the field is.
+  - Use: Text fields and selects.
+- **ring**: Keyboard focus outline.
+  - Use: Every control on `:focus-visible`, 2px wide.
 
 Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:1 on every surface and fill. `destructive` (4.5:1) and `ring` (3:1) do on `background`, `card` and `card-panel`, but not on `secondary` or `accent`.
 
@@ -206,6 +219,7 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 - Spacing in Tailwind is the default scale, 1 unit is 4px. Use only these steps: `1` 4px, `1.5` 6px, `2` 8px, `3` 12px, `4` 16px, `5` 20px, `6` 24px, `8` 32px, `10` 40px.
 - The same steps in SCSS are named by pixels: `var(--space-16)` equals `p-4`.
 - Sizes (width, height, icons) and page layout offsets are not part of the scale.
+- Two gaps are larger than the scale on purpose: 320px between the page's sections and 56px between CV entries, where the logos hang over the cards. Don't use them elsewhere.
 - Breakpoints: `sm` 540, `md` 768, `lg` 1024, `xl` 1280px. In SCSS `@use` `styles/breakpoints` and write `bp.$breakpoint-md`.
 - Every layout must work on mobile, tablet and desktop.
 
@@ -218,15 +232,17 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 
 ## Shapes
 
-- **rounded-sm** (4px): Logos, smallest buttons.
+- **rounded-sm** (4px): Logos, smallest buttons, a panel inside a card from 768px up.
 - **rounded-md** (6px): Controls up to 28px high.
 - **rounded-lg** (8px): Larger controls, panels, media.
 - **rounded-2xl** (16px): Cards.
+- Nested corners are concentric: the outer radius minus the padding between them. With as much padding as radius or more, any corner fits.
 
 ## Motion
 
 - `--duration-state` (150ms): Hover, color, press. Tailwind's `transition-*` classes already use it, together with `--ease-ui`.
 - `--duration-move` (300ms): Sliding pills.
+- The project modal has three timings of its own (500, 350 and 200ms, see below), set in `WorkSection.module.scss`. Don't use them elsewhere.
 - Animate `transform` and `opacity`. Respect `prefers-reduced-motion`.
 
 ## Components
@@ -242,14 +258,13 @@ SCSS Modules stay for what is built around its own motion: `WorkSection`, `Proje
 ### Project modal (decided with a prototype)
 
 - Text container left, looping vertical carousel in the middle, previews with one moving pill right. The previous and next items peek in by 48px.
-- The card's image flies into the first carousel item: 500ms in, 350ms back, `cubic-bezier(0.32, 0.72, 0, 1)`. The rest enters in steps of 150ms: text container, peeking items, controls. The page's blur and the text container leave with the card, everything else fades out in 200ms.
+- The card's image flies into the first carousel item: 500ms in, 350ms back, `cubic-bezier(0.32, 0.72, 0, 1)`. The rest enters in steps of `--duration-state`: text container, peeking items, controls. The page's blur and the text container leave with the card, everything else fades out in 200ms.
+- "Read case study" is the only primary button. Buttons in a demo are `secondary`.
 - Below 1280px the previews lose their titles. In portrait the media is on top (24px peek, arrows only) and the text is a sheet below.
 - Not chosen: bottom drawer, horizontal carousel, numbered index.
 
 ## Open gaps in the code
 
-- Off-scale spacing: `gap: 56px` (CV list), `gap: 320px` (page sections), 10px padding (default button).
+- Off-scale spacing: 10px padding (default button).
 - `CvItem` sets the letter spacing of the dates by hand (`tracking-[-1px]`), there is no token for it.
-- `tertiary-foreground` is used for small text: greeting, footer, nav links.
-- The hero image radius (10px) matches no token.
 - `opengraph-image.tsx` keeps raw hex on purpose: its renderer cannot read CSS variables.

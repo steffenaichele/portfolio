@@ -22,7 +22,7 @@ const read = (path: string) => readFileSync(root + path, "utf8");
 const BASELINE = "ds-baseline.json";
 const THEME = "src/app/styles/theme.css";
 /** Its renderer can't read CSS variables or classes (see DESIGN.md, "Open gaps"). */
-const SKIP = ["src/app/opengraph-image.tsx"];
+const SKIP = ["src/app/opengraph-image.tsx", "src/elyx/tailwind.css"]; // the Elyx stylesheet is Tailwind's own output, see scripts/elyx-css.mts
 
 const hook = process.argv.includes("--hook");
 const input = hook ? JSON.parse(readFileSync(0, "utf8")) : {};
@@ -174,6 +174,28 @@ function checkTsx(file: string, content: string, report: Report, checkVariables:
 			? node.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && p.name.getText() === name)?.initializer
 			: undefined;
 
+	const styles = new Set<string>(); // the names .module.scss files are imported as
+	const components = new Set<string>();
+	for (const statement of source.statements) {
+		if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier)) continue;
+		const { name, namedBindings } = statement.importClause ?? {};
+		if (name && statement.moduleSpecifier.text.endsWith(".module.scss")) styles.add(name.text);
+		if (namedBindings && ts.isNamedImports(namedBindings) && statement.moduleSpecifier.text.includes("/ui/"))
+			for (const element of namedBindings.elements) components.add(element.name.text);
+	}
+	/** A class from a stylesheet can hold anything, and it wins over the component's own classes. */
+	const checkStylesheet = (attribute: ts.JsxAttribute) => {
+		const tag = attribute.parent.parent.tagName.getText();
+		const [, borrowed] = attribute.getText().match(/\b(\w+Variants)\(/) ?? [];
+		if (!components.has(tag) && !borrowed) return;
+		const find = (node: ts.Node): void => {
+			if ((ts.isPropertyAccessExpression(node) || ts.isElementAccessExpression(node)) && styles.has(node.expression.getText()))
+				report(lineOf(node), "stylesheet-class", node.getText(), `${borrowed ? `${borrowed}()` : `<${tag}>`} owns its look, and this class would win over it. Put it on an element around or inside, or use a size, a variant or a layout class.`);
+			ts.forEachChild(node, find);
+		};
+		find(attribute);
+	};
+
 	/** `buttonVariants(…)` puts a component's look on another element, where the lint rules don't recognize it. */
 	const checkBorrowed = (attribute: ts.JsxAttribute) => {
 		const [, name] = attribute.getText().match(/\b(\w+)Variants\(/) ?? [];
@@ -192,11 +214,28 @@ function checkTsx(file: string, content: string, report: Report, checkVariables:
 	const labels: Record<string, number> = {};
 	for (const { component, limits } of metas) if (limits) labels[limits.labelIn ?? component] = limits.maxLabelChars;
 
+	const perView = new Map<string, number>();
+	/** `value` is undefined when the code decides it at runtime, then it can't be counted. */
+	const countPerView = (node: ts.Node, meta: ComponentMeta, value: string | undefined) => {
+		const limit = meta.limits?.maxPerView;
+		if (!limit || value !== limit.value) return;
+		const count = (perView.get(meta.component) ?? 0) + 1;
+		perView.set(meta.component, count);
+		// shortcut: counts a file, not a screen. Misses two in different files, and both sides of a condition count.
+		if (count > limit.max)
+			report(lineOf(node), "max-per-view", `<${meta.component} ${limit.prop}="${value}">`, `Only ${limit.max} per file. ${limit.why} Use ${limit.instead}.`);
+	};
+	const literal = (node: ts.Node | undefined): string | undefined =>
+		node && ts.isJsxExpression(node) ? literal(node.expression) : node && ts.isStringLiteralLike(node) ? node.text : undefined;
+
 	const visit = (node: ts.Node): void => {
 		if (ts.isJsxAttribute(node)) {
 			const name = node.name.getText();
 			if (name === "className") {
-				if (!inUi) checkBorrowed(node);
+				if (!inUi) {
+					checkBorrowed(node);
+					checkStylesheet(node);
+				}
 				collect(node.initializer);
 			}
 			if (name === "style" && !inUi && node.initializer && ts.isJsxExpression(node.initializer)) {
@@ -212,8 +251,19 @@ function checkTsx(file: string, content: string, report: Report, checkVariables:
 		if (ts.isCallExpression(node) && /^(cn|cva)$/.test(node.expression.getText())) collect(node);
 		if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && !inUi) {
 			const tag = node.tagName.getText();
+			const own = metas.find((m) => m.component === tag);
+			if (own) {
+				const attributes = node.attributes.properties;
+				const prop = attributes.find((p): p is ts.JsxAttribute => ts.isJsxAttribute(p) && p.name.getText() === own.limits?.maxPerView?.prop);
+				countPerView(node, own, prop ? literal(prop.initializer) : attributes.some(ts.isJsxSpreadAttribute) ? undefined : "default");
+			}
 			const meta = metas.find((m) => m.replaces.includes(tag));
 			if (meta) report(lineOf(node), "raw-element", `<${tag}>`, `Use <${meta.component}>, or read when not to in ${meta.component.toLowerCase()}.meta.ts.`);
+		}
+		if (ts.isCallExpression(node) && !inUi) {
+			const own = metas.find((m) => `${m.component.toLowerCase()}Variants` === node.expression.getText());
+			const prop = own?.limits?.maxPerView && property(node.arguments[0], own.limits.maxPerView.prop);
+			if (own) countPerView(node, own, prop ? literal(prop) : "default");
 		}
 		if (ts.isJsxElement(node)) {
 			const tag = node.openingElement.tagName.getText();

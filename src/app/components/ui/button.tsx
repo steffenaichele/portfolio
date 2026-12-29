@@ -6,7 +6,7 @@ const variants = cva(
 	[
 		"relative inline-flex shrink-0 cursor-pointer items-center justify-center text-sm leading-none font-medium whitespace-nowrap select-none",
 		"transition-[color,background-color,scale] active:scale-97",
-		"focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-ring",
+		"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 		"disabled:scale-100 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-disabled-foreground",
 		"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 	],
@@ -16,7 +16,7 @@ const variants = cva(
 				default: "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
 				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active",
 				ghost: "text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-active disabled:bg-transparent",
-				standout: "bg-standout text-standout-foreground",
+				standout: "bg-standout text-standout-foreground hover:bg-standout-hover",
 			},
 			// The icon sizes are square. `after` widens the small ones to a 40–44px hit area.
 			size: {

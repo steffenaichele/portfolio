@@ -38,6 +38,8 @@ export function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
 			data-slot="tabs-trigger"
 			className={cn(
 				"relative flex h-6 cursor-pointer items-center text-xl leading-none text-tertiary-foreground sm:text-3xl sm:leading-none",
+				// 20px text needs more contrast than 32px text.
+				"max-sm:not-data-active:not-hover:text-muted-foreground",
 				"hover:text-primary-foreground active:scale-97 data-active:not-hover:text-foreground",
 				"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 				styles.trigger,

@@ -19,7 +19,16 @@ export const buttonMeta = {
 			instead: "A plain <button> laid over the content, like in WorkCard",
 		},
 	],
-	limits: { maxLabelChars: 20 },
+	limits: {
+		maxLabelChars: 20,
+		maxPerView: {
+			prop: "variant",
+			value: "default",
+			max: 1,
+			why: "Two strong buttons compete, and nobody can tell which one is the main action.",
+			instead: 'variant="secondary"',
+		},
+	},
 	allowedClasses: ["m-*", "mx-*", "my-*", "mt-*", "mr-*", "mb-*", "ml-*", "w-full", "self-*", "shrink-0", "absolute", "top-*", "right-*", "bottom-*", "left-*", "z-*"],
 	aliases: ["CTA", "icon button", "action"],
 	replaces: ["button"],
