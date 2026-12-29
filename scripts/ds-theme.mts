@@ -5,7 +5,7 @@ import { parse } from "yaml";
 
 type Values = Record<string, string | number>;
 type Mode = { colors: Values; shadows: Values; "font-axis-darkmode": number };
-type Tokens = {
+export type Tokens = {
 	colors: Record<string, string | Record<string, string>>;
 	modes: { light: Mode; dark: Mode };
 	shadows: Values;

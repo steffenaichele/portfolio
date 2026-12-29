@@ -248,6 +248,7 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 ## Components
 
 Reusable components live in `src/app/components/ui/`, styled with Tailwind: Button, Card, Progress, Tabs, Toggle. Before using one, read its `<name>.meta.ts` (when not to use it, limits, an example). Everything else in `src/app/components/` is page code that uses them. Check both before creating a new one.
+`/design-system` shows every token and component as the browser renders it. Add new components there, `pnpm ds:check` reports missing ones.
 SCSS Modules stay for what is built around its own motion: `WorkSection`, `ProjectModal`, the pill in `ui/tabs` and `SectionNav`.
 
 ### CV entries (decided with a prototype)

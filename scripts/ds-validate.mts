@@ -21,6 +21,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (path: string) => readFileSync(root + path, "utf8");
 const BASELINE = "ds-baseline.json";
 const THEME = "src/app/styles/theme.css";
+/** The page that shows every token and component. */
+const SHOWCASE = "src/app/design-system/";
 /** Its renderer can't read CSS variables or classes (see DESIGN.md, "Open gaps"). */
 const SKIP = ["src/app/opengraph-image.tsx", "src/elyx/tailwind.css"]; // the Elyx stylesheet is Tailwind's own output, see scripts/elyx-css.mts
 
@@ -107,6 +109,11 @@ export function validate(files: Record<string, string>): Finding[] {
 	for (const file of Object.keys(files))
 		if (file.startsWith(ui) && file.endsWith(".tsx") && !(file.replace(".tsx", ".meta.ts") in files))
 			findings.push({ file, line: 1, rule: "missing-meta", text: basename(file), message: "Write its rules in a .meta.ts next to it, see component-meta.ts." });
+	const showcase = Object.entries(files).filter(([file]) => file.startsWith(SHOWCASE));
+	if (showcase.length)
+		for (const file of Object.keys(files))
+			if (file.startsWith(ui) && file.endsWith(".tsx") && !showcase.some(([, content]) => content.includes(`/ui/${basename(file, ".tsx")}"`)))
+				findings.push({ file, line: 1, rule: "not-shown", text: basename(file), message: `Show it in ${SHOWCASE}, people trust that page to be complete.` });
 	return findings;
 }
 

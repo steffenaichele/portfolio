@@ -65,6 +65,13 @@ test("leaves to the lint rules what they report", () =>
 test("a component needs a meta file", () =>
 	assert.deepEqual(validate({ [UI]: "" }).map(({ rule }) => rule), ["missing-meta"]));
 
+test("the design system page shows every component", () => {
+	const files = { [UI]: "", [UI.replace(".tsx", ".meta.ts")]: "", "src/app/design-system/page.tsx": "" };
+	assert.deepEqual(validate(files).map(({ rule }) => rule), ["not-shown"]);
+	files["src/app/design-system/page.tsx"] = 'import { X } from "../components/ui/x";';
+	assert.deepEqual(validate(files), []);
+});
+
 test("baseline: old findings stay quiet, a second one doesn't, a fixed one makes it smaller", () => {
 	const old = { file: PAGE, line: 1, rule: "r", text: "t", message: "" };
 	const baseline = { [PAGE]: { r: { t: 1 } } };

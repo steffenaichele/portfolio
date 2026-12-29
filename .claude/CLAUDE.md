@@ -36,7 +36,7 @@ When I provide a screenshot or rough layout from Figma (usually desktop-only, li
 
 ## Project Overview
 
-Personal portfolio website for Steffen Aichele (UX/UI Designer and Web Developer) built with Next.js 16, React 19, Tailwind v4 and SCSS Modules. One route: `/` (work cards, about, CV). No imprint yet.
+Personal portfolio website for Steffen Aichele (UX/UI Designer and Web Developer) built with Next.js 16, React 19, Tailwind v4 and SCSS Modules. Two routes: `/` (work cards, about, CV) and `/design-system` (every token and component on one page, linked in the footer). No imprint yet.
 
 Launch scope is **English only**. All content is static — no CMS or database.
 

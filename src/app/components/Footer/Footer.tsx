@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { buttonVariants } from "../ui/button";
 import styles from "./Footer.module.scss";
 
 const Footer = () => {
@@ -10,6 +12,9 @@ const Footer = () => {
 						Built with Next.js & SCSS <span aria-hidden="true">✨</span>
 					</p>
 				</div>
+				<Link href="/design-system" className={buttonVariants({ variant: "ghost", size: "sm", className: "-mr-2 ml-auto" })}>
+					Design system
+				</Link>
 			</div>
 		</footer>
 	);
