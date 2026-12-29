@@ -10,7 +10,7 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 
 ### Tech Stack & Styling
 - **Framework:** Next.js (App Router) with TypeScript.
-- **Styling:** **Tailwind v4** for the design system components (`src/app/components/ui/`, based on shadcn/ui, each with rules in its `<name>.meta.ts`) and simple sections. **CSS Modules (`.module.scss`)** for parts built around their own motion: `WorkSection`, `ProjectModal`, `SectionNav` and the tab pill. Both read the same tokens. No inline styles, no CSS-in-JS.
+- **Styling:** **Tailwind v4** for the design system components (`src/app/components/ui/`, based on shadcn/ui, each with rules in its `<name>.meta.ts`) and simple sections. **CSS Modules (`.module.scss`)** for parts built around their own motion: `WorkSection`, `ProjectModal`, `SectionNav`, the tab pill and the `Feed` on `/design-system`. Both read the same tokens. No inline styles, no CSS-in-JS.
 - **Skill Translation:** `/emil-*` skills contain Tailwind examples with Tailwind's default colors and sizes. Keep the principle, use our tokens.
 
 ### 2-Layer Design Tokens & Dark Mode

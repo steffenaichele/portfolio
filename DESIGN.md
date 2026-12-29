@@ -204,7 +204,7 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 
 ## Typography
 
-- Fonts: `font-sans` (ABC Areal), `font-mono` (Departure Mono, for dates).
+- Fonts: `font-sans` (ABC Areal), `font-mono` (Departure Mono, for dates and the feed on `/design-system`).
 - Weight is 450 everywhere. Areal at 500 fills in at small sizes and looks soft. `font-normal` and `font-medium` are both 450, so shadcn's classes land on it.
 - Each class sets size, line height and letter spacing. In SCSS only the size exists, as `var(--text-x)`.
 
@@ -243,13 +243,15 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 - `--duration-state` (150ms): Hover, color, press. Tailwind's `transition-*` classes already use it, together with `--ease-ui`.
 - `--duration-move` (300ms): Sliding pills.
 - The project modal has three timings of its own (500, 350 and 200ms, see below), set in `WorkSection.module.scss`. Don't use them elsewhere.
+- The feed on `/design-system` loops in 50s and linear, set in `Feed.module.scss`. It pauses on hover and focus and stands still with reduced motion.
 - Animate `transform` and `opacity`. Respect `prefers-reduced-motion`.
 
 ## Components
 
 Reusable components live in `src/app/components/ui/`, styled with Tailwind: Button, Card, Progress, Tabs, Toggle. Before using one, read its `<name>.meta.ts` (when not to use it, limits, an example). Everything else in `src/app/components/` is page code that uses them. Check both before creating a new one.
 `/design-system` shows every token and component as the browser renders it. Add new components there, `pnpm ds:check` reports missing ones.
-SCSS Modules stay for what is built around its own motion: `WorkSection`, `ProjectModal`, the pill in `ui/tabs` and `SectionNav`.
+That page reads its token descriptions from this file (`- **name**: text`, then `  - Use: …`), and the build fails if one is missing.
+SCSS Modules stay for what is built around its own motion: `WorkSection`, `ProjectModal`, the pill in `ui/tabs`, `SectionNav` and the feed on `/design-system`.
 
 ### CV entries (decided with a prototype)
 

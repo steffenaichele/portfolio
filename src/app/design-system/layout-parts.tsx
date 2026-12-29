@@ -1,17 +1,28 @@
 import type { ReactNode } from "react";
 
-export const Section = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-	<section id={id} aria-labelledby={`${id}-title`} className="flex scroll-mt-10 flex-col gap-8 pt-10">
-		<h2 id={`${id}-title`} className="text-3xl">
+export const Section = ({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) => (
+	<section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-10 border-t border-border py-10 lg:scroll-mt-0">
+		<h2 id={`${id}-title`} className="text-xl">
 			{title}
 		</h2>
+		<p className="mt-2 mb-8 text-base text-muted-foreground">{description}</p>
 		{children}
 	</section>
 );
 
-export const Cell = ({ name, children }: { name: string; children: ReactNode }) => (
-	<div className="flex min-w-0 flex-col gap-5 border-t border-border pt-3">
-		<h3 className="text-sm text-muted-foreground">{name}</h3>
-		{children}
+/** Two columns of specimens that fill up without gaps. A specimen outside of it takes the full width. */
+export const Columns = ({ children }: { children: ReactNode }) => <div className="gap-5 md:columns-2">{children}</div>;
+
+/** Not a `Card`: the cards, fills and shadows it shows would disappear on one. */
+export const Specimen = ({ id, title, description, children }: { id: string; title: string; description: string; children: ReactNode }) => (
+	// The gap is padding: a margin is dropped at the end of a column.
+	<div id={id} className="scroll-mt-20 break-inside-avoid pb-5 lg:scroll-mt-6">
+		<article className="flex flex-col rounded-2xl shadow-outline">
+			<div className="flex flex-col gap-1 px-5 pt-5">
+				<h3 className="text-base">{title}</h3>
+				<p className="text-sm text-pretty text-muted-foreground">{description}</p>
+			</div>
+			<div className="flex flex-col items-center gap-5 px-5 py-8">{children}</div>
+		</article>
 	</div>
 );

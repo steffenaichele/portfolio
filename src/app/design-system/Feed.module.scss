@@ -1,0 +1,31 @@
+// What you need → what to use, moving up in an endless loop.
+.feed {
+	overflow: hidden;
+	mask-image: linear-gradient(transparent, black 30%, black 70%, transparent), linear-gradient(to right, transparent, black 25%);
+	mask-composite: intersect;
+
+	// A focused link can be anywhere, also in the faded part.
+	&:has(:focus-visible) {
+		mask-image: none;
+	}
+}
+
+// Holds the list three times, so after a third of its height it looks the same again.
+// Two would do, but tabbing to a link can scroll the box by up to one list, and it stays there.
+.track {
+	animation: feed 50s linear infinite;
+
+	.feed:is(:hover, :focus-within) & {
+		animation-play-state: paused;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
+}
+
+@keyframes feed {
+	to {
+		transform: translateY(calc(-100% / 3));
+	}
+}
