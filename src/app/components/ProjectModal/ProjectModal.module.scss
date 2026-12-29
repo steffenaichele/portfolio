@@ -30,6 +30,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	dialog:not([open]) & {
 		transition-delay: 0ms;
 		transition-duration: var(--duration-leave);
+		transition-timing-function: ease; // --easing-ui is so steep that a fade out looks like a cut
 		opacity: 0;
 		transform: $from;
 	}
@@ -43,6 +44,16 @@ $sheet: 45%; // portrait: the text's share of the height
 	}
 }
 
+// Leaves in step with the card that flies back. Goes after `fade`.
+@mixin leave-with-card {
+	@media (prefers-reduced-motion: no-preference) {
+		dialog:not([open]) & {
+			transition-duration: var(--duration-fly);
+			transition-timing-function: var(--easing-fly);
+		}
+	}
+}
+
 // Blurs, washes out and darkens the page. The zoom is in WorkSection.module.scss.
 .scrim {
 	position: absolute;
@@ -52,6 +63,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	background: linear-gradient(var(--dim), var(--dim)) color-mix(in oklab, var(--color-shell) 50%, transparent);
 	backdrop-filter: blur(12px);
 	@include fade;
+	@include leave-with-card;
 }
 
 // ---------- Text ----------
@@ -71,6 +83,7 @@ $sheet: 45%; // portrait: the text's share of the height
 	@include fade(var(--away));
 	transition-duration: var(--duration-fly);
 	transition-timing-function: var(--easing-fly);
+	@include leave-with-card;
 
 	// Pins the CTA to the bottom edge.
 	> :last-child {
@@ -168,10 +181,10 @@ $sheet: 45%; // portrait: the text's share of the height
 	inset: 0 var(--rail) 0 calc(#{$info-width} + var(--space-24));
 	--rail: 216px; // the previews and their titles
 	--slack: 160px; // around the widest item
-	transition: opacity var(--duration-leave) var(--easing-ui);
 
 	// Only leaves as a whole. The items enter one by one, see Carousel.module.scss.
 	dialog:not([open]) & {
+		transition: opacity var(--duration-leave) ease;
 		opacity: 0;
 	}
 

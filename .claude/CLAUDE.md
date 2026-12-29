@@ -70,7 +70,7 @@ There is **no animation library** (no Framer Motion / `motion` package). Animati
 - Components that need a duration in JS **read the CSS custom property** via `getComputedStyle` instead of duplicating the value as a constant.
 - JS-driven motion must check `prefers-reduced-motion` itself — CSS `@media (prefers-reduced-motion)` cannot reach inline styles.
 - Animate only compositor properties (`transform`, `opacity`, `background-color`); set geometry instantly and apply an inverse transform (FLIP).
-- Modals animate in CSS (`WorkSection`, `ProjectModal`; only the card flight and the carousel are JS): `<dialog>` toggles `[open]`, and `@starting-style` + `transition-behavior: allow-discrete` carry the enter/exit transitions.
+- Modals animate in CSS (`WorkSection`, `ProjectModal`; only the card flight and the carousel are JS): `<dialog>` toggles `[open]`, `@starting-style` carries the enter and `dialog:not([open]) &` the exit. The dialog stays rendered until `WorkSection` unmounts its content; don't use a `display` transition for that, Firefox ignores it.
 
 ### Typography
 - **ABC Areal** (self-hosted variable font, `src/fonts/ABCArealSuperfamilyVariable.woff2`): axes `wght` 400–700, `slnt`, `MONO`, `DRKM`. Loaded in `layout.tsx` as `--areal`; the custom axes are driven by `--font-axis-mono` / `--font-axis-darkmode`.
