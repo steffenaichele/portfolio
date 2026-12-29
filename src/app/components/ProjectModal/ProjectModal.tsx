@@ -4,10 +4,10 @@
 // In portrait the media is on top and the text is a sheet below.
 import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { RiArrowDownSLine, RiArrowRightLine, RiArrowUpSLine, RiCloseLine, RiCursorFill } from "@remixicon/react";
 import type { Media, Project } from "../../data/projects";
-import Button from "../Button/Button";
-import Icon from "../Icon";
+import { Button, buttonVariants } from "../ui/button";
 import Carousel, { type CarouselHandle } from "./Carousel";
 import s from "./ProjectModal.module.scss";
 
@@ -35,10 +35,10 @@ export default function ProjectModal({ project, close }: { project: Project; clo
 				</dl>
 				{/* The case study pages don't exist yet, so this link 404s. */}
 				<div className={s.cta}>
-					<Button href={`/work/${project.slug}`} size="lg" content="trailingIcon">
-						<span>Read case study</span>
-						<Icon icon={RiArrowRightLine} />
-					</Button>
+					<Link href={`/work/${project.slug}`} className={buttonVariants({ size: "lg" })}>
+						Read case study
+						<RiArrowRightLine />
+					</Link>
 					<span className={s.minutes}>~ {project.readingTime} min</span>
 				</div>
 			</div>
@@ -54,24 +54,19 @@ export default function ProjectModal({ project, close }: { project: Project; clo
 						</div>
 					))}
 					<div className={s.rail}>
-						<Button
-							variant="secondary"
-							content="icon"
-							aria-label="Previous"
-							className={s.hit}
-							onClick={() => carousel.current?.go(-1)}>
-							<Icon icon={RiArrowUpSLine} />
+						<Button variant="secondary" size="icon" aria-label="Previous" onClick={() => carousel.current?.go(-1)}>
+							<RiArrowUpSLine />
 						</Button>
 						<Previews media={media} index={index} select={(i) => carousel.current?.to(i)} />
-						<Button variant="secondary" content="icon" aria-label="Next" className={s.hit} onClick={() => carousel.current?.go(1)}>
-							<Icon icon={RiArrowDownSLine} />
+						<Button variant="secondary" size="icon" aria-label="Next" onClick={() => carousel.current?.go(1)}>
+							<RiArrowDownSLine />
 						</Button>
 					</div>
 				</>
 			)}
 			<div className={s.close}>
-				<Button variant="transparent" content="icon" aria-label="Close" className={s.hit} onClick={close}>
-					<Icon icon={RiCloseLine} />
+				<Button variant="ghost" size="icon" aria-label="Close" onClick={close}>
+					<RiCloseLine />
 				</Button>
 			</div>
 		</>

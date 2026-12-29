@@ -16,37 +16,6 @@
 	}
 }
 
-.playBtn {
-	position: absolute;
-	top: var(--space-12);
-	right: var(--space-12);
-	z-index: 1;
-	display: grid;
-	place-items: center;
-	width: 32px;
-	height: 32px;
-	border-radius: var(--radius-lg);
-	background-color: var(--color-standout);
-	color: var(--color-standout-foreground);
-	cursor: pointer;
-	transition: transform var(--duration-state) var(--ease-ui);
-
-	&::before {
-		content: "";
-		position: absolute;
-		inset: -6px;
-	}
-
-	&:active {
-		transform: scale(0.97);
-	}
-
-	&:focus-visible {
-		outline: 1px solid var(--color-ring);
-		outline-offset: 2px;
-	}
-}
-
 .demo {
 	width: 100%;
 	max-width: 340px;

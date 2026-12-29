@@ -121,7 +121,6 @@ motion:
 # Design system
 
 This file is the only source of tokens. Change a value above, then run `pnpm ds:theme`. It writes `src/app/styles/theme.css` and `_breakpoints.scss`; never edit those by hand.
-Role names and descriptions are drafts until confirmed.
 
 ## Overview
 
@@ -232,8 +231,8 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 
 ## Components
 
-Reusable components will live in `src/app/components/ui/`, styled with Tailwind (not there yet, until then see `src/app/components/`). Everything else in `src/app/components/` is page code that uses them. Check both before creating a new one.
-SCSS Modules stay for what is built around its own motion: `WorkSection`, `ProjectModal`, `CvTabs`' pill and `SectionNav`.
+Reusable components live in `src/app/components/ui/`, styled with Tailwind: Button, Card, Progress, Tabs, Toggle. Before using one, read its `<name>.meta.ts` (when not to use it, limits, an example). Everything else in `src/app/components/` is page code that uses them. Check both before creating a new one.
+SCSS Modules stay for what is built around its own motion: `WorkSection`, `ProjectModal`, the pill in `ui/tabs` and `SectionNav`.
 
 ### CV entries (decided with a prototype)
 
@@ -249,7 +248,8 @@ SCSS Modules stay for what is built around its own motion: `WorkSection`, `Proje
 
 ## Open gaps in the code
 
-- Off-scale spacing: `gap: 56px` (CV list), `gap: 320px` (page sections), 10px padding (md button).
+- Off-scale spacing: `gap: 56px` (CV list), `gap: 320px` (page sections), 10px padding (default button).
+- `CvItem` sets the letter spacing of the dates by hand (`tracking-[-1px]`), there is no token for it.
 - `tertiary-foreground` is used for small text: greeting, footer, nav links.
-- The hero image radius (10px) matches no token. The demos use weight 500.
+- The hero image radius (10px) matches no token.
 - `opengraph-image.tsx` keeps raw hex on purpose: its renderer cannot read CSS variables.

@@ -149,17 +149,6 @@ $sheet: 45%; // portrait: the text's share of the height
 	white-space: nowrap;
 }
 
-// Enlarges an icon button's hit area without changing how it looks.
-.hit {
-	position: relative;
-
-	&::before {
-		content: "";
-		position: absolute;
-		inset: -6px;
-	}
-}
-
 .close {
 	position: absolute;
 	top: var(--space-40);

@@ -2,8 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { RiMoonLine, RiSunLine } from "@remixicon/react";
-import Button from "../Button/Button";
-import Icon from "../Icon";
+import { Toggle } from "../ui/toggle";
 
 type Theme = "light" | "dark";
 
@@ -36,15 +35,9 @@ const ThemeToggle = () => {
 	};
 
 	return (
-		<Button
-			content="icon"
-			variant="transparent"
-			size="md"
-			onClick={toggle}
-			aria-label="Dark mode"
-			aria-pressed={theme === "dark"}>
-			<Icon icon={theme === "dark" ? RiMoonLine : RiSunLine} />
-		</Button>
+		<Toggle size="icon" pressed={theme === "dark"} onPressedChange={toggle} aria-label="Dark mode">
+			{theme === "dark" ? <RiMoonLine /> : <RiSunLine />}
+		</Toggle>
 	);
 };
 

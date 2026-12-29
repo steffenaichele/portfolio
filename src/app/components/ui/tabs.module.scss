@@ -1,0 +1,50 @@
+// Only the hover pill, the rest is in tabs.tsx. Shown with :has; position and width are set on
+// hover and never reset, so it fades out where it is and glides from there on the next hover.
+.pill {
+	position: absolute;
+	z-index: -1; // the list isolates it
+	left: -8px;
+	top: -12px;
+	width: calc(var(--pill-w, 0px) + 16px);
+	height: 48px;
+	// `translate` (not `transform`) so the press `scale` doesn't distort the offset.
+	translate: var(--pill-x, 0px) 0;
+	background: var(--color-primary);
+	opacity: 0;
+	pointer-events: none;
+	transition:
+		opacity var(--duration-state) var(--ease-ui),
+		translate var(--duration-move) var(--ease-ui),
+		scale var(--duration-state) var(--ease-ui),
+		width var(--duration-move) var(--ease-ui);
+
+	// Same condition as Tailwind's `hover:`, or the label would stay black on the pill after a tap.
+	@media (hover: hover) {
+		.list:has(.trigger:hover) & {
+			opacity: 1;
+		}
+	}
+
+	.list:has(.trigger:active) & {
+		scale: 0.97;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		transition: opacity var(--duration-state) var(--ease-ui);
+	}
+}
+
+.trigger {
+	transition:
+		color var(--duration-move) var(--ease-ui),
+		scale var(--duration-state) var(--ease-ui);
+
+	// Fills the gap to the previous tab so hover has no dead zone.
+	&:not(:first-child)::before {
+		content: "";
+		position: absolute;
+		inset-block: 0;
+		right: 100%;
+		width: var(--space-16);
+	}
+}
