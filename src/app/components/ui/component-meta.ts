@@ -4,9 +4,12 @@ export type ComponentMeta = {
 	whenNotToUse: { when: string; why: string; instead: string }[];
 	/** Numbers only, so a script can check them. */
 	limits?: {
-		maxLabelChars?: number;
-		maxPerView?: { prop: string; value: string; max: number };
+		maxLabelChars: number;
+		/** The part that holds the label, if it isn't the component itself. */
+		labelIn?: string;
 	};
+	/** Classes allowed next to `<name>Variants()`, which puts the look on another element. `*` is anything. */
+	allowedClasses?: string[];
 	/** Other names people search for. */
 	aliases: string[];
 	/** Raw HTML elements this component replaces. */

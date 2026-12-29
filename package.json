@@ -7,7 +7,9 @@
 		"build": "next build",
 		"start": "next start",
 		"lint": "eslint",
-		"ds:theme": "node scripts/ds-theme.mts"
+		"ds:theme": "node scripts/ds-theme.mts",
+		"ds:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/ds-validate.mts",
+		"ds:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning --test scripts/ds-validate.test.mts"
 	},
 	"dependencies": {
 		"@base-ui/react": "^1.10.0",

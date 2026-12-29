@@ -20,6 +20,7 @@ export const buttonMeta = {
 		},
 	],
 	limits: { maxLabelChars: 20 },
+	allowedClasses: ["m-*", "mx-*", "my-*", "mt-*", "mr-*", "mb-*", "ml-*", "w-full", "self-*", "shrink-0", "absolute", "top-*", "right-*", "bottom-*", "left-*", "z-*"],
 	aliases: ["CTA", "icon button", "action"],
 	replaces: ["button"],
 	example: '<Button variant="ghost" size="icon" aria-label="Close" onClick={close}><RiCloseLine /></Button>',

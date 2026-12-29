@@ -17,6 +17,10 @@ Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-s
 - **Semantic Tokens Only:** Never hardcode hex colors, `rgb()`, pixel spacing, or arbitrary font sizes, neither in `.module.scss` files nor as arbitrary Tailwind values (`p-[13px]`). Use the roles from `DESIGN.md`. All colors are solid: never add opacity (`bg-primary/80`), use the next role.
 - **Automatic Dark Mode:** Because we use a 2-layer token architecture (Primitives → Semantic Tokens), never write component-specific dark mode overrides or `dark:` unless explicitly asked. Rely on the semantic token switch.
 
+### Checks
+- `pnpm lint` checks classes on components (`@shadcn/lint`), `pnpm ds:check` the rest: SCSS, unknown tokens, the `.meta.ts` rules, a stale theme. Hooks in `.claude/settings.json` run both after an edit and at the end of a turn, CI runs them on `develop`.
+- Fix new findings, don't add them to `eslint-suppressions.json` or `ds-baseline.json`. Those hold old ones and may only shrink (`pnpm ds:check` does it itself, for ESLint run `pnpm lint --prune-suppressions`).
+
 ### Figma-to-Code Workflow (Desktop Light Mode Sketches)
 When I provide a screenshot or rough layout from Figma (usually desktop-only, light mode):
 1. **Treat as Structural & Typographic Reference:** Follow the visual hierarchy, proportions, and layout intent of the screenshot, but snap rough spacing/sizes to our existing token scale.

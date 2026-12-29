@@ -14,7 +14,7 @@ export const tabsMeta = {
 			instead: "<Toggle>",
 		},
 	],
-	limits: { maxLabelChars: 12 },
+	limits: { maxLabelChars: 12, labelIn: "TabsTrigger" },
 	aliases: ["tab bar", "segmented control", "view switcher"],
 	replaces: [],
 	example:

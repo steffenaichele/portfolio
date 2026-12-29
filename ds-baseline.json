@@ -1,0 +1,28 @@
+{
+	"src/app/components/ProjectModal/ProjectModal.module.scss": {
+		"raw-size": {
+			"border-radius: calc(var(--radius-lg) + 4px)": 1
+		}
+	},
+	"src/app/components/ProjectModal/ProjectModal.tsx": {
+		"raw-element": {
+			"<button>": 1
+		}
+	},
+	"src/app/components/WorkCard/WorkCard.tsx": {
+		"raw-element": {
+			"<button>": 1
+		}
+	},
+	"src/app/layout.module.scss": {
+		"raw-size": {
+			"gap: 320px": 1
+		}
+	},
+	"src/app/page.module.scss": {
+		"raw-size": {
+			"border-radius: 10px": 1,
+			"gap: 56px": 1
+		}
+	}
+}
