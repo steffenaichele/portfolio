@@ -2,7 +2,45 @@
 	position: relative;
 	width: 100%;
 	margin-bottom: var(--space-40);
-	break-inside: avoid;
+	// Never split between columns. `break-inside` is not enough, it still splits the tray.
+	display: inline-block;
+	vertical-align: top;
+	isolation: isolate;
+
+	// The tray grows out from behind the card on hover. Its own layer, so nothing else moves:
+	// flight.ts needs the image to stay still, and the next cards keep their place.
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -8px -8px -32px; // half the gap to the next cards, below the text line
+		z-index: -1;
+		border-radius: var(--radius-lg); // concentric: square image plus 8px
+		background-color: var(--color-muted);
+		opacity: 0;
+		transform: scale(0.96); // about the size of the image
+		pointer-events: none;
+		transition:
+			transform var(--duration-move) var(--ease-ui),
+			opacity var(--duration-state) var(--ease-ui),
+			background-color var(--duration-state) var(--ease-ui);
+
+		@media (prefers-reduced-motion: reduce) {
+			transform: none;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		&:hover::before {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	&:has(.trigger:active)::before {
+		background-color: var(--color-accent);
+		opacity: 1;
+		transform: none;
+	}
 
 	// Covers the image and the text line below it.
 	.trigger {
