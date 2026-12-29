@@ -1,0 +1,38 @@
+/* source: only the app, or classes named in DESIGN.md would be generated too. */
+@import "tailwindcss" source("../../");
+@import "./theme.css";
+
+@layer base {
+	:root {
+		--font-axis-mono: 0; /* MONO 0–100, custom axis of Areal */
+
+		color-scheme: light dark;
+		scrollbar-gutter: stable;
+	}
+
+	:root[data-theme="light"] {
+		color-scheme: light;
+	}
+
+	:root[data-theme="dark"] {
+		color-scheme: dark;
+	}
+
+	body {
+		font-weight: var(--font-weight-normal);
+		font-variation-settings:
+			"MONO" var(--font-axis-mono),
+			"DRKM" var(--font-axis-darkmode);
+	}
+
+	*,
+	::before,
+	::after {
+		font-feature-settings:
+			"liga" 1,
+			"kern" 1,
+			"calt" 1;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+}

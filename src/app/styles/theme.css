@@ -1,0 +1,186 @@
+/* Generated from DESIGN.md by scripts/ds-theme.mts. Do not edit, run `pnpm ds:theme`. */
+
+/* static: SCSS modules read the variables too, so all of them have to exist. */
+@theme static {
+	/* Tailwind's own values go, so a class outside the system does nothing. */
+	--color-*: initial;
+	--text-*: initial;
+	--font-weight-*: initial;
+	--radius-*: initial;
+	--shadow-*: initial;
+	--inset-shadow-*: initial;
+	--drop-shadow-*: initial;
+	--text-shadow-*: initial;
+	--breakpoint-*: initial;
+	--ease-*: initial;
+
+	--color-background: #ffffff;
+	--color-foreground: #000000;
+	--color-card: #f6f6f6;
+	--color-card-foreground: #000000;
+	--color-card-panel: #ffffff;
+	--color-popover: #ffffff;
+	--color-popover-foreground: #000000;
+	--color-primary: #000000;
+	--color-primary-hover: #333333;
+	--color-primary-active: #4d4d4d;
+	--color-primary-foreground: #ffffff;
+	--color-secondary: #f0f0f0;
+	--color-secondary-hover: #e8e8e8;
+	--color-secondary-active: #e0e0e0;
+	--color-secondary-foreground: #000000;
+	--color-accent: #e8e8e8;
+	--color-accent-active: #e0e0e0;
+	--color-accent-foreground: #000000;
+	--color-muted: #f0f0f0;
+	--color-muted-foreground: #646464;
+	--color-paragraph-foreground: #646464;
+	--color-tertiary-foreground: #8d8d8d;
+	--color-border: #e8e8e8;
+	--color-border-strong: #d9d9d9;
+	--color-input: #8d8d8d;
+	--color-ring: #0090ff;
+	--color-destructive: #d13415;
+	--color-disabled: #f0f0f0;
+	--color-disabled-foreground: #bbbbbb;
+	--color-standout: #202020;
+	--color-standout-hover: #333333;
+	--color-standout-foreground: #ffffff;
+	--color-overlay: rgb(170 170 170 / 60%);
+
+	/* Tailwind copies a shadow's value into the class, only a variable in it can change per mode. */
+	--shadow-sm: var(--mode-shadow-sm);
+	--shadow-lg: var(--mode-shadow-lg);
+	--shadow-outline: 0 0 0 1px var(--color-border);
+	--drop-shadow-logo: 0 4px 12px rgb(0 0 0 / 12%);
+
+	--font-sans: var(--areal), sans-serif;
+	--font-mono: var(--departure-mono), ui-monospace, monospace;
+	--font-weight-normal: 450;
+	--font-weight-medium: 450;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.3;
+	--text-xs--letter-spacing: 0em;
+	--text-sm: 0.8125rem;
+	--text-sm--line-height: 1.4;
+	--text-sm--letter-spacing: -0.01em;
+	--text-base: 0.9375rem;
+	--text-base--line-height: 1.47;
+	--text-base--letter-spacing: -0.02em;
+	--text-xl: 1.25rem;
+	--text-xl--line-height: 1.2;
+	--text-xl--letter-spacing: -0.02em;
+	--text-3xl: 2rem;
+	--text-3xl--line-height: 1.05;
+	--text-3xl--letter-spacing: -0.02em;
+
+	--radius-sm: 4px;
+	--radius-md: 6px;
+	--radius-lg: 8px;
+	--radius-2xl: 16px;
+	--breakpoint-sm: 540px;
+	--breakpoint-md: 768px;
+	--breakpoint-lg: 1024px;
+	--breakpoint-xl: 1280px;
+
+	--ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+	--default-transition-duration: var(--duration-state);
+	--default-transition-timing-function: var(--ease-ui);
+}
+
+:root {
+	--mode-shadow-sm: 0 0 #0000;
+	--mode-shadow-lg: 0 0 0 0.5px var(--color-border), 0 2px 3px -2px rgb(0 0 0 / 6%), 0 3px 12px -4px rgb(0 0 0 / 10%), 0 4px 16px -8px rgb(0 0 0 / 5%);
+	--font-axis-darkmode: 0;
+	--space-4: 4px;
+	--space-6: 6px;
+	--space-8: 8px;
+	--space-12: 12px;
+	--space-16: 16px;
+	--space-20: 20px;
+	--space-24: 24px;
+	--space-32: 32px;
+	--space-40: 40px;
+	--duration-state: 150ms;
+	--duration-move: 300ms;
+}
+
+:root[data-theme="dark"] {
+	--color-background: #000000;
+	--color-foreground: #eeeeee;
+	--color-card: #111111;
+	--color-card-foreground: #eeeeee;
+	--color-card-panel: #191919;
+	--color-popover: #191919;
+	--color-popover-foreground: #eeeeee;
+	--color-primary: #eeeeee;
+	--color-primary-hover: #cccccc;
+	--color-primary-active: #b4b4b4;
+	--color-primary-foreground: #000000;
+	--color-secondary: #222222;
+	--color-secondary-hover: #2a2a2a;
+	--color-secondary-active: #313131;
+	--color-secondary-foreground: #eeeeee;
+	--color-accent: #2a2a2a;
+	--color-accent-active: #313131;
+	--color-accent-foreground: #eeeeee;
+	--color-muted: #222222;
+	--color-muted-foreground: #b4b4b4;
+	--color-paragraph-foreground: #cccccc;
+	--color-tertiary-foreground: #6e6e6e;
+	--color-border: #222222;
+	--color-border-strong: #3a3a3a;
+	--color-input: #6e6e6e;
+	--color-ring: #0090ff;
+	--color-destructive: #ec6142;
+	--color-disabled: #222222;
+	--color-disabled-foreground: #606060;
+	--color-standout: #222222;
+	--color-standout-hover: #2a2a2a;
+	--color-standout-foreground: #eeeeee;
+	--color-overlay: rgb(0 0 0 / 65%);
+	--mode-shadow-sm: inset 0 0 0 0.5px var(--color-border);
+	--mode-shadow-lg: 0 0 0 1px var(--color-border), 0 2px 3px -2px rgb(0 0 0 / 15%), 0 3px 8px -2px rgb(0 0 0 / 40%), 0 4px 12px -4px rgb(0 0 0 / 50%);
+	--font-axis-darkmode: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--color-background: #000000;
+		--color-foreground: #eeeeee;
+		--color-card: #111111;
+		--color-card-foreground: #eeeeee;
+		--color-card-panel: #191919;
+		--color-popover: #191919;
+		--color-popover-foreground: #eeeeee;
+		--color-primary: #eeeeee;
+		--color-primary-hover: #cccccc;
+		--color-primary-active: #b4b4b4;
+		--color-primary-foreground: #000000;
+		--color-secondary: #222222;
+		--color-secondary-hover: #2a2a2a;
+		--color-secondary-active: #313131;
+		--color-secondary-foreground: #eeeeee;
+		--color-accent: #2a2a2a;
+		--color-accent-active: #313131;
+		--color-accent-foreground: #eeeeee;
+		--color-muted: #222222;
+		--color-muted-foreground: #b4b4b4;
+		--color-paragraph-foreground: #cccccc;
+		--color-tertiary-foreground: #6e6e6e;
+		--color-border: #222222;
+		--color-border-strong: #3a3a3a;
+		--color-input: #6e6e6e;
+		--color-ring: #0090ff;
+		--color-destructive: #ec6142;
+		--color-disabled: #222222;
+		--color-disabled-foreground: #606060;
+		--color-standout: #222222;
+		--color-standout-hover: #2a2a2a;
+		--color-standout-foreground: #eeeeee;
+		--color-overlay: rgb(0 0 0 / 65%);
+		--mode-shadow-sm: inset 0 0 0 0.5px var(--color-border);
+		--mode-shadow-lg: 0 0 0 1px var(--color-border), 0 2px 3px -2px rgb(0 0 0 / 15%), 0 3px 8px -2px rgb(0 0 0 / 40%), 0 4px 12px -4px rgb(0 0 0 / 50%);
+		--font-axis-darkmode: 1;
+	}
+}

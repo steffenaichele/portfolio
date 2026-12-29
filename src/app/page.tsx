@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { RiAddLine, RiArrowRightLine } from "@remixicon/react";
-import Button from "./components/Button/Button";
-import Icon from "./components/Icon";
 import CvItem from "./components/CvItem/CvItem";
-import CvTabs from "./components/CvTabs/CvTabs";
 import WorkSection from "./components/WorkSection/WorkSection";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { education, experience } from "./data/cv";
 import styles from "./page.module.scss";
-
-const variants = ["primary", "secondary", "transparent"] as const;
-const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
 
 export const metadata: Metadata = {
 	title: "Steffen Aichele – UX/UI Designer & Web Developer",
@@ -26,10 +20,10 @@ export default function Home() {
 			<section
 				id="about-me"
 				className={`${styles.section} ${styles.aboutme}`}>
-				<p className={`text-body ${styles.greeting}`}>
+				<p className={`text-base ${styles.greeting}`}>
 					Hello there :)
 				</p>
-				<h1 className="text-body">
+				<h1 className="text-base">
 					I’m Steffen, a product designer and design engineer currently based in Schwäbisch Gmünd.
 					<br />
 					<br />
@@ -46,52 +40,26 @@ export default function Home() {
 
 			<section id="cv" className={`${styles.section} ${styles.cv}`}>
 				<h2 className="sr-only">CV</h2>
-				<CvTabs
-					experience={
+				<Tabs defaultValue="experience">
+					<TabsList className="mb-8">
+						<TabsTrigger value="experience">Experience</TabsTrigger>
+						<TabsTrigger value="education">Education</TabsTrigger>
+					</TabsList>
+					<TabsContent value="experience">
 						<div className={styles.cv_list}>
 							{experience.map(({ id, ...entry }) => (
 								<CvItem key={id} {...entry} />
 							))}
 						</div>
-					}
-					education={
+					</TabsContent>
+					<TabsContent value="education">
 						<div className={styles.cv_list}>
 							{education.map(({ id, ...entry }) => (
 								<CvItem key={id} {...entry} />
 							))}
 						</div>
-					}
-				/>
-			</section>
-
-			{/* Temporary: button test section */}
-			<section id="button-test" className={`${styles.section} ${styles.buttonTest}`}>
-				{variants.map((variant) => (
-					<div key={variant} className={styles.buttonTestGroup}>
-						<h2 className="text-body">{variant}</h2>
-						{sizes.map((size) => (
-							<div key={size} className={styles.buttonTestRow}>
-								<Button variant={variant} size={size}>
-									<span>{size}</span>
-								</Button>
-								<Button variant={variant} size={size} content="leadingIcon">
-									<Icon icon={RiAddLine} />
-									<span>{size}</span>
-								</Button>
-								<Button variant={variant} size={size} content="trailingIcon">
-									<span>{size}</span>
-									<Icon icon={RiArrowRightLine} />
-								</Button>
-								<Button variant={variant} size={size} content="icon" aria-label={`${variant} ${size} icon`}>
-									<Icon icon={RiAddLine} />
-								</Button>
-								<Button variant={variant} size={size} disabled>
-									<span>disabled</span>
-								</Button>
-							</div>
-						))}
-					</div>
-				))}
+					</TabsContent>
+				</Tabs>
 			</section>
 		</>
 	);

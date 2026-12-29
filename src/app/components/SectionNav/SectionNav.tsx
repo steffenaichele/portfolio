@@ -1,9 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import styles from "./SectionNav.module.scss";
 
-const SECTIONS = ["work", "about-me", "cv"] as const;
+type Section = readonly [id: string, label: string];
+
+const PAGES: Record<string, Section[]> = {
+	"/": [
+		["work", "Work"],
+		["about-me", "About"],
+		["cv", "CV"],
+	],
+	"/design-system": [
+		["color", "Color"],
+		["type", "Type"],
+		["shape", "Shape"],
+		["motion", "Motion"],
+		["parts", "Parts"],
+		["screen", "Screen"],
+	],
+};
 
 const INDENT = 12; // = padding-left of the active link in SectionNav.module.scss
 
@@ -16,8 +33,14 @@ const movePill = (nav: HTMLElement, link: HTMLElement) => {
 };
 
 const SectionNav = () => {
+	const pathname = usePathname();
+	const sections = PAGES[pathname];
+	return sections && <Nav key={pathname} sections={sections} />;
+};
+
+const Nav = ({ sections }: { sections: Section[] }) => {
 	const navRef = useRef<HTMLElement>(null);
-	const [active, setActive] = useState<(typeof SECTIONS)[number]>(SECTIONS[0]);
+	const [active, setActive] = useState(sections[0][0]);
 	const [ready, setReady] = useState(false);
 	const lockedRef = useRef(false); // true while a link-click scroll is running
 	const scrollingRef = useRef(false); // true once that scroll actually started
@@ -33,12 +56,12 @@ const SectionNav = () => {
 			const atBottom =
 				window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 			const line = (navRef.current?.getBoundingClientRect().top ?? 0) + 2;
-			let current: (typeof SECTIONS)[number] = SECTIONS[0];
-			for (const id of SECTIONS) {
+			let current = sections[0][0];
+			for (const [id] of sections) {
 				const el = document.getElementById(id);
 				if (el && el.getBoundingClientRect().top <= line) current = id;
 			}
-			setActive(atBottom ? SECTIONS[SECTIONS.length - 1] : current);
+			setActive(atBottom ? sections[sections.length - 1][0] : current);
 		};
 		update();
 		window.addEventListener("scroll", update, { passive: true });
@@ -53,7 +76,7 @@ const SectionNav = () => {
 			window.removeEventListener("scroll", update);
 			window.removeEventListener("resize", update);
 		};
-	}, []);
+	}, [sections]);
 
 	// Center the indicator on the active link (transform only, see SectionNav.module.scss).
 	useEffect(() => {
@@ -75,7 +98,7 @@ const SectionNav = () => {
 			data-ready={ready || undefined}
 			onClick={(e) => {
 				const id = (e.target as HTMLElement).closest("a")?.dataset.section;
-				if (id !== "work" && id !== "about-me" && id !== "cv") return;
+				if (!id) return;
 				// Jump the indicator now; scroll updates are paused until the scroll ends
 				// (scrollend). No scroll event within 150ms means nothing will scroll (already at
 				// the target), so unlock. A fixed timeout would end mid-scroll on long jumps.
@@ -92,27 +115,16 @@ const SectionNav = () => {
 				if (navRef.current) movePill(navRef.current, link);
 			}}
 			aria-label="Navigation">
-			<a
-				href="#work"
-				data-section="work"
-				aria-current={active === "work" ? "location" : undefined}
-				className={`text-body ${styles.link}`}>
-				<span className={styles.label}>Work</span>
-			</a>
-			<a
-				href="#about-me"
-				data-section="about-me"
-				aria-current={active === "about-me" ? "location" : undefined}
-				className={`text-body ${styles.link}`}>
-				<span className={styles.label}>About</span>
-			</a>
-			<a
-				href="#cv"
-				data-section="cv"
-				aria-current={active === "cv" ? "location" : undefined}
-				className={`text-body ${styles.link}`}>
-				<span className={styles.label}>CV</span>
-			</a>
+			{sections.map(([id, label]) => (
+				<a
+					key={id}
+					href={`#${id}`}
+					data-section={id}
+					aria-current={active === id ? "location" : undefined}
+					className={`text-base ${styles.link}`}>
+					<span className={styles.label}>{label}</span>
+				</a>
+			))}
 			<span className={styles.indicator} aria-hidden="true" />
 			<span className={styles.pill} aria-hidden="true" />
 		</nav>

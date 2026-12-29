@@ -28,8 +28,8 @@
 	border-radius: var(--radius-lg);
 	overflow: hidden;
 	transition:
-		opacity var(--duration-move) var(--easing-ui),
-		transform var(--duration-move) var(--easing-ui);
+		opacity var(--duration-move) var(--ease-ui),
+		transform var(--duration-move) var(--ease-ui);
 
 	@starting-style {
 		opacity: 0;
@@ -63,7 +63,7 @@
 		display: grid;
 		place-items: center;
 		aspect-ratio: 4 / 3;
-		background-color: var(--color-container);
+		background-color: var(--color-card);
 		overflow: clip; // unlike hidden, lets the tile grow when a demo needs more height
 	}
 

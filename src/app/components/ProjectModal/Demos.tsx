@@ -1,39 +1,42 @@
 "use client";
 
-import { useState } from "react";
+// Mini prototypes, on a panel so they read as "a piece of the product".
+import { useState, type ReactNode } from "react";
 import { RiHeart3Fill, RiHeart3Line, RiChat3Line, RiAddLine, RiSubtractLine } from "@remixicon/react";
 import type { Demo } from "../../data/projects";
-import s from "./demos.module.scss";
+import { Button } from "../ui/button";
+import { Progress } from "../ui/progress";
+import { Toggle } from "../ui/toggle";
+
+const Panel = ({ children }: { children: ReactNode }) => (
+	<div className="flex w-full flex-col gap-4 rounded-2xl bg-card-panel p-4 text-sm shadow-sm">{children}</div>
+);
 
 function CommunityDemo() {
 	const [liked, setLiked] = useState(false);
 	return (
-		<div className={s.post}>
-			<div className={s.postHead}>
-				<span className={s.avatar} aria-hidden="true" />
+		<Panel>
+			<div className="flex items-center gap-3">
+				<span className="size-8 shrink-0 rounded-full bg-secondary-active" aria-hidden="true" />
 				<div>
-					<p className={s.strong}>Clean-up crew Gmünd</p>
-					<p className={s.muted}>Saturday, 10:00 · Remsufer</p>
+					<p>Clean-up crew Gmünd</p>
+					<p className="text-muted-foreground">Saturday, 10:00 · Remsufer</p>
 				</div>
 			</div>
-			<p className={s.body}>32 bags collected. Thanks to everyone who showed up in the rain!</p>
-			<div className={s.actions}>
-				<button
-					type="button"
-					className={s.iconBtn}
-					aria-pressed={liked}
-					onClick={() => setLiked(!liked)}>
-					{liked ? <RiHeart3Fill size={16} /> : <RiHeart3Line size={16} />}
-					<span className={s.num}>{liked ? 25 : 24}</span>
+			<p>32 bags collected. Thanks to everyone who showed up in the rain!</p>
+			<div className="flex gap-2">
+				<Toggle pressed={liked} onPressedChange={setLiked}>
+					{liked ? <RiHeart3Fill /> : <RiHeart3Line />}
+					<span className="tabular-nums">{liked ? 25 : 24}</span>
 					<span className="sr-only">likes</span>
-				</button>
-				<span className={s.iconBtnStatic}>
+				</Toggle>
+				<span className="flex h-7 items-center gap-1.5 px-2 text-muted-foreground">
 					<RiChat3Line size={16} aria-hidden="true" />
-					<span className={s.num}>7</span>
+					<span className="tabular-nums">7</span>
 					<span className="sr-only">replies</span>
 				</span>
 			</div>
-		</div>
+		</Panel>
 	);
 }
 
@@ -45,43 +48,41 @@ function EventsDemo() {
 	const [reserved, setReserved] = useState(false);
 	const sold = SOLD + (reserved ? qty : 0);
 	return (
-		<div className={s.event}>
+		<Panel>
 			<div>
-				<p className={s.strong}>Summer clean-up</p>
-				<p className={s.muted}>
-					<span className={s.num}>{sold}</span> of {CAPACITY} seats taken
+				<p>Summer clean-up</p>
+				<p className="text-muted-foreground">
+					<span className="tabular-nums">{sold}</span> of {CAPACITY} seats taken
 				</p>
 			</div>
-			<div className={s.bar} aria-hidden="true">
-				<span className={s.barFill} style={{ transform: `scaleX(${sold / CAPACITY})` }} />
-			</div>
-			<div className={s.eventRow}>
-				<div className={s.stepper}>
-					<button
-						type="button"
-						className={s.stepBtn}
+			<Progress value={sold} max={CAPACITY} aria-label="Seats taken" />
+			<div className="flex flex-wrap items-center justify-between gap-3">
+				<div className="flex items-center gap-2">
+					<Button
+						variant="secondary"
+						size="icon"
 						aria-label="One ticket less"
 						disabled={reserved || qty <= 1}
 						onClick={() => setQty(qty - 1)}>
-						<RiSubtractLine size={16} />
-					</button>
-					<span className={s.num} aria-live="polite">
+						<RiSubtractLine />
+					</Button>
+					<span className="tabular-nums" aria-live="polite">
 						{qty}
 					</span>
-					<button
-						type="button"
-						className={s.stepBtn}
+					<Button
+						variant="secondary"
+						size="icon"
 						aria-label="One ticket more"
 						disabled={reserved || qty >= 6}
 						onClick={() => setQty(qty + 1)}>
-						<RiAddLine size={16} />
-					</button>
+						<RiAddLine />
+					</Button>
 				</div>
-				<button type="button" className={s.primary} onClick={() => setReserved(!reserved)}>
+				<Button variant="secondary" onClick={() => setReserved(!reserved)}>
 					{reserved ? "Cancel reservation" : `Reserve ${qty} ${qty === 1 ? "seat" : "seats"}`}
-				</button>
+				</Button>
 			</div>
-		</div>
+		</Panel>
 	);
 }
 
@@ -99,27 +100,27 @@ function HabitDemo() {
 		} else if (++misses === 2) break;
 	}
 	return (
-		<div className={s.habit}>
+		<Panel>
 			<div>
-				<p className={s.strong}>Read 10 pages</p>
-				<p className={s.muted}>
-					<span className={s.num}>{streak}</span>-day streak · one miss allowed
+				<p>Read 10 pages</p>
+				<p className="text-muted-foreground">
+					<span className="tabular-nums">{streak}</span>-day streak · one miss allowed
 				</p>
 			</div>
-			<div className={s.days}>
+			<div className="grid grid-cols-7 gap-1.5">
 				{DAYS.map((d, i) => (
-					<button
+					<Toggle
 						key={i}
-						type="button"
-						className={s.day}
-						aria-pressed={done[i]}
+						variant="secondary"
+						size="circle"
+						pressed={done[i]}
 						aria-label={`Day ${i + 1}`}
-						onClick={() => setDone(done.map((v, j) => (j === i ? !v : v)))}>
+						onPressedChange={(pressed) => setDone(done.map((v, j) => (j === i ? pressed : v)))}>
 						{d}
-					</button>
+					</Toggle>
 				))}
 			</div>
-		</div>
+		</Panel>
 	);
 }
 

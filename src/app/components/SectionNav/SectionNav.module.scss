@@ -13,24 +13,24 @@
 	height: 24px;
 	display: flex;
 	align-items: center;
-	color: var(--color-tertiary-foreground);
+	color: var(--color-muted-foreground);
 	transition:
-		color var(--duration-move) var(--easing-ui),
-		padding-left var(--duration-move) var(--easing-ui),
-		transform var(--duration-state) var(--easing-ui);
+		color var(--duration-move) var(--ease-ui),
+		padding-left var(--duration-move) var(--ease-ui),
+		transform var(--duration-state) var(--ease-ui);
 
 	.label {
-		font-size: var(--font-size-15);
+		font-size: var(--text-base);
 		line-height: 1;
 	}
 
 	&[aria-current="location"] {
-		color: var(--color-primary-foreground);
+		color: var(--color-foreground);
 		padding-left: var(--space-12);
 	}
 
 	&:hover {
-		color: var(--color-on-inverted-foreground);
+		color: var(--color-primary-foreground);
 	}
 
 	&:active {
@@ -47,7 +47,7 @@
 	}
 
 	&:focus-visible {
-		outline: 2px solid var(--color-brand-border-focus);
+		outline: 2px solid var(--color-ring);
 		outline-offset: 2px;
 	}
 }
@@ -59,20 +59,20 @@
 	top: 0;
 	width: 4px;
 	height: 4px;
-	background: var(--color-primary-foreground);
+	background: var(--color-foreground);
 	transform: translateY(var(--indicator-y, 0px));
 	opacity: 0;
 
 	[data-ready] > & {
 		opacity: 1;
 		transition:
-			transform var(--duration-move) var(--easing-ui),
-			background-color var(--duration-move) var(--easing-ui);
+			transform var(--duration-move) var(--ease-ui),
+			background-color var(--duration-move) var(--ease-ui);
 	}
 
 	// Same color change as the active link's label on hover.
 	.nav:has(.link[aria-current="location"]:hover) & {
-		background: var(--color-on-inverted-foreground);
+		background: var(--color-primary-foreground);
 	}
 
 	@media (prefers-reduced-motion: reduce) {
@@ -93,14 +93,14 @@
 	// `translate` (not `transform`): the CSS order is translate → rotate → scale → transform,
 	// so a translateY in `transform` would be scaled too and the press feedback would drift upward.
 	translate: 0 calc(var(--pill-y, 0px) - 4px);
-	background: var(--color-inverted-solid);
+	background: var(--color-primary);
 	opacity: 0;
 	pointer-events: none;
 	transition:
-		opacity var(--duration-state) var(--easing-ui),
-		translate var(--duration-move) var(--easing-ui),
-		scale var(--duration-state) var(--easing-ui),
-		width var(--duration-move) var(--easing-ui);
+		opacity var(--duration-state) var(--ease-ui),
+		translate var(--duration-move) var(--ease-ui),
+		scale var(--duration-state) var(--ease-ui),
+		width var(--duration-move) var(--ease-ui);
 
 	.nav:has(.link:hover) & {
 		opacity: 1;
@@ -112,6 +112,6 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		transition: opacity var(--duration-state) var(--easing-ui);
+		transition: opacity var(--duration-state) var(--ease-ui);
 	}
 }

@@ -1,10 +1,29 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import { plugin as shadcn } from "@shadcn/lint";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // Design system: use the components and roles as they are (see DESIGN.md).
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { shadcn },
+    settings: {
+      shadcn: { note: "See DESIGN.md and the component's .meta.ts for what to use instead." },
+    },
+    rules: {
+      "shadcn/no-restyle": ["error", { allow: ["layout"] }],
+      "shadcn/no-raw-colors": "error",
+      "shadcn/no-arbitrary-values": "error",
+    },
+  },
+  {
+    // The components style themselves.
+    files: ["src/app/components/ui/**"],
+    rules: { "shadcn/no-restyle": "off", "shadcn/no-arbitrary-values": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

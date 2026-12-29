@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { RiPauseFill, RiPlayFill } from "@remixicon/react";
 import type { Media } from "../../data/projects";
+import { Button } from "../ui/button";
 import { prefersReduced } from "../../lib/prefersReduced";
 import DemoFor from "./Demos";
 import s from "./MediaView.module.scss";
@@ -38,9 +39,14 @@ function Clip({ media, active }: { media: Extract<Media, { kind: "video" }>; act
 				onPlay={() => setPlaying(true)}
 				onPause={() => setPlaying(false)}
 			/>
-			<button type="button" className={s.playBtn} aria-label={playing ? "Pause video" : "Play video"} onClick={toggle}>
-				{playing ? <RiPauseFill size={16} /> : <RiPlayFill size={16} />}
-			</button>
+			<Button
+				variant="standout"
+				size="icon-lg"
+				className="absolute top-3 right-3 z-1"
+				aria-label={playing ? "Pause video" : "Play video"}
+				onClick={toggle}>
+				{playing ? <RiPauseFill /> : <RiPlayFill />}
+			</Button>
 		</span>
 	);
 }
