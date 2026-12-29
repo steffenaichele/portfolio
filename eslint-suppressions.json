@@ -1,0 +1,10 @@
+{
+  "src/app/components/CvItem/CvItem.tsx": {
+    "shadcn/no-arbitrary-values": {
+      "count": 1
+    },
+    "shadcn/no-restyle": {
+      "count": 2
+    }
+  }
+}
