@@ -1,0 +1,106 @@
+@use "../../styles/breakpoints" as bp;
+
+// A tool, not a page of the site: the layout's header, footer and grid go.
+:global(html):has(.harness) :global(body):has(.harness) {
+	display: block;
+	padding: 0;
+
+	> header,
+	> footer {
+		display: none;
+	}
+}
+
+.harness {
+	display: grid;
+	grid-template: "variants" auto "slider" auto "stage" 80dvh "notes" auto / minmax(0, 1fr);
+	gap: var(--space-16);
+	padding: var(--space-16);
+
+	@media (width >= bp.$breakpoint-lg) {
+		height: 100dvh;
+		grid-template: "variants slider" auto "notes stage" minmax(0, 1fr) / 240px minmax(0, 1fr);
+		column-gap: var(--space-24);
+	}
+}
+
+.variants {
+	grid-area: variants;
+	display: flex;
+	flex-wrap: wrap;
+	align-content: start;
+	gap: var(--space-4);
+}
+
+.notes {
+	grid-area: notes;
+	overflow-y: auto;
+	font-size: var(--text-sm);
+	line-height: 1.4;
+
+	dl {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-12);
+		margin-block: var(--space-20);
+	}
+
+	dd {
+		color: var(--color-muted-foreground);
+	}
+
+	a {
+		text-decoration: underline;
+	}
+}
+
+.slider {
+	--thumb: 16px;
+	grid-area: slider;
+
+	input {
+		display: block;
+		width: 100%;
+		height: 24px;
+		accent-color: var(--color-primary);
+	}
+}
+
+.size {
+	display: block;
+	text-align: center;
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+}
+
+// Each one sits where the thumb is at that width.
+.ticks {
+	position: relative;
+	height: 20px;
+
+	span {
+		position: absolute;
+		left: calc(var(--thumb) / 2 + var(--at) * (100% - var(--thumb)));
+		translate: -50% 0;
+	}
+}
+
+.stage {
+	grid-area: stage;
+	position: relative;
+	overflow: hidden;
+
+	iframe {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		width: var(--width);
+		height: var(--height);
+		transform: translateX(-50%) scale(var(--scale));
+		transform-origin: top center;
+		border-radius: var(--radius-lg);
+		background-color: var(--color-background);
+		outline: 1px solid var(--color-border-strong);
+		outline-offset: -1px;
+	}
+}
