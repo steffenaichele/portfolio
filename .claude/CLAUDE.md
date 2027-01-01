@@ -27,6 +27,12 @@ When I provide a screenshot or rough layout from Figma (usually desktop-only, li
 2. **Responsive Expansion:** Automatically adapt the desktop layout to be cleanly responsive (Mobile, Tablet, Desktop) using our standard breakpoints.
 3. **Reuse First:** Before creating a new UI primitive, check `src/app/components/` to reuse existing components.
 
+### Inspiration (`inspiration/`)
+Screenshots of portfolios and UI elements I like. Git ignores the folder, so searches skip it: list it with `ls`. In a worktree it is missing, look in the main checkout.
+- Before designing or restyling UI, look at the screenshots that fit the task (file names are hints) and say which ones you used and what you took from them.
+- Take the idea (layout, hierarchy, spacing, motion), not a copy. Tokens and rules from `DESIGN.md` still win, and so does a Figma sketch I provide for the task.
+- If the folder is empty or nothing fits, carry on without it.
+
 ### Design Memory (`DESIGN.md`)
 - `DESIGN.md` is the only source of tokens. After changing its front matter, run `pnpm ds:theme`; never edit `theme.css` or `_breakpoints.scss`.
 - Before writing or modifying UI components, check if `DESIGN.md` exists in the project root and follow its rules.
