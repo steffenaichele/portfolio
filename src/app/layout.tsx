@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 import Header from "./components/Header/Header";
-import SectionNav from "./components/SectionNav/SectionNav";
 import Footer from "./components/Footer/Footer";
 import styles from "./layout.module.scss";
 
@@ -68,7 +67,6 @@ export default function RootLayout({
 					Skip to main content
 				</a>
 				<Header />
-				<SectionNav />
 				<main id="main-content" className={styles.main}>
 					{children}
 				</main>

@@ -16,6 +16,8 @@ const variants = cva(
 				default: "bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active",
 				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary-hover active:bg-secondary-active",
 				ghost: "text-muted-foreground hover:bg-accent hover:text-accent-foreground active:bg-accent-active disabled:bg-transparent",
+				// The fill is the pill that glides behind them, see SectionNav. In the mobile menu each has its own.
+				nav: "text-muted-foreground hover:text-accent-foreground aria-[current]:text-primary max-lg:hover:bg-accent max-lg:active:bg-accent-active",
 				standout: "bg-standout text-standout-foreground hover:bg-standout-hover",
 			},
 			// The icon sizes are square. `after` widens the small ones to a 40–44px hit area.
@@ -25,6 +27,7 @@ const variants = cva(
 				default: "h-7 gap-1.5 rounded-md px-2.5",
 				lg: "h-8 gap-1.5 rounded-lg px-3",
 				xl: "h-10 gap-2 rounded-lg px-4 [&_svg:not([class*='size-'])]:size-5",
+				nav: "h-7 rounded-md px-2.5 max-lg:h-11 max-lg:w-full max-lg:justify-start max-lg:rounded-lg max-lg:px-2 max-lg:text-base",
 				"icon-xs": "size-5 rounded-sm [&_svg:not([class*='size-'])]:size-3",
 				"icon-sm": "size-6 rounded-md after:absolute after:-inset-2.5",
 				icon: "size-7 rounded-md after:absolute after:-inset-1.5",

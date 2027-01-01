@@ -62,7 +62,13 @@ export default function WorkSection({ className }: { className: string }) {
 			<section ref={sectionRef} id="work" className={`${className} ${s.section}`}>
 				{projects.map((x) => (
 					<WorkCard key={x.slug} slug={x.slug} title={x.title} context={x.context} onOpen={() => open(x.slug)}>
-						<Image src={x.media[0].src} alt="" sizes="50vw" />
+						<Image
+							src={x.media[0].src}
+							alt=""
+							sizes="(width < 880px) 100vw, 768px"
+							// Not object-fit: flight.ts needs the box to be exactly the visible image.
+							className={x.media[0].src.height > x.media[0].src.width ? "h-full w-auto" : undefined}
+						/>
 					</WorkCard>
 				))}
 			</section>

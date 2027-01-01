@@ -1,24 +1,99 @@
 @use "../../styles/breakpoints" as bp;
+@use "../../styles/progressive-blur" as *;
 
 .header {
-	position: fixed;
-	top: 24px;
-	left: 24px;
-	width: calc(100% - 48px); 
-	height: 32px;
-	z-index: 50;
-	align-self: start;
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
+	--blur-fade: 140px;
+	--patch: 260px; // about twice the controls' half width, the outer half fades out
+	--patch-x: 188px; // their middle, from the right
 
-	@media (width <= bp.$breakpoint-sm) {
-		padding-top: env(safe-area-inset-top);
+	position: fixed;
+	inset: 0 0 auto;
+	z-index: 50;
+	height: 140px;
+	padding-inline: var(--space-56);
+	display: flex;
+	justify-content: end;
+	align-items: center;
+	gap: var(--space-16);
+	pointer-events: none; // the page under it stays clickable
+
+	a,
+	button {
+		pointer-events: auto;
 	}
 
-	// Scrolls away on a page with its own navigation at the top.
-	:global(body:has([data-full-width])) & {
+	// A soft patch in the page's color behind the controls, or their gray text can't be read on an
+	// image. On the page itself it is invisible.
+	&::before {
+		content: "";
 		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--color-background);
+		// Eased, a plain fade leaves a visible edge.
+		mask-image: radial-gradient(
+			ellipse var(--patch) 50% at calc(100% - var(--patch-x)) 50%,
+			black 30%,
+			rgb(0 0 0 / 85%) 50%,
+			rgb(0 0 0 / 40%) 70%,
+			rgb(0 0 0 / 10%) 88%,
+			transparent
+		);
+	}
+
+	@media (width < bp.$breakpoint-lg) {
+		--blur-fade: 96px;
+		--patch: 80px;
+		--patch-x: 60px;
+
+		height: 72px;
+		padding-inline: var(--space-24);
 	}
 }
 
+// Takes the click outside the open menu, so it doesn't also open a card.
+.backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: -2;
+	pointer-events: auto;
+
+	@media (width >= bp.$breakpoint-lg) {
+		display: none;
+	}
+}
+
+.logo {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.menu {
+	order: 1; // right of the theme toggle, but before the nav it opens in the tab order
+
+	@media (width >= bp.$breakpoint-lg) {
+		display: none;
+	}
+}
+
+// Strongest at the top edge of the screen.
+.blur {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: -1;
+	height: var(--blur-fade);
+	@include progressive-blur(to top);
+}
+
+// Pages without the section nav.
+.plain {
+	position: absolute;
+	inset: var(--space-24) var(--space-24) auto;
+	z-index: 50;
+	height: 32px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
