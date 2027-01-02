@@ -60,9 +60,17 @@ export default function WorkSection({ className }: { className: string }) {
 	return (
 		<>
 			<section ref={sectionRef} id="work" className={`${className} ${s.section}`}>
-				{projects.map((x) => (
+				{projects.map((x, i) => (
 					<WorkCard key={x.slug} slug={x.slug} title={x.title} context={x.context} onOpen={() => open(x.slug)}>
-						<Image src={x.media[0].src} alt="" sizes="50vw" />
+						<Image
+							src={x.media[0].src}
+							alt=""
+							loading={i === 0 ? "eager" : "lazy"} // the first card is in view on load
+							// The card's width, but never below the 520px it grows to in the modal.
+							sizes="clamp(520px, 30vw, 768px)"
+							// Not object-fit: flight.ts needs the box to be exactly the visible image.
+							className={x.media[0].src.height > x.media[0].src.width ? "h-full w-auto" : undefined}
+						/>
 					</WorkCard>
 				))}
 			</section>

@@ -25,7 +25,7 @@ export default function PartsSection() {
 		<>
 			<Section id="buttons" title="Buttons" description="For doing something once, or going somewhere.">
 				<Columns>
-					<Specimen id="button-variants" title="Variants" description="Primary is the main action, once per view. Ghost has no fill at rest, standout stays visible on an image. Disabled, primary and secondary look the same.">
+					<Specimen id="button-variants" title="Variants" description="Primary is the main action, once per view. Ghost has no fill at rest, standout stays visible on an image. Nav is for the header, where a gliding pill is the fill. Disabled, primary and secondary look the same.">
 						<div className={row}>
 							<Button>Reserve 2 seats</Button>
 						</div>
@@ -46,6 +46,12 @@ export default function PartsSection() {
 								<RiPlayFill />
 								Play video
 							</Button>
+						</div>
+						<div className={row}>
+							<Button variant="nav" aria-current="location">
+								Work
+							</Button>
+							<Button variant="nav">About</Button>
 						</div>
 					</Specimen>
 					<Specimen id="button-links" title="Longest label, and as a link" description="A label has up to 20 characters. What leads to another page is a real link that only looks like a button.">

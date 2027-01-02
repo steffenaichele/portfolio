@@ -1,11 +1,7 @@
 @use "./styles/breakpoints" as bp;
 
 :root {
-
-	--max-content-width: 1600px;
-	--column-count: 12;
-	--gutter: var(--space-24);
-	--col: calc((var(--max-content-width) - (var(--column-count) - 1) * var(--gutter)) / var(--column-count));
+	--max-width: 768px;
 
 	scroll-behavior: smooth;
 
@@ -23,41 +19,27 @@
 		position: relative;
 		width: 100%;
 		min-height: 100dvh;
-		padding: var(--space-24);
-		display: grid;
-		grid-template-columns: 
-			minmax(0, 1fr)
-			repeat(var(--column-count), minmax(0, var(--col)))
-			minmax(0, 1fr);
-		grid-template-rows: 160px 1fr 32px;
-		gap: var(--space-16);
+		padding: var(--space-56);
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-56);
 		color: var(--color-foreground);
 		text-wrap: balance;
 
-		@media (width <= bp.$breakpoint-lg) {
-			grid-template-columns: 
-			repeat(var(--column-count), minmax(0, 1fr));
-		}
-
 		.main {
-			grid-column: 4 / -4;
-			grid-row: 2 / span 1;
 			width: 100%;
 			display: flex;
 			flex-direction: column;
 			gap: 320px;
-
-			@media (width <= bp.$breakpoint-lg) {
-				grid-column: 4 / -1;
-			}
 		}
 
 		// The design system page has its own navigation, so it gets the full width right below the header.
 		&:has([data-full-width]) {
-			grid-template-rows: 40px 1fr 32px;
+			padding: var(--space-24);
+			gap: var(--space-16);
 
 			.main {
-				grid-column: 1 / -1;
+				margin-top: var(--space-56); // the header
 			}
 		}
 	}

@@ -1,4 +1,5 @@
 @use "../../styles/breakpoints" as bp;
+@use "../../styles/progressive-blur" as *;
 
 // Below $breakpoint-xl the previews lose their titles to leave the media more room.
 $info-width: clamp(280px, 36.25vw, 464px);
@@ -186,15 +187,14 @@ $sheet: 45%; // portrait: the text's share of the height
 	}
 }
 
-// Progressive blur over the peeking items: four layers, each stronger and closer to the screen
-// edge. It ends where the tallest item starts. .info sits above it through its z-index.
+// Progressive blur over the peeking items, stronger towards the screen edge. It ends where the tallest item starts. .info sits above it through its z-index.
 .blur {
 	--toward: to top;
 
 	position: absolute;
 	inset: 0 0 auto;
 	height: calc(var(--peek) + var(--space-24));
-	pointer-events: none; // clicks still reach the peeking items
+	@include progressive-blur(var(--toward));
 
 	&[data-edge="bottom"] {
 		--toward: to bottom;
@@ -206,18 +206,8 @@ $sheet: 45%; // portrait: the text's share of the height
 		}
 	}
 
-	// The fade is on the layers: opacity on the parent would cut them off from what they blur.
 	> span {
-		position: absolute;
-		inset: 0;
 		@include fade;
-	}
-
-	@each $i, $radius in (1: 1px, 2: 2px, 3: 4px, 4: 8px) {
-		> :nth-child(#{$i}) {
-			backdrop-filter: blur($radius);
-			mask-image: linear-gradient(var(--toward), transparent #{($i - 1) * 25%}, black #{$i * 25%});
-		}
 	}
 }
 

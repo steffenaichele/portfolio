@@ -1,0 +1,18 @@
+// Four <span> layers, each blurrier and further along `$toward`. `$fade` is how long it takes to
+// reach full strength. Never put opacity, a filter or a mask on the parent: it would cut the
+// layers off from what they blur.
+@mixin progressive-blur($toward, $fade: 100%) {
+	pointer-events: none;
+
+	> span {
+		position: absolute;
+		inset: 0;
+	}
+
+	@each $i, $radius in (1: 1px, 2: 2px, 3: 4px, 4: 8px) {
+		> :nth-child(#{$i}) {
+			backdrop-filter: blur($radius);
+			mask-image: linear-gradient($toward, transparent calc(#{$fade} * #{($i - 1) * 0.25}), black calc(#{$fade} * #{$i * 0.25}));
+		}
+	}
+}

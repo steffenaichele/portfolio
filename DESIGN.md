@@ -113,7 +113,7 @@ fonts:
   mono: "var(--departure-mono), ui-monospace, monospace"
 font-weights: { normal: 450, medium: 450 }
 rounded: { sm: 4px, md: 6px, lg: 8px, 2xl: 16px }
-spacing: { "4": 4px, "6": 6px, "8": 8px, "12": 12px, "16": 16px, "20": 20px, "24": 24px, "32": 32px, "40": 40px }
+spacing: { "4": 4px, "6": 6px, "8": 8px, "12": 12px, "16": 16px, "20": 20px, "24": 24px, "32": 32px, "40": 40px, "56": 56px, "160": 160px }
 breakpoints: { sm: 540px, md: 768px, lg: 1024px, xl: 1280px }
 motion:
   duration: { state: 150ms, move: 300ms }
@@ -148,7 +148,7 @@ Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces,
 - **card-panel**: Quiet panel inside a card. Text on it is `foreground`.
   - Use: Roles list in a CV card, the demo prototypes.
 - **popover**, **popover-foreground**: Surface that floats above the page.
-  - Use: Menus, popovers, small dialogs.
+  - Use: Menus like the mobile navigation, popovers, small dialogs.
 - **standout**, **standout-foreground**: Dark in both modes, for small things that must stay visible on an image.
   - Use: Play button on a video, tooltips.
 - **standout-hover**: Hover state of `standout`.
@@ -159,7 +159,7 @@ Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces,
 ### Fills
 
 - **primary**, **primary-foreground**: The strongest fill, black in light and white in dark.
-  - Use: The main action, the hover pill in navigation and tabs, a selected day.
+  - Use: The main action, the hover pill in tabs, the active link in the header (as text), a selected day.
 - **primary-hover**, **primary-active**: Hover and pressed state of `primary`. `primary-active` is also the resting pill in the previews.
   - Use: Primary button, a toggle that is on.
 - **secondary**, **secondary-foreground**: Resting fill of a quiet control.
@@ -167,7 +167,7 @@ Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces,
 - **secondary-hover**, **secondary-active**: Hover and pressed state of `secondary`.
   - Use: Secondary button, a toggle that is off.
 - **accent**, **accent-foreground**: Hover fill of something that has no fill at rest.
-  - Use: Transparent button, menu items.
+  - Use: Transparent button, menu items, the pill in the header's navigation.
 - **accent-active**: Pressed state of `accent`.
   - Use: Transparent button.
 - **muted**: Fill that is not a control.
@@ -178,7 +178,7 @@ Gray steps have fixed jobs, so neighbours never end up the same: 1–2 surfaces,
 ### Text
 
 - **foreground**: The strongest text.
-  - Use: Titles, body text, icons, the active nav link.
+  - Use: Titles, body text, icons.
 - **paragraph-foreground**: Longer running text. Same as `muted-foreground` in light mode, brighter in dark.
   - Use: CV descriptions, the project summary.
 - **muted-foreground**: Supporting text that still has to be read.
@@ -216,10 +216,12 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 
 ## Layout
 
-- Spacing in Tailwind is the default scale, 1 unit is 4px. Use only these steps: `1` 4px, `1.5` 6px, `2` 8px, `3` 12px, `4` 16px, `5` 20px, `6` 24px, `8` 32px, `10` 40px.
+- Spacing in Tailwind is the default scale, 1 unit is 4px. Use only these steps: `1` 4px, `1.5` 6px, `2` 8px, `3` 12px, `4` 16px, `5` 20px, `6` 24px, `8` 32px, `10` 40px, `14` 56px, `40` 160px.
 - The same steps in SCSS are named by pixels: `var(--space-16)` equals `p-4`.
 - Sizes (width, height, icons) and page layout offsets are not part of the scale.
-- Two gaps are larger than the scale on purpose: 320px between the page's sections and 56px between CV entries, where the logos hang over the cards. Don't use them elsewhere.
+- 56px is the page's padding and the gap between CV entries, where the logos hang over the cards. 160px is the gap between work cards. Don't use them for anything smaller.
+- One gap is larger than the scale on purpose: 320px between the page's sections. Don't use it elsewhere.
+- The first work card sits in the middle of the viewport, each card's image in the middle of its square.
 - Breakpoints: `sm` 540, `md` 768, `lg` 1024, `xl` 1280px. In SCSS `@use` `styles/breakpoints` and write `bp.$breakpoint-md`.
 - Every layout must work on mobile, tablet and desktop.
 
@@ -227,7 +229,7 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 
 - **shadow-outline**: 1px line that takes no space. Use for the edge of a panel or image.
 - **shadow-sm**: Resting card. Nothing in light mode, where the fill does the work, a hairline in dark.
-- **shadow-lg**: Raised image or logo.
+- **shadow-lg**: Raised image or logo, the open mobile menu.
 - **drop-shadow-logo**: Only the logo in the header.
 
 ## Shapes
@@ -235,16 +237,16 @@ Contrast: `foreground`, `paragraph-foreground` and `muted-foreground` reach 4.5:
 - **rounded-sm** (4px): Logos, smallest buttons, a panel inside a card from 768px up.
 - **rounded-md** (6px): Controls up to 28px high.
 - **rounded-lg** (8px): Larger controls, panels, media.
-- **rounded-2xl** (16px): Cards.
+- **rounded-2xl** (16px): Cards, the open mobile menu.
 - Nested corners are concentric: the outer radius minus the padding between them. With as much padding as radius or more, any corner fits.
 
 ## Motion
 
 - `--duration-state` (150ms): Hover, color, press. Tailwind's `transition-*` classes already use it, together with `--ease-ui`.
-- `--duration-move` (300ms): Sliding pills.
+- `--duration-move` (300ms): Sliding pills, closing the mobile menu. It opens in 400ms, both with `cubic-bezier(0.4, 0, 0.2, 1)`, set in `SectionNav.module.scss`.
 - The project modal has three timings of its own (500, 350 and 200ms, see below), set in `WorkSection.module.scss`. Don't use them elsewhere.
 - The feed on `/design-system` loops in 50s and linear, set in `Feed.module.scss`. It pauses on hover and focus and stands still with reduced motion.
-- Animate `transform` and `opacity`. Respect `prefers-reduced-motion`.
+- Animate `transform` and `opacity`. The mobile menu is an exception: its empty background grows through `bottom`, scaling would distort the corners. Respect `prefers-reduced-motion`.
 
 ## Components
 
@@ -252,6 +254,14 @@ Reusable components live in `src/app/components/ui/`, styled with Tailwind: Butt
 `/design-system` shows every token and component as the browser renders it. Add new components there, `pnpm ds:check` reports missing ones.
 That page reads its token descriptions from this file (`- **name**: text`, then `  - Use: …`), and the build fails if one is missing.
 SCSS Modules stay for what is built around its own motion: `WorkSection`, `ProjectModal`, the pill in `ui/tabs`, `SectionNav` and the feed on `/design-system`.
+
+### Header
+
+- Fixed, with a progressive blur behind it and no fill. A soft patch in `background` behind the links and buttons keeps them readable on an image. Only its links and buttons take clicks, the page under it stays clickable.
+- The logo is always centered. From 1024px the navigation sits right: Button's `nav` variant with one pill gliding behind it. The active section is only a text color.
+- Below 1024px a menu button opens the navigation over the page. The header's row itself becomes the panel, 8px from the screen's edges, and grows down to fit the links. Nothing slides in, and the blur stays as it is. Closing shrinks it back into the row, then it fades. A click outside closes it.
+- "Contact" copies the email address and says "Copied" for 2s.
+- Only the home page has this navigation. `/design-system` has its own, and the header there is just the logo and the theme toggle.
 
 ### CV entries (decided with a prototype)
 
@@ -261,7 +271,7 @@ SCSS Modules stay for what is built around its own motion: `WorkSection`, `Proje
 ### Work card (decided with a prototype)
 
 - The image without a box, title and client on one line below it.
-- On hover a tray grows out from behind the card, 8px past it on every side: `muted`, `accent` on press, `rounded-lg`. It stops halfway to the next card and moves nothing.
+- On hover a tray grows out from behind the card, 8px past it on every side: `muted`, `accent` on press, `rounded-lg`. It moves nothing.
 - The image never moves, because it flies into the modal from where it is.
 - Not chosen: more project images fanned out behind the cover (got in the way of the flight), a tray that is always there, text only on hover, flipping through the images with the pointer, a text index.
 

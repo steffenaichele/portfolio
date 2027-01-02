@@ -1,0 +1,13 @@
+import "design/screens/case-study.elyx" as case-study
+
+caseStudyDesktop = frame : case-study.caseStudyDesktop {
+  left: 338px,
+  top: -1314px,
+
+  body {
+    left: 26px,
+    top: 26px,
+    width: 1392px,
+    height: 3811px
+  }
+}

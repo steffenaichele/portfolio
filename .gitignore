@@ -36,3 +36,6 @@ next-env.d.ts
 
 # screenshots for inspiration, local only
 /inspiration/
+
+# compiled scss, editor output
+/.sass-output/

@@ -1,9 +1,21 @@
 .section {
 	min-height: calc(80dvh - 200px);
+	scroll-margin-top: 140px; // the header's height
 }
 
 .work {
-	columns: 400px 2;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: var(--space-160);
+	scroll-margin-top: var(--space-56); // the page's padding, so "Work" in the nav stops with the card centered
+
+	// Centers the first card in the viewport. Its size is set in WorkCard.module.scss.
+	// On a short screen it stops at the top edge.
+	> :first-child {
+		margin-top: max(-1 * var(--space-56), 50dvh - var(--space-56) - var(--card-size) / 2);
+	}
 }
 
 .aboutme {

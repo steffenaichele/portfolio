@@ -101,6 +101,8 @@
 	--space-24: 24px;
 	--space-32: 32px;
 	--space-40: 40px;
+	--space-56: 56px;
+	--space-160: 160px;
 	--duration-state: 150ms;
 	--duration-move: 300ms;
 }

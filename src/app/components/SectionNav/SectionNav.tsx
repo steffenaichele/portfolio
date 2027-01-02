@@ -1,82 +1,82 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { useRef, useState, type MouseEvent } from "react";
 import { useActiveSection } from "../../lib/useActiveSection";
+import { Button, buttonVariants } from "../ui/button";
 import styles from "./SectionNav.module.scss";
 
-type Section = readonly [id: string, label: string];
+const EMAIL = "hi@steffenaichele.xyz";
 
-const PAGES: Record<string, Section[]> = {
-	"/": [
-		["work", "Work"],
-		["about-me", "About"],
-		["cv", "CV"],
-	],
+const SECTIONS = [
+	["work", "Work"],
+	["about-me", "About"],
+	["cv", "CV"],
+] as const;
+
+const movePill = (e: MouseEvent<HTMLElement>) => {
+	const item = (e.target as HTMLElement).closest<HTMLElement>("a, button");
+	if (!item) return;
+	e.currentTarget.style.setProperty("--pill-x", `${item.offsetLeft}px`);
+	e.currentTarget.style.setProperty("--pill-w", `${item.offsetWidth}px`);
 };
 
-const INDENT = 12; // = padding-left of the active link in SectionNav.module.scss
-
-// Pill follows the link's final width: padding animates, so offsetWidth would be mid-transition.
-const movePill = (nav: HTMLElement, link: HTMLElement) => {
-	const label = link.firstElementChild as HTMLElement;
-	const width = label.offsetWidth + (link.ariaCurrent ? INDENT : 0);
-	nav.style.setProperty("--pill-y", `${link.offsetTop}px`);
-	nav.style.setProperty("--pill-w", `${width}px`);
-};
-
-const SectionNav = () => {
-	const pathname = usePathname();
-	const sections = PAGES[pathname];
-	return sections && <Nav key={pathname} sections={sections} />;
-};
-
-const Nav = ({ sections }: { sections: Section[] }) => {
+/** The home page's sections. A row, below lg the panel that Header's menu button opens. */
+const SectionNav = ({ id, onNavigate }: { id: string; onNavigate: () => void }) => {
 	const navRef = useRef<HTMLElement>(null);
-	const [active, jump] = useActiveSection(sections, navRef);
-	const [ready, setReady] = useState(false);
-
-	// Center the indicator on the active link (transform only, see SectionNav.module.scss).
-	useEffect(() => {
-		const nav = navRef.current;
-		const link = nav?.querySelector<HTMLElement>(`[data-section="${active}"]`);
-		if (!nav || !link) return;
-		nav.style.setProperty("--indicator-y", `${link.offsetTop + link.offsetHeight / 2 - 2}px`);
-		const hovered = nav.querySelector<HTMLElement>("a:hover");
-		if (hovered) movePill(nav, hovered);
-		// Next frame, so the indicator does not animate in from the top on first paint.
-		const frame = requestAnimationFrame(() => setReady(true));
-		return () => cancelAnimationFrame(frame);
-	}, [active]);
+	const [active, jump] = useActiveSection(SECTIONS, navRef);
 
 	return (
-		<nav
-			ref={navRef}
-			className={styles.nav}
-			data-ready={ready || undefined}
-			onClick={(e) => {
-				const id = (e.target as HTMLElement).closest("a")?.dataset.section;
-				if (id) jump(id);
-			}}
-			onMouseOver={(e) => {
-				const link = (e.target as HTMLElement).closest<HTMLElement>("a");
-				if (!link) return;
-				if (navRef.current) movePill(navRef.current, link);
-			}}
-			aria-label="Navigation">
-			{sections.map(([id, label]) => (
-				<a
-					key={id}
-					href={`#${id}`}
-					data-section={id}
-					aria-current={active === id ? "location" : undefined}
-					className={`text-base ${styles.link}`}>
-					<span className={styles.label}>{label}</span>
-				</a>
-			))}
-			<span className={styles.indicator} aria-hidden="true" />
-			<span className={styles.pill} aria-hidden="true" />
+		<nav ref={navRef} id={id} className={styles.nav} aria-label="Navigation">
+			<div className={styles.items} onMouseOver={movePill}>
+				{SECTIONS.map(([section, label]) => (
+					<a
+						key={section}
+						href={`#${section}`}
+						aria-current={active === section ? "location" : undefined}
+						className={buttonVariants({ variant: "nav", size: "nav" })}
+						onClick={() => {
+							jump(section);
+							onNavigate();
+						}}>
+						{label}
+					</a>
+				))}
+				<Contact />
+				<span className={styles.pill} aria-hidden="true" />
+			</div>
 		</nav>
+	);
+};
+
+const Contact = () => {
+	const [copied, setCopied] = useState(false);
+	const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+	const copy = async () => {
+		try {
+			await navigator.clipboard.writeText(EMAIL);
+		} catch {
+			location.href = `mailto:${EMAIL}`; // no clipboard without HTTPS or permission
+			return;
+		}
+		setCopied(true);
+		clearTimeout(timer.current);
+		timer.current = setTimeout(() => setCopied(false), 2000);
+	};
+
+	return (
+		<>
+			<Button variant="nav" size="nav" aria-label={`Contact, copy ${EMAIL}`} onClick={copy}>
+				<span className={styles.swap} data-copied={copied || undefined}>
+					<span>Contact</span>
+					<span>Copied</span>
+				</span>
+				<span className={styles.email}>{EMAIL}</span>
+			</Button>
+			<span role="status" className="sr-only">
+				{copied && "Email address copied"}
+			</span>
+		</>
 	);
 };
 

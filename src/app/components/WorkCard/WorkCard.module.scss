@@ -1,10 +1,12 @@
 .workCard {
 	position: relative;
-	width: 100%;
-	margin-bottom: var(--space-40);
-	// Never split between columns. `break-inside` is not enough, it still splits the tray.
-	display: inline-block;
-	vertical-align: top;
+	--card-size: clamp(240px, 30vw, var(--max-width)); // also read by page.module.scss
+	width: var(--card-size);
+	aspect-ratio: 1 / 1;
+	min-height: 0; // stays square with a tall image
+	display: flex;
+	justify-content: center;
+	align-items: center;
 	isolation: isolate;
 
 	// The tray grows out from behind the card on hover. Its own layer, so nothing else moves:
@@ -12,7 +14,7 @@
 	&::before {
 		content: "";
 		position: absolute;
-		inset: -8px -8px -32px; // half the gap to the next cards, below the text line
+		inset: -8px -8px -32px; // 8px around the card and the text line below it
 		z-index: -1;
 		border-radius: var(--radius-lg); // concentric: square image plus 8px
 		background-color: var(--color-muted);
