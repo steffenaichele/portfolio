@@ -11,10 +11,10 @@
 	gap: var(--space-160);
 	scroll-margin-top: var(--space-56); // the page's padding, so "Work" in the nav stops with the card centered
 
-	// Centers the first card in the viewport. Cards are square, so half the width is half the height,
-	// and a percentage margin is relative to the width. On a short screen it stops at the top edge.
+	// Centers the first card in the viewport. Its size is set in WorkCard.module.scss.
+	// On a short screen it stops at the top edge.
 	> :first-child {
-		margin-top: max(-1 * var(--space-56), 50dvh - var(--space-56) - min(var(--max-width), 100%) / 2);
+		margin-top: max(-1 * var(--space-56), 50dvh - var(--space-56) - var(--card-size) / 2);
 	}
 }
 

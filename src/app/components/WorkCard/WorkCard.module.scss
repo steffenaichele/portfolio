@@ -1,7 +1,7 @@
 .workCard {
 	position: relative;
-	width: 100%;
-	max-width: var(--max-width);
+	--card-size: clamp(240px, 30vw, var(--max-width)); // also read by page.module.scss
+	width: var(--card-size);
 	aspect-ratio: 1 / 1;
 	min-height: 0; // stays square with a tall image
 	display: flex;
